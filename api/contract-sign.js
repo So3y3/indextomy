@@ -10,6 +10,31 @@ const C = require('./_contract');
 const SUBJECT = 'Your signed coaching agreement';
 const INTRO = n => `Hi ${n}, thank you for signing. Your agreement and the signing record are below for your records. I’m really looking forward to working with you.<br><br>Kris`;
 
+// Friendly date like "27 November 2026 at 16:58 (UK time)"
+function ukTime(iso) {
+  try {
+    const d = new Date(iso);
+    const date = d.toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric' });
+    const time = d.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
+    return date + ' at ' + time + ' (UK time)';
+  } catch (e) { return iso; }
+}
+
+function rowsTable(rows) {
+  return '<table style="border-collapse:collapse;width:100%;font-size:13px">' + rows.map(([k, v]) =>
+    `<tr><td style="padding:6px 10px;border-bottom:1px solid #EAE7E0;color:#6E6A63;white-space:nowrap;vertical-align:top">${C.esc(k)}</td>` +
+    `<td style="padding:6px 10px;border-bottom:1px solid #EAE7E0;color:#141414;word-break:break-word">${C.esc(v)}</td></tr>`).join('') + '</table>';
+}
+
+// What the client sees: short and human. The full technical record goes to Kris only.
+function clientRecordTable(rec) {
+  return rowsTable([
+    ['Agreement ID', rec.id],
+    ['Signed by', rec.typedName],
+    ['Signed on', ukTime(rec.signedAt)]
+  ]);
+}
+
 function recordTable(rec, contract) {
   const rows = [
     ['Agreement ID', rec.id],
@@ -19,14 +44,12 @@ function recordTable(rec, contract) {
     ['Payment', contract.terms],
     ['Signed as', rec.typedName + ' (' + rec.initials + ')'],
     ['Agreed to terms', 'Yes, by ticking the agreement box'],
-    ['Signed at (UTC)', rec.signedAt],
+    ['Signed at', ukTime(rec.signedAt) + ' · ' + rec.signedAt + ' UTC'],
     ['IP address', rec.ip],
     ['Device', rec.ua],
     ['Document fingerprint (SHA-256)', rec.hash]
   ];
-  return '<table style="border-collapse:collapse;width:100%;font-size:13px">' + rows.map(([k, v]) =>
-    `<tr><td style="padding:6px 10px;border-bottom:1px solid #EAE7E0;color:#6E6A63;white-space:nowrap;vertical-align:top">${C.esc(k)}</td>` +
-    `<td style="padding:6px 10px;border-bottom:1px solid #EAE7E0;color:#141414;word-break:break-word">${C.esc(v)}</td></tr>`).join('') + '</table>';
+  return rowsTable(rows);
 }
 
 // Turn the plain agreement text into tidy, readable email HTML:
@@ -65,7 +88,7 @@ function formatAgreement(text) {
 function emailHtml(intro, rec, contract, text, viewUrl, origin, forOwner) {
   const box = inner => `<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1.5px solid #EAE7E0;border-radius:28px"><tr><td style="padding:24px 20px">${inner}</td></tr></table></td></tr>`;
   const tag = t => `<div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#CC5500;margin:0 10px 10px">${t}</div>`;
-  const after = box(tag('Signing record') + recordTable(rec, contract)) +
+  const after = (forOwner ? box(tag('Signing record') + recordTable(rec, contract)) : box(tag('Your signature') + clientRecordTable(rec))) +
     box(tag('Your agreement') + `<div style="padding:0 10px">${formatAgreement(text)}</div>`);
   return C.emailShell({
     preheader: forOwner ? contract.name + ' signed their agreement.' : 'Your signed coaching agreement, for your records.',
@@ -111,7 +134,8 @@ module.exports = async (req, res) => {
     const viewUrl = C.siteOrigin(req) + '/contract.html?t=' + body.t + '&s=' + s;
 
     const owner = process.env.OWNER_EMAIL || C.OWNER_EMAIL_DEFAULT;
-    const plain = text + '\n\n---\nSigned by ' + rec.typedName + ' (' + rec.initials + ') at ' + rec.signedAt + ' UTC\nIP ' + rec.ip + '\nFingerprint ' + rec.hash + '\nView: ' + viewUrl;
+    const plain = text + '\n\n---\nSigned by ' + rec.typedName + ' on ' + ukTime(rec.signedAt) + '\nAgreement ID ' + rec.id + '\nView: ' + viewUrl;
+    const plainOwner = text + '\n\n---\nSigned by ' + rec.typedName + ' (' + rec.initials + ') at ' + rec.signedAt + ' UTC\nIP ' + rec.ip + '\nFingerprint ' + rec.hash + '\nView: ' + viewUrl;
 
     await C.sendEmail({
       to: contract.email,
@@ -124,7 +148,7 @@ module.exports = async (req, res) => {
       to: owner,
       subject: 'Signed: ' + contract.name + ' · ' + contract.pkg + ' · ' + contract.id,
       html: emailHtml('Signed copy and full signing record below. A copy has also gone to ' + C.esc(contract.email) + '.', rec, contract, text, viewUrl, C.siteOrigin(req), true),
-      text: plain,
+      text: plainOwner,
       replyTo: contract.email
     });
 
