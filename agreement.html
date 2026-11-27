@@ -352,7 +352,7 @@
 
         @page {
             size: A4;
-            margin: 0;
+            margin: 14mm 15mm;
         }
 
         @media screen and (max-width: 759px) {
@@ -383,14 +383,23 @@
                 break-inside: avoid !important;
             }
             .contract-body li, .contract-body p { orphans: 3; widows: 3; }
+            .contract-body h3 { break-after: avoid; page-break-after: avoid; }
             /* print-only breathing trim: keeps type sizes identical, buys ~80px so the
                contract stays exactly 2 pages even with long custom package text */
-            .print-sheet { padding: 36px 40px !important; }
+            .print-sheet { padding: 0 !important; width: auto !important; min-height: 0 !important; }
             .contract-body h3 { margin-top: 12px !important; margin-bottom: 6px !important; }
             .contract-body p { margin-bottom: 8px !important; }
             .contract-body ol, .contract-body ul { margin-bottom: 8px !important; }
             .financial-box, .bank-box { margin-top: 8px !important; margin-bottom: 8px !important; }
         }
+        /* same trims, applied on screen only while measuring for the two-page fit */
+        .print-measure.print-sheet { padding: 0 !important; width: 180mm !important; min-height: 0 !important; box-shadow: none !important; border: none !important; }
+        .print-measure .no-print, .print-measure .footer-mark { display: none !important; }
+        .print-measure .contract-title { margin-bottom: 12px !important; }
+        .print-measure .contract-body h3 { margin-top: 12px !important; margin-bottom: 6px !important; }
+        .print-measure .contract-body p { margin-bottom: 8px !important; }
+        .print-measure .contract-body ol, .print-measure .contract-body ul { margin-bottom: 8px !important; }
+        .print-measure .financial-box, .print-measure .bank-box { margin-top: 8px !important; margin-bottom: 8px !important; }
 
         /* ─── COACH KRIS BRAND · contract document (Nov 2026) ─── */
         .print-sheet {
@@ -681,7 +690,7 @@
                         </div>
                         <div class="contract-contact">
                             <p class="website">coachkris.co.uk</p>
-                            <p>Kristian.sokol@icloud.com</p>
+                            <p>hello.coachkris@gmail.com</p>
                         </div>
                     </div>
 
@@ -817,7 +826,7 @@
 
                     <div class="sheet-footer">
                         <svg class="footer-mark" viewBox="0 0 1000 1000" aria-hidden="true"><g transform="translate(-160 -160) scale(1.32)"><use href="#ck-k" fill="#141414"/><circle cx="738.19" cy="368.71" r="81.81" fill="#FF6B00"/></g></svg>
-                        <p>Kristian Sokol · <span data-i18n="coach_title">Life &amp; Longevity Coach</span> · coachkris.co.uk · Kristian.sokol@icloud.com</p>
+                        <p>Kristian Sokol · <span data-i18n="coach_title">Life &amp; Longevity Coach</span> · coachkris.co.uk · hello.coachkris@gmail.com</p>
                         <p style="margin-top:4px;" data-i18n="footer_binding">This agreement is confidential and binding upon signed acceptance by both parties.</p>
                     </div>
                 </div><!-- end page-break -->
@@ -1189,6 +1198,29 @@
         document.getElementById('displayPaymentTerms').innerText = paymentTerms;
         document.getElementById('displaySignDate').innerText = t.date_prefix + formattedDate;
     }
+
+    // ─── KEEP THE PDF / PRINT TO EXACTLY TWO A4 PAGES ───
+    // Measures the agreement at printed width (A4 minus 15mm side margins) and,
+    // only if it would spill onto a third page, scales it down just enough.
+    const A4_USABLE_HEIGHT_PX = (297 - 28) * 96 / 25.4;   // 14mm top + 14mm bottom margins
+    function fitToTwoPages() {
+        const sheet = document.querySelector('.print-sheet');
+        if (!sheet) return 1;
+        sheet.style.zoom = '';
+        sheet.classList.add('print-measure');
+        const total = sheet.scrollHeight;
+        sheet.classList.remove('print-measure');
+        const limit = 2 * A4_USABLE_HEIGHT_PX * 0.93;     // safety room for page-break spacing
+        const zoom = total > limit ? Math.floor((limit / total) * 1000) / 1000 : 1;
+        if (zoom < 1) sheet.style.zoom = zoom;
+        return zoom;
+    }
+    function resetPrintFit() {
+        const sheet = document.querySelector('.print-sheet');
+        if (sheet) sheet.style.zoom = '';
+    }
+    window.addEventListener('beforeprint', fitToTwoPages);
+    window.addEventListener('afterprint', resetPrintFit);
 
     // ─── DOWNLOAD AS PDF ───
     function downloadPDF() {
