@@ -8,7 +8,7 @@
 const C = require('./_contract');
 
 const SUBJECT = 'Your signed coaching agreement';
-const INTRO = n => `Hi ${n},<br><br>Thank you for signing. Your coaching agreement is below for your records. I'm really looking forward to working with you.<br><br>Kris`;
+const INTRO = n => `Hi ${n}, thank you for signing. Your agreement and the signing record are below for your records. I’m really looking forward to working with you.<br><br>Kris`;
 
 function recordTable(rec, contract) {
   const rows = [
@@ -29,17 +29,21 @@ function recordTable(rec, contract) {
     `<td style="padding:6px 10px;border-bottom:1px solid #EAE7E0;color:#141414;word-break:break-word">${C.esc(v)}</td></tr>`).join('') + '</table>';
 }
 
-function emailHtml(intro, rec, contract, text, viewUrl) {
-  return `<!doctype html><html><body style="margin:0;background:#F7F6F2;font-family:Helvetica,Arial,sans-serif;color:#141414">
-<div style="max-width:640px;margin:0 auto;padding:28px 20px">
-<div style="font-size:24px;font-weight:800;letter-spacing:-0.5px">coach kris<span style="color:#FF6B00">.</span></div>
-<div style="background:#FFFFFF;border-radius:16px;padding:24px;margin-top:16px;font-size:15px;line-height:1.6">${intro}
-<p style="margin:20px 0 0"><a href="${C.esc(viewUrl)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px">View or download the signed agreement</a></p></div>
-<div style="background:#FFFFFF;border-radius:16px;padding:20px 14px;margin-top:16px">
-<div style="font-weight:800;font-size:15px;padding:0 10px 10px">Signing record</div>${recordTable(rec, contract)}</div>
-<div style="background:#FFFFFF;border-radius:16px;padding:24px;margin-top:16px;font-size:12px;line-height:1.6;color:#242220;white-space:pre-wrap">${C.esc(text)}</div>
-<p style="font-size:11px;color:#6E6A63;text-align:center;margin-top:16px">coachkris.co.uk · hello.coachkris@gmail.com</p>
-</div></body></html>`;
+function emailHtml(intro, rec, contract, text, viewUrl, origin, forOwner) {
+  const after = `<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:20px"><tr><td style="padding:18px 16px 8px 16px">
+<div style="font-size:16px;font-weight:800;margin:0 10px 8px">Signing record</div>${recordTable(rec, contract)}</td></tr></table></td></tr>
+<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:20px"><tr><td style="padding:22px 24px;font-size:12px;line-height:1.6;color:#242220;white-space:pre-wrap">${C.esc(text)}</td></tr></table></td></tr>`;
+  return C.emailShell({
+    origin,
+    preheader: forOwner ? contract.name + ' signed their agreement.' : 'Your signed coaching agreement, for your records.',
+    eyebrow: forOwner ? 'New signature' : 'Signed',
+    title: forOwner ? `${C.esc(contract.name)} has signed<span style="color:#FF6B00">.</span>` : `Signed. Let’s go get it<span style="color:#FF6B00">.</span>`,
+    intro,
+    cards: [['Package', contract.pkg], ['Total', contract.fee, true]],
+    button: { url: viewUrl, label: 'View or download the signed agreement' },
+    after,
+    footerNote: forOwner ? '' : 'Any questions? Just reply to this email.'
+  });
 }
 
 module.exports = async (req, res) => {
@@ -76,14 +80,14 @@ module.exports = async (req, res) => {
     await C.sendEmail({
       to: contract.email,
       subject: SUBJECT + ' · ' + contract.id,
-      html: emailHtml(INTRO(C.esc(contract.name.split(' ')[0])), rec, contract, text, viewUrl),
+      html: emailHtml(INTRO(C.esc(contract.name.split(' ')[0])), rec, contract, text, viewUrl, C.siteOrigin(req), false),
       text: plain,
       replyTo: owner
     });
     await C.sendEmail({
       to: owner,
       subject: 'Signed: ' + contract.name + ' · ' + contract.pkg + ' · ' + contract.id,
-      html: emailHtml(C.esc(contract.name) + ' has signed their coaching agreement.', rec, contract, text, viewUrl),
+      html: emailHtml('Signed copy and full signing record below. A copy has also gone to ' + C.esc(contract.email) + '.', rec, contract, text, viewUrl, C.siteOrigin(req), true),
       text: plain,
       replyTo: contract.email
     });

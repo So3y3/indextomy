@@ -21,10 +21,44 @@
   .ck-brand span b { color:var(--pop); }
   .ck-chip { font:600 13px/1 'Instrument Sans', sans-serif; padding:9px 14px; border-radius:999px; background:#FFFFFF; border:1px solid var(--line); white-space:nowrap; }
   .ck-chip.ok { background:var(--ink); color:#FFFFFF; border-color:var(--ink); }
-  .ck-intro { background:#FFFFFF; border-radius:20px; padding:22px 24px; margin-bottom:18px; }
-  .ck-intro h1 { font:800 clamp(26px,4vw,36px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing:-0.03em; margin:0 0 8px; }
-  .ck-intro h1 b { color:var(--pop); }
-  .ck-intro p { margin:0; font-size:16px; line-height:1.55; color:#3A3732; max-width:62ch; }
+  .ck-hero { background:var(--peach); border-radius:28px; padding:clamp(24px,4vw,44px); margin-bottom:22px; position:relative; overflow:hidden; }
+  .ck-hero::after { content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:var(--pop); right:-70px; top:-70px; opacity:.14; }
+  .ck-steps { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0; list-style:none; position:relative; z-index:1; }
+  .ck-steps li { font:600 13px/1 'Instrument Sans', sans-serif; padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.7); color:var(--soft); display:flex; align-items:center; gap:8px; }
+  .ck-steps li i { font-style:normal; width:20px; height:20px; border-radius:50%; background:#FFFFFF; color:var(--ink); display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+  .ck-steps li.on { background:var(--ink); color:#FFFFFF; }
+  .ck-steps li.on i { background:var(--pop); color:#FFFFFF; }
+  .ck-steps li.done { background:#FFFFFF; color:var(--ink); }
+  .ck-steps li.done i { background:var(--ink); color:#FFFFFF; }
+  .ck-hero h1 { font:800 clamp(30px,5vw,52px)/1.03 'Bricolage Grotesque', sans-serif; letter-spacing:-0.035em; margin:0 0 12px; max-width:16ch; position:relative; z-index:1; text-wrap:balance; }
+  .ck-hero h1 b { color:var(--pop); }
+  .ck-hero > p { margin:0 0 24px; font-size:17px; line-height:1.55; color:#3A3732; max-width:56ch; position:relative; z-index:1; }
+  .ck-summary { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.4fr); gap:12px; position:relative; z-index:1; }
+  .ck-card { background:#FFFFFF; border-radius:18px; padding:16px 18px; }
+  .ck-card.dark { background:var(--ink); color:#FFFFFF; }
+  .ck-card span { display:block; font-size:12px; font-weight:600; color:var(--soft); margin-bottom:6px; }
+  .ck-card.dark span { color:var(--pop); }
+  .ck-card strong { display:block; font:800 18px/1.2 'Bricolage Grotesque', sans-serif; letter-spacing:-0.01em; }
+  .ck-card.dark strong { font-size:28px; }
+  .ck-card em { display:block; font-style:normal; font-size:14px; line-height:1.45; color:#3A3732; }
+  .ck-hero-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:22px; position:relative; z-index:1; }
+  .ck-hero-actions a.ck-btn { text-decoration:none; }
+  .ck-hero-actions small { color:var(--soft); font-size:13px; }
+  .ck-doc-label { display:flex; align-items:center; gap:8px; font:800 18px 'Bricolage Grotesque', sans-serif; margin:30px 0 12px; }
+  .ck-doc-label::before { content:''; width:10px; height:10px; border-radius:50%; background:var(--pop); }
+  .ck-float { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:20; box-shadow:0 12px 30px rgba(20,20,20,.25); text-decoration:none; transition:opacity .25s, transform .25s; }
+  .ck-float.away { opacity:0; pointer-events:none; transform:translate(-50%,20px); }
+  .ck-celebrate { background:var(--ink); color:#FFFFFF; border-radius:28px; padding:clamp(24px,4vw,40px); margin-top:20px; position:relative; overflow:hidden; }
+  .ck-celebrate .ball { position:absolute; right:-40px; top:-40px; width:200px; height:200px; border-radius:50%; background:var(--pop); }
+  .ck-celebrate h2 { font:800 clamp(28px,4.5vw,44px)/1.05 'Bricolage Grotesque', sans-serif; letter-spacing:-0.03em; margin:0 0 10px; position:relative; max-width:14ch; }
+  .ck-celebrate h2 b { color:var(--pop); }
+  .ck-celebrate > p { color:#D9D5CC; font-size:16px; line-height:1.55; margin:0 0 22px; position:relative; max-width:52ch; }
+  .ck-next { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 24px; position:relative; }
+  .ck-next div { background:rgba(255,255,255,.08); border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.45; color:#EAE7E0; }
+  .ck-next b { display:block; color:#FFFFFF; font:800 15px 'Bricolage Grotesque', sans-serif; margin-bottom:4px; }
+  .ck-celebrate .ck-btn { position:relative; }
+  @media (prefers-reduced-motion:no-preference) { .ck-celebrate .ball { animation:ckpop .7s cubic-bezier(.2,1.4,.4,1) both; } @keyframes ckpop { from { transform:scale(0); } to { transform:scale(1); } } }
+  @media (max-width:760px) { .ck-summary, .ck-next { grid-template-columns:minmax(0,1fr); } }
   .ck-sheet-holder { display:flex; justify-content:center; overflow:hidden; border-radius:14px; }
   .ck-sheet-holder .print-sheet { box-shadow:0 10px 30px rgba(20,20,20,0.06); }
   .ck-panel { background:#FFFFFF; border-radius:20px; padding:24px; margin-top:20px; }
@@ -56,10 +90,10 @@
   /* client signature inside the agreement */
   .sign-line .ck-sig-ini { font:700 30px/1 'Caveat', cursive; color:#141414; }
   .sign-line .ck-sig-name { font-size:8pt; color:#6E6A63; margin-left:10px; }
-  @media (max-width:700px) { .ck-grid { grid-template-columns:minmax(0,1fr); } .ck-panel, .ck-intro { padding:20px 18px; } }
+  @media (max-width:700px) { .ck-grid { grid-template-columns:minmax(0,1fr); } .ck-panel { padding:20px 18px; } }
   @media print {
     html, body { background:#FFFFFF !important; }
-    .ck-bar, .ck-intro, .ck-panel, .ck-note { display:none !important; }
+    .ck-bar, .ck-hero, .ck-panel, .ck-note, .ck-doc-label, .ck-float, .ck-celebrate { display:none !important; }
     .ck-wrap { max-width:none; padding:0; }
     .ck-sheet-holder { display:block; overflow:visible; border-radius:0; }
     .ck-sheet-holder .print-sheet { box-shadow:none; }
@@ -84,11 +118,26 @@
   </div>
 
   <div id="ck-main" class="ck-hidden">
-    <div class="ck-intro">
+    <section class="ck-hero" aria-labelledby="ck-hello">
+      <ol class="ck-steps" id="ck-steps">
+        <li data-s="1"><i>1</i>Read</li>
+        <li data-s="2"><i>2</i>Sign</li>
+        <li data-s="3"><i>3</i>Done</li>
+      </ol>
       <h1 id="ck-hello"></h1>
       <p id="ck-intro-text"></p>
-    </div>
+      <div class="ck-summary">
+        <div class="ck-card"><span>Your package</span><strong id="ck-s-pkg"></strong></div>
+        <div class="ck-card dark"><span>Total</span><strong id="ck-s-fee"></strong></div>
+        <div class="ck-card"><span>Payment</span><em id="ck-s-terms"></em></div>
+      </div>
+      <div class="ck-hero-actions">
+        <a class="ck-btn" href="#ck-sign" id="ck-jump">Read below, then sign ↓</a>
+        <small id="ck-s-date"></small>
+      </div>
+    </section>
 
+    <div class="ck-doc-label">Your agreement</div>
     <div class="ck-sheet-holder" id="ck-holder"></div>
 
     <section class="ck-panel" id="ck-sign" aria-labelledby="ck-sign-title">
@@ -113,19 +162,21 @@
       <div class="ck-err" id="ck-err" role="alert"></div>
     </section>
 
-    <section class="ck-panel ck-hidden" id="ck-signed" aria-live="polite">
-      <div class="ck-done">
-        <div class="ck-tick" aria-hidden="true">✓</div>
-        <div>
-          <h2 id="ck-done-title"></h2>
-          <p id="ck-done-text" style="margin:0 0 18px;color:#3A3732;font-size:15px;line-height:1.55"></p>
-          <button class="ck-btn dark" id="ck-pdf" type="button"></button>
-        </div>
+    <section class="ck-celebrate ck-hidden" id="ck-signed" aria-live="polite">
+      <div class="ball" aria-hidden="true"></div>
+      <h2 id="ck-done-title"></h2>
+      <p id="ck-done-text"></p>
+      <div class="ck-next">
+        <div><b>Check your inbox</b>A signed copy is on its way to <span id="ck-next-email"></span>.</div>
+        <div><b>Payment</b>The bank details and payment schedule are in the agreement above.</div>
+        <div><b>Questions?</b>Reply to the email, or write to hello@coachkris.co.uk.</div>
       </div>
+      <button class="ck-btn" id="ck-pdf" type="button"></button>
     </section>
 
     <p class="ck-note" id="ck-note"></p>
   </div>
+  <a class="ck-btn dark ck-float ck-hidden" href="#ck-sign" id="ck-float">Ready? Sign your agreement ↓</a>
 </div>
 
 <script>
@@ -135,13 +186,13 @@
     en: {
       status_open: 'Ready to sign', status_signed: 'Signed', loading: 'Loading your agreement…',
       invalid_t: 'This link isn’t valid', invalid_p: 'It may have been copied incompletely or changed. Please ask Kris for a new link at hello.coachkris@gmail.com.',
-      hello: n => `Hi ${n}, here’s your coaching agreement<b>.</b>`,
-      intro: 'Take your time to read it through. When you’re happy, sign it at the bottom of the page. It only takes a moment.',
+      hello: n => `Hi ${n}, let’s make it official<b>.</b>`,
+      intro: 'Here’s everything we agreed, in one place. Have a read through your agreement below, then sign at the bottom. It takes about a minute.',
       sign_t: 'Sign your agreement<b>.</b>', sign_p: 'Type your full name exactly as it appears on the agreement. Your initials become your signature.',
       name_l: 'Your full name', name_hint: n => `As on the agreement: ${n}`, sig_l: 'Your signature', sig_empty: 'Your initials will appear here',
       agree: 'I have read and agree to this agreement, and I’m signing it electronically.', sign_btn: 'Sign agreement', signing: 'Signing…',
       mismatch: n => `Please type your name exactly as on the agreement: ${n}`, failed: 'Something went wrong. Please try again, or email hello.coachkris@gmail.com.',
-      done_t: 'Signed. Welcome aboard<b>.</b>', done_p: (d, e) => `You signed on ${d}. A copy has been emailed to ${e}.`,
+      done_t: 'Signed. Let’s go get it<b>.</b>', done_p: (d, e) => `You signed on ${d}. A copy has been emailed to ${e}.`,
       done_view: d => `This agreement was signed on ${d}.`, pdf: 'Download PDF',
       note: 'Signed electronically. Your name, the time, your device and a fingerprint of this document are recorded to keep the agreement secure.',
       date: 'Date: '
@@ -248,7 +299,18 @@
   window.addEventListener('beforeprint', beforePrint);
   window.addEventListener('afterprint', fitSheet);
 
+  function setStep(n) {
+    document.querySelectorAll('#ck-steps li').forEach(li => {
+      const k = +li.dataset.s;
+      li.classList.toggle('on', k === n);
+      li.classList.toggle('done', k < n);
+    });
+  }
+
   function setSignedView(rec, justSigned) {
+    setStep(3);
+    $('ck-float').classList.add('ck-hidden');
+    $('ck-jump').classList.add('ck-hidden');
     showSignature(rec);
     $('ck-sign').classList.add('ck-hidden');
     $('ck-signed').classList.remove('ck-hidden');
@@ -308,6 +370,12 @@
     if (typeof setLanguage === 'function') setLanguage('en'); else fillAgreement();
     fillAgreement();
 
+    $('ck-s-pkg').textContent = C.pkg;
+    $('ck-s-fee').textContent = C.fee;
+    $('ck-s-terms').textContent = C.terms;
+    $('ck-s-date').textContent = C.date ? 'Agreement date: ' + C.date : '';
+    $('ck-next-email').textContent = C.email;
+    setStep(1);
     const first = C.name.split(/\s+/)[0];
     setHTML('ck-hello', L.hello(escapeHTML(first)));
     $('ck-intro-text').textContent = L.intro;
@@ -332,6 +400,20 @@
 
     if (v.signed) setSignedView(v.signed, false);
 
+    if (!v.signed) {
+      const fl = $('ck-float');
+      fl.classList.remove('ck-hidden');
+      try {
+        const seen = new Map();
+        const io = new IntersectionObserver(es => {
+          es.forEach(e => seen.set(e.target.id || 'hero', e.isIntersecting));
+          fl.classList.toggle('away', [...seen.values()].some(Boolean));
+          if (seen.get('ck-sign')) setStep(2);
+        }, { threshold: 0.15 });
+        io.observe($('ck-sign'));
+        io.observe(document.querySelector('.ck-hero'));
+      } catch (e) {}
+    }
     $('ck-name').addEventListener('input', refreshSignButton);
     $('ck-agree').addEventListener('change', refreshSignButton);
     $('ck-sign-btn').addEventListener('click', sign);

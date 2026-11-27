@@ -128,7 +128,37 @@ async function sendEmail({ to, subject, html, text, replyTo }) {
   return r.json().catch(() => ({}));
 }
 
+
+// Branded email layout shared by the invitation and the signed-copy emails.
+// Built with tables and inline styles so it looks right in Gmail, Outlook and Apple Mail.
+function emailShell({ preheader, eyebrow, title, intro, cards, button, after, footerNote, origin }) {
+  const logo = (origin || 'https://www.coachkris.co.uk') + '/favicon-180.png';
+  const cardRows = (cards || []).map(([k, v, dark]) => dark
+    ? `<td style="background:#141414;border-radius:14px;padding:14px 16px;vertical-align:top"><div style="font-size:12px;font-weight:700;color:#FF6B00;margin-bottom:4px">${esc(k)}</div><div style="font-size:24px;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px">${esc(v)}</div></td>`
+    : `<td style="background:#FFFFFF;border-radius:14px;padding:14px 16px;vertical-align:top"><div style="font-size:12px;font-weight:700;color:#6E6A63;margin-bottom:4px">${esc(k)}</div><div style="font-size:15px;font-weight:700;color:#141414;line-height:1.35">${esc(v)}</div></td>`
+  ).join('<td style="width:10px"></td>');
+  return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
+<body style="margin:0;padding:0;background:#F7F6F2;font-family:Helvetica,Arial,sans-serif;color:#141414">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader || '')}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F6F2"><tr><td align="center" style="padding:28px 14px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px">
+<tr><td style="padding:0 4px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td><img src="${logo}" width="40" height="40" alt="" style="display:block;border-radius:10px"></td>
+<td style="padding-left:10px;font-size:22px;font-weight:800;letter-spacing:-0.6px;color:#141414">coach kris<span style="color:#FF6B00">.</span></td></tr></table></td></tr>
+<tr><td style="background:#FFEBD6;border-radius:24px;padding:28px 26px">
+${eyebrow ? `<div style="display:inline-block;background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:#CC5500;margin-bottom:14px">${esc(eyebrow)}</div>` : ''}
+<div style="font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#141414;margin-bottom:12px">${title}</div>
+<div style="font-size:16px;line-height:1.6;color:#3A3732">${intro}</div>
+${cardRows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr>${cardRows}</tr></table>` : ''}
+${button ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td style="background:#FF6B00;border-radius:999px"><a href="${esc(button.url)}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none">${esc(button.label)}</a></td></tr></table>` : ''}
+</td></tr>
+${after || ''}
+<tr><td style="padding:18px 4px 0;font-size:12px;line-height:1.6;color:#6E6A63;text-align:center">${footerNote ? esc(footerNote) + '<br>' : ''}coach kris. · Life, longevity &amp; business coaching · coachkris.co.uk</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 module.exports = {
+  emailShell,
   OWNER_EMAIL_DEFAULT, b64url, seal, open, clean, normaliseName, initials, sha256, isEmail, esc,
   siteOrigin, clientIp, readBody, send, sendEmail
 };
