@@ -7,16 +7,8 @@
 
 const C = require('./_contract');
 
-const SUBJECTS = {
-  en: 'Your signed coaching agreement',
-  es: 'Tu acuerdo de coaching firmado',
-  sk: 'Váš podpísaný koučingový dohovor'
-};
-const INTRO = {
-  en: n => `Hi ${n},<br><br>Thank you for signing. Your coaching agreement is attached below for your records. I'm really looking forward to working with you.<br><br>Kris`,
-  es: n => `Hola ${n},<br><br>Gracias por firmar. Abajo tienes tu acuerdo de coaching para tus archivos. Tengo muchas ganas de empezar a trabajar contigo.<br><br>Kris`,
-  sk: n => `Dobrý deň, ${n},<br><br>ďakujem za podpis. Nižšie nájdete svoj koučingový dohovor pre vaše záznamy. Teším sa na našu spoluprácu.<br><br>Kris`
-};
+const SUBJECT = 'Your signed coaching agreement';
+const INTRO = n => `Hi ${n},<br><br>Thank you for signing. Your coaching agreement is below for your records. I'm really looking forward to working with you.<br><br>Kris`;
 
 function recordTable(rec, contract) {
   const rows = [
@@ -78,14 +70,13 @@ module.exports = async (req, res) => {
     const s = C.seal(rec);
     const viewUrl = C.siteOrigin(req) + '/contract.html?t=' + body.t + '&s=' + s;
 
-    const lang = SUBJECTS[contract.lang] ? contract.lang : 'en';
     const owner = process.env.OWNER_EMAIL || C.OWNER_EMAIL_DEFAULT;
     const plain = text + '\n\n---\nSigned by ' + rec.typedName + ' (' + rec.initials + ') at ' + rec.signedAt + ' UTC\nIP ' + rec.ip + '\nFingerprint ' + rec.hash + '\nView: ' + viewUrl;
 
     await C.sendEmail({
       to: contract.email,
-      subject: SUBJECTS[lang] + ' · ' + contract.id,
-      html: emailHtml(INTRO[lang](C.esc(contract.name.split(' ')[0])), rec, contract, text, viewUrl),
+      subject: SUBJECT + ' · ' + contract.id,
+      html: emailHtml(INTRO(C.esc(contract.name.split(' ')[0])), rec, contract, text, viewUrl),
       text: plain,
       replyTo: owner
     });

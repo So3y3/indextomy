@@ -145,34 +145,6 @@
       done_view: d => `This agreement was signed on ${d}.`, pdf: 'Download PDF',
       note: 'Signed electronically. Your name, the time, your device and a fingerprint of this document are recorded to keep the agreement secure.',
       date: 'Date: '
-    },
-    es: {
-      status_open: 'Listo para firmar', status_signed: 'Firmado', loading: 'Cargando tu acuerdo…',
-      invalid_t: 'Este enlace no es válido', invalid_p: 'Puede que se haya copiado incompleto o se haya modificado. Pide a Kris un enlace nuevo en hello.coachkris@gmail.com.',
-      hello: n => `Hola ${n}, aquí tienes tu acuerdo de coaching<b>.</b>`,
-      intro: 'Tómate tu tiempo para leerlo. Cuando estés conforme, fírmalo al final de la página. Solo lleva un momento.',
-      sign_t: 'Firma tu acuerdo<b>.</b>', sign_p: 'Escribe tu nombre completo tal y como aparece en el acuerdo. Tus iniciales serán tu firma.',
-      name_l: 'Tu nombre completo', name_hint: n => `Como en el acuerdo: ${n}`, sig_l: 'Tu firma', sig_empty: 'Aquí aparecerán tus iniciales',
-      agree: 'He leído y acepto este acuerdo, y lo firmo electrónicamente.', sign_btn: 'Firmar acuerdo', signing: 'Firmando…',
-      mismatch: n => `Escribe tu nombre exactamente como en el acuerdo: ${n}`, failed: 'Algo ha fallado. Inténtalo de nuevo o escribe a hello.coachkris@gmail.com.',
-      done_t: 'Firmado. ¡Bienvenido/a<b>!</b>', done_p: (d, e) => `Firmaste el ${d}. Te hemos enviado una copia a ${e}.`,
-      done_view: d => `Este acuerdo se firmó el ${d}.`, pdf: 'Descargar PDF',
-      note: 'Firmado electrónicamente. Se registran tu nombre, la hora, tu dispositivo y una huella de este documento para mantener el acuerdo seguro.',
-      date: 'Fecha: '
-    },
-    sk: {
-      status_open: 'Pripravené na podpis', status_signed: 'Podpísané', loading: 'Načítavam vašu dohodu…',
-      invalid_t: 'Tento odkaz nie je platný', invalid_p: 'Možno bol skopírovaný neúplne alebo bol zmenený. Požiadajte Krisa o nový odkaz na hello.coachkris@gmail.com.',
-      hello: n => `Dobrý deň, ${n}, tu je vaša koučingová dohoda<b>.</b>`,
-      intro: 'Pokojne si ju prečítajte. Keď budete súhlasiť, podpíšte ju na konci stránky. Trvá to len chvíľu.',
-      sign_t: 'Podpíšte dohodu<b>.</b>', sign_p: 'Napíšte svoje celé meno presne tak, ako je uvedené v dohode. Vaše iniciály budú vaším podpisom.',
-      name_l: 'Vaše celé meno', name_hint: n => `Ako v dohode: ${n}`, sig_l: 'Váš podpis', sig_empty: 'Tu sa zobrazia vaše iniciály',
-      agree: 'Prečítal(a) som si túto dohodu, súhlasím s ňou a podpisujem ju elektronicky.', sign_btn: 'Podpísať dohodu', signing: 'Podpisujem…',
-      mismatch: n => `Napíšte svoje meno presne ako v dohode: ${n}`, failed: 'Niečo sa pokazilo. Skúste to znova alebo napíšte na hello.coachkris@gmail.com.',
-      done_t: 'Podpísané. Vitajte<b>!</b>', done_p: (d, e) => `Podpísali ste ${d}. Kópiu sme poslali na ${e}.`,
-      done_view: d => `Táto dohoda bola podpísaná ${d}.`, pdf: 'Stiahnuť PDF',
-      note: 'Podpísané elektronicky. Na ochranu dohody sa zaznamenáva vaše meno, čas, zariadenie a odtlačok tohto dokumentu.',
-      date: 'Dátum: '
     }
   };
 
@@ -328,13 +300,12 @@
     catch (e) { showInvalid(); return; }
     if (!v.valid) { showInvalid(); return; }
     C = v.contract;
-    L = UI[C.lang] || UI.en;
-    locale = ({ en: 'en-GB', es: 'es-ES', sk: 'sk-SK' })[C.lang] || 'en-GB';
-    document.documentElement.lang = C.lang;
+    L = UI.en;
+    locale = 'en-GB';
     $('ck-loading-title').textContent = L.loading;
 
     await loadAgreement();
-    if (typeof setLanguage === 'function') setLanguage(C.lang); else fillAgreement();
+    if (typeof setLanguage === 'function') setLanguage('en'); else fillAgreement();
     fillAgreement();
 
     const first = C.name.split(/\s+/)[0];

@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
     }
 
     const c = body.contract || {};
-    const lang = ['en', 'es', 'sk'].includes(c.lang) ? c.lang : 'en';
+    const lang = 'en'; // online signing is English only
     const contract = {
       v: 1,
       id: 'CK-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + crypto.randomBytes(3).toString('hex').toUpperCase(),

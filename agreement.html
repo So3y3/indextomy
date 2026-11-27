@@ -674,7 +674,7 @@
 
             <div id="esign-section">
                 <h2 class="section-title">Send for Online Signing</h2>
-                <p class="section-desc">Creates a private, locked link. The client reads the agreement on coachkris.co.uk, types their name and signs. You both get a signed copy by email.</p>
+                <p class="section-desc">Creates a private, locked link (English agreement). The client reads the agreement on coachkris.co.uk, types their name and signs. You both get a signed copy by email.</p>
                 <div class="form-group">
                     <label for="esignKey">Signing key</label>
                     <input type="password" id="esignKey" class="form-control" autocomplete="off" placeholder="Your ADMIN_KEY from Vercel">
@@ -1261,6 +1261,8 @@
         var box = document.getElementById('esignResult');
         err.textContent = '';
         box.style.display = 'none';
+        // online signing is English only
+        if (currentLang !== 'en') { document.getElementById('contractLang').value = 'en'; setLanguage('en'); }
         updateContract();
         var key = document.getElementById('esignKey').value.trim();
         var email = document.getElementById('inputClientEmail').value.trim();
@@ -1276,7 +1278,7 @@
         var payload = {
             key: key,
             contract: {
-                lang: currentLang,
+                lang: 'en',
                 name: name,
                 email: email,
                 pkg: document.getElementById('displaySelectedPackage').innerText,
