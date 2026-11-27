@@ -1067,11 +1067,12 @@
     };
 
     try {
-      var res = await fetch('https://formspree.io/f/xwvdvbon', {
+      var res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'New Intake: ' + d.firstName + ' ' + d.lastName + ' (' + d.coachingTypes + ')',
+          access_key: 'bf4af9a0-b43a-4bf9-97fc-889109234018',
+          subject: 'New Intake: ' + d.firstName + ' ' + d.lastName + ' (' + d.coachingTypes + ')',
           email: d.email,
           name: d.firstName + ' ' + d.lastName,
           message: buildEmailBody(d)

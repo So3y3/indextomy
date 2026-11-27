@@ -981,8 +981,9 @@
             <input type="text" id="tkLast" name="surname" placeholder="Surname" autocomplete="family-name" required>
             <input type="email" id="tkEmail" name="email" placeholder="Email address" autocomplete="email" required>
           </div>
-          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_subject" value="Toolkit access signup (For coaches page)">
+          <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="subject" value="Toolkit access signup (For coaches page)">
+          <input type="hidden" name="access_key" value="bf4af9a0-b43a-4bf9-97fc-889109234018">
           <p class="tk-err" id="tkErr"></p>
           <button class="btn-tool" type="submit">Unlock the toolkit</button>
         </form>
@@ -1982,7 +1983,7 @@ __fpScale();
       return;
     }
     var data = new FormData(form);
-    fetch('https://formspree.io/f/xkolgold', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST', body: data, headers: { 'Accept': 'application/json' }
     }).then(function(r){ if(r.ok){ fakeSuccess(); } else { throw new Error('bad status'); } })
       .catch(function(){ err.textContent = "That didn't go through. Try again in a moment.";

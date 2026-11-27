@@ -2351,10 +2351,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       btn.textContent = 'Sending…';
       btn.disabled = true;
       try {
-        const res = await fetch('https://formspree.io/f/xkolgold', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email, _subject: 'New subscriber: ' + email })
+          body: JSON.stringify({ access_key: 'bf4af9a0-b43a-4bf9-97fc-889109234018', email, subject: 'New subscriber: ' + email })
         });
         if (res.ok) {
           msg.classList.add('show');

@@ -196,7 +196,8 @@
     <p class="legal-line">By purchasing, you agree to the <a href="https://www.coachkris.co.uk/legal.html">Coach Kris Terms &amp; Conditions and Privacy Policy</a>.</p>
     <div class="claim-form" id="formFull">
       <form>
-        <input type="hidden" name="_subject" value="Offer Claim - Alignment + 3 sessions for $103" />
+        <input type="hidden" name="subject" value="Offer Claim - Alignment + 3 sessions for $103" />
+        <input type="hidden" name="access_key" value="bf4af9a0-b43a-4bf9-97fc-889109234018">
         <input type="hidden" name="offer" value="Alignment + 3 sessions ($103)" />
         <input type="text" name="name" placeholder="Your name" required />
         <input type="email" name="email" placeholder="Your email" required />
@@ -225,7 +226,8 @@
     <p class="legal-line">By purchasing, you agree to the <a href="https://www.coachkris.co.uk/legal.html">Coach Kris Terms &amp; Conditions and Privacy Policy</a>.</p>
     <div class="claim-form" id="formAlignment">
       <form>
-        <input type="hidden" name="_subject" value="Offer Claim - Alignment only for $47" />
+        <input type="hidden" name="subject" value="Offer Claim - Alignment only for $47" />
+        <input type="hidden" name="access_key" value="bf4af9a0-b43a-4bf9-97fc-889109234018">
         <input type="hidden" name="offer" value="Alignment only ($47)" />
         <input type="text" name="name" placeholder="Your name" required />
         <input type="email" name="email" placeholder="Your email" required />
@@ -247,7 +249,7 @@
 
 <script>
   // ─── Claim This Offer (form-gate) ───
-  var FORMSPREE = 'https://formspree.io/f/xwvdvbon';
+  var FORMSPREE = 'https://api.web3forms.com/submit';
 
   function setupClaim(btnId, formId) {
     var btn = document.getElementById(btnId);
@@ -264,7 +266,7 @@
       var data = new FormData(form);
       fetch(FORMSPREE, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
         .then(function() { form.style.display = 'none'; msg.style.display = 'block'; })
-        .catch(function() { form.style.display = 'none'; msg.style.display = 'block'; msg.textContent = 'Something went wrong. Email me directly at kristian.sokol@icloud.com'; });
+        .catch(function() { form.style.display = 'none'; msg.style.display = 'block'; msg.textContent = 'Something went wrong. Email me directly at hello.coachkris@gmail.com'; });
     });
   }
   setupClaim('claimFull', 'formFull');

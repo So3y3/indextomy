@@ -193,7 +193,8 @@
     <p class="legal-line">By purchasing, you agree to the <a href="https://www.coachkris.co.uk/legal.html">Coach Kris Terms &amp; Conditions and Privacy Policy</a>.</p>
     <div class="claim-form" id="form12Week">
       <form>
-        <input type="hidden" name="_subject" value="Offer Claim - 12 week coaching for $300" />
+        <input type="hidden" name="subject" value="Offer Claim - 12 week coaching for $300" />
+        <input type="hidden" name="access_key" value="bf4af9a0-b43a-4bf9-97fc-889109234018">
         <input type="hidden" name="offer" value="12 week coaching ($300)" />
         <input type="text" name="name" placeholder="Your name" required />
         <input type="email" name="email" placeholder="Your email" required />
@@ -212,7 +213,7 @@
 </footer>
 
 <script>
-  var FORMSPREE = 'https://formspree.io/f/xwvdvbon';
+  var FORMSPREE = 'https://api.web3forms.com/submit';
   function setupClaim(btnId, formId) {
     var btn = document.getElementById(btnId);
     var formWrap = document.getElementById(formId);
@@ -228,7 +229,7 @@
       var data = new FormData(form);
       fetch(FORMSPREE, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
         .then(function() { form.style.display = 'none'; msg.style.display = 'block'; })
-        .catch(function() { form.style.display = 'none'; msg.style.display = 'block'; msg.textContent = 'Something went wrong. Email me directly at kristian.sokol@icloud.com'; });
+        .catch(function() { form.style.display = 'none'; msg.style.display = 'block'; msg.textContent = 'Something went wrong. Email me directly at hello.coachkris@gmail.com'; });
     });
   }
   setupClaim('claim12Week', 'form12Week');

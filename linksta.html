@@ -276,7 +276,7 @@
         <input type="text" id="mName" name="name" placeholder="Your name" autocomplete="name" required>
         <input type="email" id="mEmail" name="email" placeholder="Your email" autocomplete="email" required>
         <textarea id="mMsg" name="message" placeholder="What's on your mind?" required></textarea>
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="send" id="mBtn">Send it <span aria-hidden="true">&rarr;</span></button>
       </form>
       <p class="fine">Private, never shared. <a href="/legal.html">Privacy bit</a>.</p>
@@ -328,7 +328,7 @@
 
 <script>
 (function(){
-  var ENDPOINT = 'https://formspree.io/f/xwvdvbon';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
   var form = document.getElementById('miniForm');
   var wrap = document.getElementById('miniWrap');
   var ok = document.getElementById('miniOk');
@@ -348,7 +348,7 @@
     if(!good) return;
 
     // bot guards: honeypot filled or sent in under 3 seconds = fake success, nothing sent
-    var hp = form.querySelector('[name=_gotcha]').value;
+    var hp = form.querySelector('[name=botcheck]').value;
     if(hp || (Date.now() - started) < 3000){ show(); return; }
 
     btn.disabled = true; btn.firstChild.nodeValue = 'Sending... ';
@@ -356,8 +356,8 @@
     fd.append('name', n.value.trim());
     fd.append('email', m.value.trim());
     fd.append('message', t.value.trim());
-    fd.append('_subject', 'Quick message from the links page (coachkris.co.uk/linksta)');
-    fd.append('_gotcha', '');
+    fd.append('subject', 'Quick message from the links page (coachkris.co.uk/linksta)');
+    fd.append('access_key', 'bf4af9a0-b43a-4bf9-97fc-889109234018');
 
     fetch(ENDPOINT, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw new Error('bad'); show(); })
