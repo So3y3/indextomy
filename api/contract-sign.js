@@ -118,7 +118,7 @@ module.exports = async (req, res) => {
       subject: SUBJECT + ' · ' + contract.id,
       html: emailHtml(INTRO(C.esc(contract.name.split(' ')[0])), rec, contract, text, viewUrl, C.siteOrigin(req), false),
       text: plain,
-      replyTo: owner
+      replyTo: C.REPLY_TO
     });
     await C.sendEmail({
       to: owner,

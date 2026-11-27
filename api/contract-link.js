@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
       const owner = process.env.OWNER_EMAIL || C.OWNER_EMAIL_DEFAULT;
       await C.sendEmail({
         to: contract.email,
-        replyTo: owner,
+        replyTo: C.REPLY_TO,
         subject: 'Your coaching agreement is ready to sign',
         text: `Hi ${contract.name.split(' ')[0]},\n\nYour coaching agreement for ${contract.pkg} (${contract.fee}) is ready. Read it and sign here:\n${url}\n\nAny questions, just reply to this email.\n\nKris`,
         html: C.emailShell({

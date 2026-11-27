@@ -11,6 +11,8 @@
 const crypto = require('crypto');
 
 const OWNER_EMAIL_DEFAULT = 'hello.coachkris@gmail.com';
+// Where client replies go (shown as Reply-To on client emails)
+const REPLY_TO = process.env.REPLY_TO || 'hello@coachkris.co.uk';
 const MAX_FIELD = 2000;
 
 function b64url(buf) {
@@ -164,6 +166,6 @@ ${after || ''}
 
 module.exports = {
   emailShell,
-  OWNER_EMAIL_DEFAULT, b64url, seal, open, clean, normaliseName, initials, sha256, isEmail, esc,
+  OWNER_EMAIL_DEFAULT, REPLY_TO, b64url, seal, open, clean, normaliseName, initials, sha256, isEmail, esc,
   siteOrigin, clientIp, readBody, send, sendEmail
 };
