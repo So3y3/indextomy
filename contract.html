@@ -78,8 +78,8 @@
   .ck-foot { background:var(--card); border:1.5px solid var(--line); border-radius:28px; padding:22px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; font-size:.9rem; color:var(--soft); }
   .ck-foot .brand { color:var(--ink); }
   .ck-note { text-align:center; font-size:.8rem; color:var(--soft); margin:0 0 18px; }
-  .ck-float { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:40; width:auto; padding:14px 24px; transition:opacity .25s, transform .25s; }
-  .ck-float.away { opacity:0; pointer-events:none; transform:translate(-50%,20px); }
+  .ck-float { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:40; width:auto; padding:14px 24px; transition:opacity .3s; }
+  .ck-float.away { opacity:0; pointer-events:none; }
   .ck-hidden { display:none !important; }
   .ck-msg { max-width:640px; margin:0 auto; text-align:center; }
   .ck-msg h1 { font:800 2rem/1.1 'Bricolage Grotesque', sans-serif; margin:0 0 10px; }
@@ -409,11 +409,13 @@
       fl.classList.remove('ck-hidden');
       try {
         const seen = new Map();
+        let reachedSign = false;
         const io = new IntersectionObserver(es => {
           es.forEach(e => seen.set(e.target.id || 'hero', e.isIntersecting));
-          fl.classList.toggle('away', [...seen.values()].some(Boolean));
-          if (seen.get('ck-sign')) setStep(2);
-        }, { threshold: 0.15 });
+          if (seen.get('ck-sign')) { reachedSign = true; setStep(2); }
+          // Once they've reached the signing box, the reminder stays hidden for good
+          fl.classList.toggle('away', reachedSign || [...seen.values()].some(Boolean));
+        }, { threshold: 0 });
         io.observe($('ck-sign'));
         io.observe(document.querySelector('.ck-hero'));
       } catch (e) {}
@@ -422,7 +424,14 @@
     $('ck-agree').addEventListener('change', refreshSignButton);
     $('ck-sign-btn').addEventListener('click', sign);
     $('ck-pdf').addEventListener('click', () => window.print());
-    window.addEventListener('resize', fitSheet);
+    // Phones fire 'resize' while scrolling (the address bar slides in and out).
+    // Only refit when the width really changes, so the page doesn't jump.
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      fitSheet();
+    });
   }
 
   start().catch(() => showInvalid());
