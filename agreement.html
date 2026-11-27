@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no, address=no, email=no">
     <title>Client Agreement | Coach Kris</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
         /* ─── LOCK SCREEN ─── */
@@ -392,6 +392,51 @@
             .financial-box, .bank-box { margin-top: 8px !important; margin-bottom: 8px !important; }
         }
 
+        /* ─── COACH KRIS BRAND · contract document (Nov 2026) ─── */
+        .print-sheet {
+            --slate-50: #F7F6F2; --slate-100: #EFECE6; --slate-200: #EAE7E0; --slate-300: #D9D5CC;
+            --slate-500: #6E6A63; --slate-600: #57534C; --slate-700: #3A3732; --slate-800: #242220;
+            --slate-900: #141414; --slate-950: #141414;
+            --emerald-50: #FFEBD6; --emerald-100: #FFD9B8; --emerald-500: #FF6B00; --emerald-600: #141414;
+            --emerald-700: #CC5500; --emerald-800: #141414;
+            --amber-50: #FFEBD6; --amber-500: #FF6B00;
+            font-family: 'Instrument Sans', 'Inter', sans-serif;
+            color: #141414;
+            border-color: #EAE7E0;
+        }
+        .print-sheet strong { font-weight: 600; color: #141414; }
+        .contract-header { align-items: center; border-bottom: 1.5px solid #141414; }
+        .contract-logo { display: flex; align-items: center; gap: 12px; }
+        .contract-mark { width: 44px; height: 44px; flex: none; display: block; }
+        .contract-logo h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 1.05; color: #141414; }
+        .contract-logo p { font-family: 'Instrument Sans', sans-serif; color: #CC5500; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 10px; margin-top: 3px; }
+        .contract-contact { line-height: 1.6; }
+        .contract-contact .website { color: #141414; }
+        .contract-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; text-transform: none; text-align: left; line-height: 1.1; margin-bottom: 16px; }
+        .contract-title::after { content: '.'; color: #FF6B00; }
+        .metadata-grid { background: #F7F6F2; border: none; border-radius: 10px; padding: 12px 16px; }
+        .metadata-col .label { color: #6E6A63; font-weight: 600; }
+        .metadata-col .value { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: -0.01em; color: #141414; }
+        .contract-body h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: -0.01em; text-transform: none; color: #141414; border-bottom: none; padding-bottom: 0; display: flex; align-items: center; gap: 7px; }
+        .contract-body h3::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #FF6B00; flex: none; }
+        .contract-body li::marker { color: #CC5500; font-weight: 700; }
+        .disclaimer-box { background: #FFEBD6; border-left: none; border-radius: 8px; padding: 10px 12px; color: #242220; }
+        .disclaimer-box strong { color: #CC5500; }
+        .financial-box { background: #141414; border: none; border-radius: 12px; padding: 14px 18px; color: #FFFFFF; }
+        .financial-col .lbl { color: #FF6B00; font-weight: 700; }
+        .financial-col .num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: #FFFFFF; }
+        .financial-col .terms { color: #FFFFFF; font-weight: 500; }
+        .bank-box { background: #F7F6F2; border: none; border-radius: 10px; }
+        .bank-box .bank-title { color: #141414; }
+        .bank-row .b-value { color: #141414; }
+        .signatures-grid { border-top: 1.5px solid #141414; }
+        .sign-line { border-bottom-color: #141414; }
+        .sign-line span.autograph { color: #141414; }
+        .sign-line span.placeholder { color: #B9B4AA; }
+        .sheet-footer { color: #6E6A63; border-top-color: #EAE7E0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .footer-mark { width: 26px; height: 26px; display: block; margin-bottom: 4px; }
+        .sheet-footer.no-print .footer-mark { display: none; }
+
         </style>
 </head>
 <body>
@@ -627,8 +672,11 @@
                 <div>
                     <div class="contract-header">
                         <div class="contract-logo">
-                            <h2>Kristian Sokol</h2>
-                            <p data-i18n="coach_title">Life &amp; Longevity Coach</p>
+                            <svg class="contract-mark" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="ck-k" d="M798.60 717.02 L798.37 717.25 L180.46 717.25 L180.23 717.02 L180.23 578.25 L180.46 578.02 L366.18 578.02 L366.64 577.55 L366.64 528.54 L366.41 528.31 L366.41 525.54 L365.95 523.47 L365.95 520.71 L365.26 517.26 L365.26 515.42 L364.57 512.66 L364.57 511.05 L363.19 505.75 L363.19 504.60 L362.73 503.68 L362.50 501.84 L362.04 501.15 L361.81 499.77 L361.11 498.62 L360.88 497.24 L357.43 489.64 L355.36 486.19 L351.91 481.36 L343.16 472.61 L336.03 467.32 L327.52 462.49 L321.53 459.96 L319.69 459.50 L319.00 459.04 L318.31 459.04 L317.16 458.35 L316.47 458.35 L314.86 457.66 L313.94 457.66 L310.72 456.50 L308.64 456.27 L306.80 455.58 L305.65 455.58 L303.81 454.89 L302.66 454.89 L300.82 454.20 L299.67 454.20 L297.83 453.51 L296.45 453.51 L294.38 452.82 L293.00 452.82 L290.92 452.13 L289.54 452.13 L287.47 451.44 L286.09 451.44 L283.79 450.75 L282.18 450.75 L279.65 450.06 L278.04 450.06 L271.36 448.68 L269.29 448.68 L266.30 447.99 L264.23 447.99 L262.85 447.53 L259.40 447.30 L256.40 446.61 L254.10 446.61 L250.88 445.92 L248.58 445.92 L245.36 445.23 L243.06 445.23 L239.83 444.54 L237.53 444.54 L234.31 443.85 L232.01 443.85 L228.79 443.16 L224.88 442.93 L223.27 442.47 L220.96 442.47 L217.51 441.78 L215.44 441.78 L211.99 441.09 L209.92 441.09 L206.47 440.40 L204.39 440.40 L200.94 439.71 L198.87 439.71 L198.64 439.48 L193.35 439.01 L189.90 438.32 L187.82 438.32 L184.37 437.63 L182.07 437.63 L181.84 437.40 L180.69 437.40 L180.23 436.94 L180.23 283.21 L181.38 282.98 L181.61 283.21 L184.14 283.44 L185.29 283.91 L186.90 283.91 L188.98 284.60 L190.59 284.60 L191.74 285.06 L194.27 285.29 L196.57 285.98 L198.18 285.98 L200.25 286.67 L201.86 286.67 L203.01 287.13 L205.54 287.36 L207.85 288.05 L209.23 288.05 L211.53 288.74 L213.14 288.74 L214.29 289.20 L216.82 289.43 L219.12 290.12 L220.50 290.12 L222.80 290.81 L224.42 290.81 L225.57 291.27 L228.10 291.50 L230.40 292.19 L231.78 292.19 L234.08 292.88 L235.69 292.88 L236.84 293.34 L239.37 293.57 L241.68 294.26 L243.06 294.26 L245.36 294.95 L246.97 294.95 L249.04 295.64 L250.65 295.64 L251.80 296.10 L254.33 296.33 L256.63 297.02 L258.02 297.02 L260.32 297.71 L261.93 297.71 L263.08 298.17 L265.61 298.40 L267.91 299.09 L269.29 299.09 L271.59 299.78 L273.20 299.78 L274.35 300.24 L276.89 300.47 L279.19 301.17 L280.57 301.17 L282.87 301.86 L284.48 301.86 L286.78 302.55 L288.16 302.55 L293.69 303.93 L295.07 303.93 L297.14 304.62 L298.29 304.62 L300.36 305.31 L301.74 305.31 L303.81 306.00 L304.96 306.00 L312.56 308.07 L313.48 308.07 L315.09 308.76 L316.24 308.76 L317.85 309.45 L321.53 310.14 L323.14 310.83 L324.52 311.06 L325.21 311.52 L326.13 311.52 L327.52 312.21 L328.44 312.21 L329.82 312.90 L330.51 312.90 L332.12 313.59 L333.50 313.82 L334.19 314.28 L335.11 314.28 L335.80 314.74 L337.18 314.97 L342.24 317.04 L342.93 317.04 L344.08 317.73 L344.78 317.73 L345.93 318.43 L346.62 318.43 L347.77 319.12 L348.46 319.12 L349.61 319.81 L350.30 319.81 L351.45 320.50 L352.14 320.50 L353.06 321.19 L353.75 321.19 L354.67 321.88 L355.36 321.88 L356.28 322.57 L358.35 323.26 L365.26 326.71 L372.39 330.85 L382.52 337.99 L388.27 342.82 L393.33 347.65 L400.24 355.48 L404.84 361.92 L408.29 367.67 L411.97 375.04 L414.74 381.48 L415.43 384.24 L416.12 385.39 L416.12 386.08 L417.50 389.54 L417.50 390.23 L418.19 391.84 L418.19 392.76 L418.88 394.37 L418.88 395.29 L419.57 396.90 L419.57 397.82 L420.26 399.66 L420.26 401.04 L420.95 403.11 L420.95 404.26 L421.64 406.34 L421.64 407.72 L422.10 408.87 L422.33 411.40 L423.02 413.70 L423.02 415.77 L423.25 416.00 L423.25 417.61 L423.71 419.68 L424.17 428.66 L424.40 428.89 L424.40 439.01 L424.63 439.24 L424.63 441.09 L424.40 441.32 L424.40 452.82 L424.17 453.05 L424.17 456.04 L423.94 456.27 L423.94 459.04 L423.71 459.27 L423.48 466.86 L423.25 467.09 L423.02 471.23 L422.33 474.92 L422.33 477.45 L421.64 480.90 L421.64 483.20 L420.95 485.96 L420.95 488.03 L420.49 489.41 L420.26 492.64 L419.57 496.09 L420.03 496.55 L426.47 496.55 L427.16 495.63 L427.39 494.48 L428.08 493.33 L428.08 492.64 L430.15 488.03 L430.15 487.34 L432.23 482.74 L432.23 482.05 L432.92 480.90 L432.92 480.21 L433.61 479.06 L434.30 476.76 L434.99 475.84 L441.89 459.73 L446.03 452.13 L446.03 451.67 L446.72 450.75 L448.10 447.53 L448.57 447.07 L450.87 442.24 L459.15 428.43 L459.84 426.82 L460.53 426.13 L463.98 420.37 L464.67 419.68 L464.90 418.99 L471.58 409.10 L483.32 393.45 L495.74 378.72 L501.73 372.28 L516.68 357.55 L530.49 345.58 L543.61 335.69 L545.68 333.84 L562.02 322.80 L578.82 312.90 L580.66 312.21 L581.12 311.75 L585.03 309.91 L585.49 309.45 L586.41 309.22 L586.88 308.76 L587.34 308.76 L588.26 308.07 L588.72 308.07 L594.93 304.62 L600.22 302.55 L601.14 301.86 L608.05 299.09 L608.51 298.63 L612.19 297.02 L612.88 297.02 L614.03 296.33 L614.72 296.33 L615.87 295.64 L616.56 295.64 L617.71 294.95 L618.40 294.95 L619.55 294.26 L620.24 294.26 L621.40 293.57 L622.09 293.57 L623.24 292.88 L623.93 292.88 L626.92 291.50 L627.61 291.50 L631.06 290.12 L631.98 290.12 L633.36 289.43 L636.35 288.74 L637.73 288.05 L638.66 288.05 L640.04 287.36 L640.96 287.36 L641.65 286.90 L643.03 286.67 L644.64 285.98 L646.48 285.75 L646.48 448.45 L646.71 448.68 L646.48 449.37 L645.56 450.06 L644.64 450.06 L643.03 450.75 L642.11 450.75 L640.50 451.44 L639.58 451.44 L637.96 452.13 L634.51 452.82 L633.13 453.51 L632.21 453.51 L630.83 454.20 L629.91 454.20 L628.53 454.89 L625.54 455.58 L624.16 456.27 L623.24 456.27 L621.86 456.97 L621.17 456.97 L620.47 457.43 L619.09 457.66 L618.40 458.12 L617.02 458.35 L613.57 459.73 L612.88 459.73 L611.73 460.42 L608.97 461.11 L605.98 462.49 L605.29 462.49 L602.06 463.87 L601.37 463.87 L600.22 464.56 L599.53 464.56 L598.38 465.25 L597.69 465.25 L591.71 468.01 L591.02 468.01 L590.10 468.70 L589.41 468.70 L586.18 470.08 L582.27 472.15 L581.35 472.38 L580.89 472.84 L578.82 473.53 L578.36 473.99 L577.44 474.23 L572.38 476.99 L571.92 476.99 L569.85 478.37 L562.71 482.05 L553.97 487.34 L553.28 488.03 L550.28 489.64 L547.98 491.49 L539.01 497.47 L528.19 505.98 L517.38 515.65 L506.10 526.93 L503.57 530.15 L496.89 537.51 L487.92 549.48 L483.78 556.15 L480.32 560.99 L470.89 577.55 L471.35 578.02 L798.37 578.02 L798.60 578.25 Z"/></defs><rect width="1000" height="1000" rx="220" fill="#FFEBD6"/><g transform="translate(-160 -160) scale(1.32)"><use href="#ck-k" fill="#141414"/><circle cx="738.19" cy="368.71" r="81.81" fill="#FF6B00"/></g></svg>
+                            <div>
+                                <h2>Kristian Sokol</h2>
+                                <p data-i18n="coach_title">Life &amp; Longevity Coach</p>
+                            </div>
                         </div>
                         <div class="contract-contact">
                             <p class="website">coachkris.co.uk</p>
@@ -767,6 +815,7 @@
                     </div>
 
                     <div class="sheet-footer">
+                        <svg class="footer-mark" viewBox="0 0 1000 1000" aria-hidden="true"><g transform="translate(-160 -160) scale(1.32)"><use href="#ck-k" fill="#141414"/><circle cx="738.19" cy="368.71" r="81.81" fill="#FF6B00"/></g></svg>
                         <p>Kristian Sokol · <span data-i18n="coach_title">Life &amp; Longevity Coach</span> · coachkris.co.uk · Kristian.sokol@icloud.com</p>
                         <p style="margin-top:4px;" data-i18n="footer_binding">This agreement is confidential and binding upon signed acceptance by both parties.</p>
                     </div>
