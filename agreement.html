@@ -680,7 +680,8 @@
                     <input type="password" id="esignKey" class="form-control" autocomplete="off" placeholder="Your ADMIN_KEY from Vercel">
                     <label style="display:flex;align-items:center;gap:6px;margin-top:8px;text-transform:none;font-weight:500;cursor:pointer"><input type="checkbox" id="esignRemember" checked> Remember on this device</label>
                 </div>
-                <button type="button" class="btn btn-primary" id="esignBtn" onclick="createSigningLink()" style="width:100%;justify-content:center;margin-top:12px">Create signing link</button>
+                <button type="button" class="btn btn-primary" id="esignSendBtn" onclick="createSigningLink(true)" style="width:100%;justify-content:center;margin-top:12px">Email signing link to client</button>
+                <button type="button" class="btn btn-outline" id="esignBtn" onclick="createSigningLink(false)" style="margin-top:8px">Just create the link</button>
                 <div id="esignError" role="alert" style="color:#b91c1c;font-size:12px;margin-top:8px"></div>
                 <div id="esignResult" style="display:none;margin-top:12px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px">
                     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--slate-600);margin-bottom:6px">Link for <span id="esignFor"></span></div>
@@ -1255,9 +1256,10 @@
             if (k) document.getElementById('esignKey').value = k;
         } catch (e) {}
     })();
-    async function createSigningLink() {
+    async function createSigningLink(sendIt) {
         var err = document.getElementById('esignError');
-        var btn = document.getElementById('esignBtn');
+        var btn = document.getElementById(sendIt ? 'esignSendBtn' : 'esignBtn');
+        var btnLabel = btn.textContent;
         var box = document.getElementById('esignResult');
         err.textContent = '';
         box.style.display = 'none';
@@ -1277,6 +1279,7 @@
         var dateTxt = document.getElementById('displaySignDate').innerText.replace(/^[^:]*:\s*/, '');
         var payload = {
             key: key,
+            send: !!sendIt,
             contract: {
                 lang: 'en',
                 name: name,
@@ -1288,20 +1291,20 @@
             }
         };
         btn.disabled = true;
-        btn.textContent = 'Creating link…';
+        btn.textContent = sendIt ? 'Sending…' : 'Creating link…';
         try {
             var r = await fetch('/api/contract-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
             var j = {};
             try { j = await r.json(); } catch (e) {}
             if (!r.ok) throw new Error(j.error || 'Could not create the link (' + r.status + ').');
             document.getElementById('esignUrl').value = j.url;
-            document.getElementById('esignFor').textContent = name;
+            document.getElementById('esignFor').textContent = name + (j.emailed ? ' (emailed to ' + email + ' ✓)' : '');
             box.style.display = 'block';
         } catch (e) {
             err.textContent = e.message;
         } finally {
             btn.disabled = false;
-            btn.textContent = 'Create signing link';
+            btn.textContent = btnLabel;
         }
     }
     async function copySigningLink() {
