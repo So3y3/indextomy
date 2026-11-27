@@ -526,6 +526,10 @@
                     <input type="text" id="inputClientName" value="Alex Mercer" oninput="updateContract()" class="form-control">
                 </div>
                 <div class="form-group">
+                    <label>Client Email <span style="text-transform:none;font-weight:500;color:var(--slate-500)">(for online signing)</span></label>
+                    <input type="email" id="inputClientEmail" placeholder="client@email.com" class="form-control" autocomplete="off">
+                </div>
+                <div class="form-group">
                     <label>Agreement Date</label>
                     <input type="date" id="inputAgreementDate" onchange="updateContract()" class="form-control">
                 
@@ -663,6 +667,28 @@
                         </div>
                     </label>
 
+                </div>
+            </div>
+
+            <hr>
+
+            <div id="esign-section">
+                <h2 class="section-title">Send for Online Signing</h2>
+                <p class="section-desc">Creates a private, locked link. The client reads the agreement on coachkris.co.uk, types their name and signs. You both get a signed copy by email.</p>
+                <div class="form-group">
+                    <label for="esignKey">Signing key</label>
+                    <input type="password" id="esignKey" class="form-control" autocomplete="off" placeholder="Your ADMIN_KEY from Vercel">
+                    <label style="display:flex;align-items:center;gap:6px;margin-top:8px;text-transform:none;font-weight:500;cursor:pointer"><input type="checkbox" id="esignRemember" checked> Remember on this device</label>
+                </div>
+                <button type="button" class="btn btn-primary" id="esignBtn" onclick="createSigningLink()" style="width:100%;justify-content:center;margin-top:12px">Create signing link</button>
+                <div id="esignError" role="alert" style="color:#b91c1c;font-size:12px;margin-top:8px"></div>
+                <div id="esignResult" style="display:none;margin-top:12px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:12px">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--slate-600);margin-bottom:6px">Link for <span id="esignFor"></span></div>
+                    <input type="text" id="esignUrl" readonly class="form-control" style="font-size:12px" onclick="this.select()">
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <button type="button" class="btn btn-outline" onclick="copySigningLink()" id="esignCopy">Copy link</button>
+                        <button type="button" class="btn btn-outline" onclick="window.open(document.getElementById('esignUrl').value,'_blank')">Open</button>
+                    </div>
                 </div>
             </div>
 
@@ -1221,6 +1247,69 @@
     }
     window.addEventListener('beforeprint', fitToTwoPages);
     window.addEventListener('afterprint', resetPrintFit);
+
+    // ─── ONLINE SIGNING LINK ───
+    (function () {
+        try {
+            var k = localStorage.getItem('ck_esign_key');
+            if (k) document.getElementById('esignKey').value = k;
+        } catch (e) {}
+    })();
+    async function createSigningLink() {
+        var err = document.getElementById('esignError');
+        var btn = document.getElementById('esignBtn');
+        var box = document.getElementById('esignResult');
+        err.textContent = '';
+        box.style.display = 'none';
+        updateContract();
+        var key = document.getElementById('esignKey').value.trim();
+        var email = document.getElementById('inputClientEmail').value.trim();
+        var name = document.getElementById('inputClientName').value.trim();
+        if (!key) { err.textContent = 'Enter your signing key first.'; return; }
+        if (!name) { err.textContent = 'Add the client’s full name first.'; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Add the client’s email so they receive their signed copy.'; return; }
+        try {
+            if (document.getElementById('esignRemember').checked) localStorage.setItem('ck_esign_key', key);
+            else localStorage.removeItem('ck_esign_key');
+        } catch (e) {}
+        var dateTxt = document.getElementById('displaySignDate').innerText.replace(/^[^:]*:\s*/, '');
+        var payload = {
+            key: key,
+            contract: {
+                lang: currentLang,
+                name: name,
+                email: email,
+                pkg: document.getElementById('displaySelectedPackage').innerText,
+                fee: document.getElementById('displayTotalFee').innerText,
+                terms: document.getElementById('displayPaymentTerms').innerText,
+                date: /_{3,}/.test(dateTxt) ? '' : dateTxt
+            }
+        };
+        btn.disabled = true;
+        btn.textContent = 'Creating link…';
+        try {
+            var r = await fetch('/api/contract-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            var j = {};
+            try { j = await r.json(); } catch (e) {}
+            if (!r.ok) throw new Error(j.error || 'Could not create the link (' + r.status + ').');
+            document.getElementById('esignUrl').value = j.url;
+            document.getElementById('esignFor').textContent = name;
+            box.style.display = 'block';
+        } catch (e) {
+            err.textContent = e.message;
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Create signing link';
+        }
+    }
+    async function copySigningLink() {
+        var url = document.getElementById('esignUrl');
+        var b = document.getElementById('esignCopy');
+        try { await navigator.clipboard.writeText(url.value); }
+        catch (e) { url.select(); document.execCommand('copy'); }
+        b.textContent = 'Copied ✓';
+        setTimeout(function () { b.textContent = 'Copy link'; }, 1800);
+    }
 
     // ─── DOWNLOAD AS PDF ───
     function downloadPDF() {
