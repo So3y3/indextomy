@@ -50,12 +50,11 @@ module.exports = async (req, res) => {
         subject: 'Your coaching agreement is ready to sign',
         text: `Hi ${contract.name.split(' ')[0]},\n\nYour coaching agreement for ${contract.pkg} (${contract.fee}) is ready. Read it and sign here:\n${url}\n\nAny questions, just reply to this email.\n\nKris`,
         html: C.emailShell({
-          origin: C.siteOrigin(req),
           preheader: 'Your coaching agreement is ready. It takes about a minute to sign.',
-          eyebrow: 'Ready to sign',
-          title: `Hi ${first}, let’s make it official<span style="color:#FF6B00">.</span>`,
+          kicker: 'Ready to sign',
+          title: `Hi ${first},<br><span style="background:#FF6B00;color:#FFFFFF;padding:0 8px;border-radius:10px 7px 10px 7px">let’s make it official.</span>`,
           intro: 'Your coaching agreement is ready. Have a read through, and when you’re happy, sign it at the bottom of the page. It takes about a minute.',
-          cards: [['Your package', contract.pkg], ['Total', contract.fee, true]],
+          price: contract.fee, pkg: contract.pkg, terms: contract.terms,
           button: { url, label: 'Read and sign your agreement' },
           footerNote: 'Any questions? Just reply to this email.'
         })

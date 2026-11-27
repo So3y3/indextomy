@@ -130,30 +130,35 @@ async function sendEmail({ to, subject, html, text, replyTo }) {
 
 
 // Branded email layout shared by the invitation and the signed-copy emails.
-// Built with tables and inline styles so it looks right in Gmail, Outlook and Apple Mail.
-function emailShell({ preheader, eyebrow, title, intro, cards, button, after, footerNote, origin }) {
-  const logo = (origin || 'https://www.coachkris.co.uk') + '/favicon-180.png';
-  const cardRows = (cards || []).map(([k, v, dark]) => dark
-    ? `<td style="background:#141414;border-radius:14px;padding:14px 16px;vertical-align:top"><div style="font-size:12px;font-weight:700;color:#FF6B00;margin-bottom:4px">${esc(k)}</div><div style="font-size:24px;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px">${esc(v)}</div></td>`
-    : `<td style="background:#FFFFFF;border-radius:14px;padding:14px 16px;vertical-align:top"><div style="font-size:12px;font-weight:700;color:#6E6A63;margin-bottom:4px">${esc(k)}</div><div style="font-size:15px;font-weight:700;color:#141414;line-height:1.35">${esc(v)}</div></td>`
-  ).join('<td style="width:10px"></td>');
+// Mirrors coachkris.co.uk: paper ground, white 28px cards with a soft line, wordmark, orange kicker, orange highlight.
+// Tables and inline styles only, so it holds up in Gmail, Outlook and Apple Mail.
+function emailShell({ preheader, kicker, title, intro, price, pkg, terms, button, after, footerNote }) {
+  const ff = "'Helvetica Neue',Helvetica,Arial,sans-serif";
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
-<body style="margin:0;padding:0;background:#F7F6F2;font-family:Helvetica,Arial,sans-serif;color:#141414">
+<body style="margin:0;padding:0;background:#F7F6F2;font-family:${ff};color:#141414">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader || '')}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F6F2"><tr><td align="center" style="padding:28px 14px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px">
-<tr><td style="padding:0 4px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td><img src="${logo}" width="40" height="40" alt="" style="display:block;border-radius:10px"></td>
-<td style="padding-left:10px;font-size:22px;font-weight:800;letter-spacing:-0.6px;color:#141414">coach kris<span style="color:#FF6B00">.</span></td></tr></table></td></tr>
-<tr><td style="background:#FFEBD6;border-radius:24px;padding:28px 26px">
-${eyebrow ? `<div style="display:inline-block;background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:#CC5500;margin-bottom:14px">${esc(eyebrow)}</div>` : ''}
-<div style="font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#141414;margin-bottom:12px">${title}</div>
-<div style="font-size:16px;line-height:1.6;color:#3A3732">${intro}</div>
-${cardRows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr>${cardRows}</tr></table>` : ''}
-${button ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td style="background:#FF6B00;border-radius:999px"><a href="${esc(button.url)}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none">${esc(button.label)}</a></td></tr></table>` : ''}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F6F2"><tr><td align="center" style="padding:24px 14px 32px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+<tr><td style="padding:0 0 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1.5px solid #EAE7E0;border-radius:999px"><tr>
+<td style="padding:14px 24px;font-size:20px;font-weight:800;letter-spacing:-0.5px;color:#141414">coach kris<span style="color:#FF6B00">.</span></td>
+<td align="right" style="padding:10px 12px"><span style="display:inline-block;background:#141414;color:#FFFFFF;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px">${esc(kicker || '')}</span></td></tr></table></td></tr>
+<tr><td style="background:#FFFFFF;border:1.5px solid #EAE7E0;border-radius:28px;padding:34px 30px">
+<div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#CC5500;margin-bottom:16px"><span style="display:inline-block;width:22px;height:3px;background:#FF6B00;border-radius:2px;vertical-align:middle;margin-right:8px"></span>Your coaching agreement</div>
+<div style="font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#141414;margin-bottom:16px">${title}</div>
+<div style="font-size:16px;line-height:1.6;color:#6E6A63">${intro}</div>
+${price ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;border-top:1.5px solid #EAE7E0"><tr><td style="padding-top:20px">
+<div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#CC5500;margin-bottom:8px">Your package</div>
+<div style="font-size:44px;line-height:1;font-weight:800;color:#FF6B00;letter-spacing:-1px">${esc(price)}</div>
+<div style="font-size:18px;line-height:1.3;font-weight:800;color:#141414;margin-top:10px">${esc(pkg || '')}</div>
+${terms ? `<div style="font-size:14px;line-height:1.5;color:#6E6A63;margin-top:6px">${esc(terms)}</div>` : ''}
+</td></tr></table>` : ''}
+${button ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:26px"><tr><td style="background:#FF6B00;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.3)"><a href="${esc(button.url)}" style="display:inline-block;padding:16px 28px;font-size:16px;font-weight:800;color:#FFFFFF;text-decoration:none">${esc(button.label)} &rarr;</a></td></tr></table>` : ''}
 </td></tr>
 ${after || ''}
-<tr><td style="padding:18px 4px 0;font-size:12px;line-height:1.6;color:#6E6A63;text-align:center">${footerNote ? esc(footerNote) + '<br>' : ''}coach kris. · Life, longevity &amp; business coaching · coachkris.co.uk</td></tr>
+<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#141414;border-radius:28px"><tr><td align="center" style="padding:30px 24px">
+<div style="font-size:24px;font-weight:800;color:#F4F1E8;letter-spacing:-0.5px">Stuck doesn't scare me.</div>
+<div style="font-size:16px;font-weight:800;color:#FF6B00;margin-top:6px">It just gives us somewhere to start.</div></td></tr></table></td></tr>
+<tr><td style="padding:16px 8px 0;font-size:12px;line-height:1.6;color:#6E6A63;text-align:center">${footerNote ? esc(footerNote) + '<br>' : ''}coach kris. · Life · Longevity · Business coaching, online by video, worldwide · <a href="https://www.coachkris.co.uk" style="color:#6E6A63">coachkris.co.uk</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 

@@ -29,17 +29,51 @@ function recordTable(rec, contract) {
     `<td style="padding:6px 10px;border-bottom:1px solid #EAE7E0;color:#141414;word-break:break-word">${C.esc(v)}</td></tr>`).join('') + '</table>';
 }
 
+// Turn the plain agreement text into tidy, readable email HTML:
+// short title-like lines become headings, "Label: text" lines get a bold label, everything else is a paragraph.
+function formatAgreement(text) {
+  let lines = String(text).split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const start = lines.findIndex(l => /^Agreement for /i.test(l));
+  if (start > 0) lines = lines.slice(start);
+  const P = (inner) => `<p style="margin:0 0 10px;font-size:14px;line-height:1.65;color:#3A3732">${inner}</p>`;
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], e = C.esc(line);
+    if (i === 0) { out.push(`<div style="font-size:22px;line-height:1.2;font-weight:800;color:#141414;margin:4px 0 14px">${e}<span style="color:#FF6B00">.</span></div>`); continue; }
+    // "THE COACH / name / role" blocks become one tidy line
+    const isLabel = l => l && l.length < 45 && /[A-Z]/.test(l) && l === l.toUpperCase() && !/^[\d£€$]/.test(l);
+    if (isLabel(line) && !/\d/.test(line) && lines[i + 1] && (!isLabel(lines[i + 1]) || /\d/.test(lines[i + 1]))) {
+      const name = C.esc(lines[i + 1]);
+      const role = /^THE (COACH|CLIENT)$/i.test(line) && lines[i + 2] && !isLabel(lines[i + 2]) && lines[i + 2].length < 40 ? C.esc(lines[i + 2]) : '';
+      out.push(P(`<span style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:#6E6A63">${e}</span><br><strong style="color:#141414;font-size:15px">${name}</strong>${role ? ' · ' + role : ''}`));
+      i += role ? 2 : 1;
+      continue;
+    }
+    const m = line.match(/^([^:]{3,60}):\s+(.+)$/);
+    if (m) { out.push(P(`<strong style="color:#141414">${C.esc(m[1])}:</strong> ${C.esc(m[2])}`)); continue; }
+    if (/:$/.test(line) && line.length < 70) { out.push(P(`<strong style="color:#141414">${e}</strong>`)); continue; }
+    const isHeading = line.length < 70 && !/[.,;]$/.test(line) && /^[A-Z]/.test(line) && line.split(' ').length <= 8 && !/^(Date|Fecha|Kristian Sokol ·)/.test(line);
+    if (isHeading) {
+      out.push(`<div style="font-size:15px;font-weight:800;color:#141414;margin:22px 0 8px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF6B00;margin-right:8px;vertical-align:middle"></span>${e}</div>`);
+      continue;
+    }
+    out.push(P(e));
+  }
+  return out.join('');
+}
+
 function emailHtml(intro, rec, contract, text, viewUrl, origin, forOwner) {
-  const after = `<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:20px"><tr><td style="padding:18px 16px 8px 16px">
-<div style="font-size:16px;font-weight:800;margin:0 10px 8px">Signing record</div>${recordTable(rec, contract)}</td></tr></table></td></tr>
-<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:20px"><tr><td style="padding:22px 24px;font-size:12px;line-height:1.6;color:#242220;white-space:pre-wrap">${C.esc(text)}</td></tr></table></td></tr>`;
+  const box = inner => `<tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1.5px solid #EAE7E0;border-radius:28px"><tr><td style="padding:24px 20px">${inner}</td></tr></table></td></tr>`;
+  const tag = t => `<div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#CC5500;margin:0 10px 10px">${t}</div>`;
+  const after = box(tag('Signing record') + recordTable(rec, contract)) +
+    box(tag('Your agreement') + `<div style="padding:0 10px">${formatAgreement(text)}</div>`);
   return C.emailShell({
-    origin,
     preheader: forOwner ? contract.name + ' signed their agreement.' : 'Your signed coaching agreement, for your records.',
-    eyebrow: forOwner ? 'New signature' : 'Signed',
-    title: forOwner ? `${C.esc(contract.name)} has signed<span style="color:#FF6B00">.</span>` : `Signed. Let’s go get it<span style="color:#FF6B00">.</span>`,
+    kicker: forOwner ? 'New signature' : 'Signed',
+    title: forOwner ? `${C.esc(contract.name)}<br><span style="background:#FF6B00;color:#FFFFFF;padding:0 8px;border-radius:10px 7px 10px 7px">has signed.</span>`
+                    : `Signed.<br><span style="background:#FF6B00;color:#FFFFFF;padding:0 8px;border-radius:10px 7px 10px 7px">Let’s go get it.</span>`,
     intro,
-    cards: [['Package', contract.pkg], ['Total', contract.fee, true]],
+    price: contract.fee, pkg: contract.pkg, terms: contract.terms,
     button: { url: viewUrl, label: 'View or download the signed agreement' },
     after,
     footerNote: forOwner ? '' : 'Any questions? Just reply to this email.'
@@ -58,7 +92,9 @@ module.exports = async (req, res) => {
     if (!typed || C.normaliseName(typed) !== C.normaliseName(contract.name)) {
       return C.send(res, 400, { error: 'Please type your full name exactly as it appears on the agreement: ' + contract.name });
     }
-    const text = C.clean(body.text, 60000) || '';
+    // keep line breaks so the agreement stays readable; strip other control characters
+    const text = String(body.text == null ? '' : body.text).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
+      .split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l && !/^Page \d of \d$/i.test(l)).join('\n').slice(0, 60000);
     if (text.length < 500) return C.send(res, 400, { error: 'The agreement did not load fully. Please refresh the page and try again.' });
 
     const rec = {
