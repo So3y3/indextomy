@@ -328,7 +328,7 @@
     var auto = (q.type === 'single' || q.type === 'scale' || q.type === 'tot' || q.type === 'tl');
     h += '<div class="nav"><button class="back" id="back"' + (pos === 0 ? ' disabled' : '') + '>&larr; Back</button><div class="right">';
     if (!q.req) h += '<button class="skip" id="skip">Skip</button>';
-    if (!auto || A[q.id] !== undefined) h += '<button class="go" id="next">' + (q.last ? 'Almost done &rarr;' : 'OK &rarr;') + '</button>' + (auto ? '' : '<span class="enter">or press Enter</span>');
+    if (!auto || A[q.id] !== undefined) h += '<button class="go" id="next">' + (q.last ? 'Almost done &rarr;' : 'OK &rarr;') + '</button>' + (auto ? '' : '<span class="enter">' + (q.type === 'textarea' ? 'or Ctrl/⌘ + Enter' : 'or press Enter') + '</span>');
     h += '</div></div></div>';
     screen.innerHTML = h;
     wire(q);
