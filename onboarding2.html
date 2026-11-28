@@ -2,1197 +2,584 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Welcome aboard | coach kris.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Welcome aboard. Four quick steps so I can set up your agreement and walk into our first session already knowing where to dig." />
-  <link rel="canonical" href="https://www.coachkris.co.uk/onboarding.html" />
-  <meta property="og:title" content="coach kris. | Let's begin" />
-  <meta property="og:description" content="Four quick steps. Honest beats polished." />
-  <meta property="og:image" content="https://www.coachkris.co.uk/og/og_hero.jpg" />
+  <meta name="description" content="Welcome aboard. A quick, one-question-at-a-time welcome form so I can set up your agreement and our first session." />
+  <title>Welcome aboard | coach kris.</title>
   <link rel="icon" href="/favicon-32.png" />
-
+  <link rel="apple-touch-icon" href="/favicon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#F7F6F2; --ink:#141414; --pop:#FF6B00; --pop-deep:#CC5500; --peach:#FFEBD6;
+      --soft:#6E6A63; --line:#EAE7E0; --card:#FFFFFF; --sea:#FFE1C4;
+      --display:'Bricolage Grotesque', system-ui, sans-serif; --body:'Instrument Sans', system-ui, sans-serif;
+    }
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; }
+    body{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+    button{ font-family:inherit; }
 
-<style>
-  :root{
-    --paper:#F7F6F2; --card:#FFFFFF; --ink:#141414;
-    --pop:#FF6B00; --pop-soft:#FFEBD6; --pop-deep:#CC5500;
-    --blue:#0038FF; --soft:#6E6A63; --line:#EAE7E0;
-  }
-  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:'Instrument Sans',system-ui,sans-serif; background:var(--paper); color:var(--ink); font-size:16px; line-height:1.6; min-height:100vh; overflow-x:hidden; }
-  img{max-width:100%; display:block;}
-  .disp{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.005em; line-height:1.15; }
+    /* top bar */
+    .top{ position:sticky; top:0; z-index:20; background:rgba(247,246,242,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:14px 18px 10px; }
+    .top-in{ max-width:720px; margin:0 auto; }
+    .top-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ font-family:var(--display); font-weight:800; font-size:1.15rem; letter-spacing:-.02em; color:var(--ink); text-decoration:none; }
+    .brand b{ color:var(--pop); }
+    .miles{ display:inline-flex; align-items:center; gap:6px; background:var(--ink); color:#fff; border-radius:999px; padding:7px 13px; font-size:.78rem; font-weight:700; white-space:nowrap; position:relative; }
+    .miles .n{ color:var(--pop); font-variant-numeric:tabular-nums; }
+    .plus{ position:absolute; right:8px; top:-6px; color:var(--pop); font-weight:800; font-size:.85rem; opacity:0; pointer-events:none; }
+    .plus.go{ animation:plus .9s ease-out; }
+    @keyframes plus{ 0%{opacity:0;transform:translateY(6px)} 25%{opacity:1} 100%{opacity:0;transform:translateY(-22px)} }
 
-  .hl{
-    background:linear-gradient(100deg, rgba(255,77,0,0) 1.5%, var(--pop) 3%, var(--pop) 97%, rgba(255,77,0,0) 98.5%);
-    color:#fff; padding:.02em .16em .06em; border-radius:.3em .22em .3em .22em;
-    box-decoration-break:clone; -webkit-box-decoration-break:clone;
-  }
+    /* voyage progress */
+    .voyage{ margin-top:12px; position:relative; height:30px; }
+    .sea{ position:absolute; left:0; right:0; bottom:6px; height:8px; border-radius:999px; background:var(--sea); overflow:hidden; }
+    .sea-fill{ height:100%; width:0; background:var(--pop); border-radius:999px; transition:width .5s cubic-bezier(.3,1.3,.5,1); }
+    .boat{ position:absolute; bottom:8px; left:0; font-size:20px; transform:translateX(-50%); transition:left .5s cubic-bezier(.3,1.3,.5,1); animation:bob 2.2s ease-in-out infinite; }
+    @keyframes bob{ 0%,100%{ margin-bottom:0 } 50%{ margin-bottom:3px } }
+    .ports{ position:absolute; left:0; right:0; bottom:0; height:22px; }
+    .port{ position:absolute; bottom:4px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:var(--paper); border:2.5px solid var(--sea); transition:all .3s; }
+    .port.reached{ border-color:var(--pop); background:var(--pop); }
+    .meta{ display:flex; justify-content:space-between; font-size:.74rem; color:var(--soft); margin-top:6px; font-weight:600; }
+    .meta .ch{ color:var(--pop-deep); text-transform:uppercase; letter-spacing:.1em; }
 
-  /* TOP STACK: menu + progress + step bubble, locked together */
-  .ob-top{ position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:100; width:calc(100% - 28px); max-width:1040px; }
-  .bar{
-    position:relative;
-    width:100%;
-    background:rgba(255,255,255,.62);
-    backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
-    border:1.5px solid rgba(20,20,20,.08);
-    border-radius:999px;
-    box-shadow:0 10px 30px rgba(20,20,20,.10);
-  }
-  .bar-in{ padding:10px 22px 10px 26px; display:flex; justify-content:space-between; align-items:center; }
-  .wordmark{ font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.15rem; color:var(--ink); text-decoration:none; }
-  .wordmark b{ color:var(--pop); font-weight:inherit; }
-  .bar-links{ display:flex; gap:18px; font-size:.85rem; font-weight:600; align-items:center; }
-  .bar-links a{ color:var(--ink); text-decoration:none; }
-  .bar-links a:hover{ color:var(--pop-deep); }
-  .bar-links a.bar-cta{ background:var(--ink); color:#fff; font-weight:600; font-size:.85rem; padding:10px 18px; border-radius:999px; text-decoration:none; transition:transform .25s ease; }
-  .bar-links a.bar-cta:hover{ transform:translateY(-2px); color:#fff; }
-  @media(max-width:759px){ .bar-links{ display:none; } }
-  /* MOBILE MENU v2: triangle dots, no circle; dark numbered sheet */
-  .bar-dots{
-    display:none; position:relative; width:34px; height:34px; flex:none; cursor:pointer;
-    background:transparent; border:none; border-radius:10px; padding:0;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
-  .bar-dots span:nth-child(1){left:14px; top:6px;}
-  .bar-dots span:nth-child(2){left:6px; top:20px;}
-  .bar-dots span:nth-child(3){left:22px; top:20px;}
-  .bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
-  .bar-dots:active{transform:scale(.9);}
-  @media(max-width:759px){.bar-dots{display:block;}}
-  @media(max-width:759px){.bar-dots span:nth-child(3){background:#FF6B00;} .bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
-  .bar-menu{
-    position:absolute; top:calc(100% + 10px); right:0; width:min(290px, calc(100vw - 28px));
-    background:#141414; color:#F7F6F2;
-    border-radius:26px; padding:14px 12px 12px;
-    box-shadow:0 22px 50px rgba(20,20,20,.35);
-    display:none; flex-direction:column; gap:2px; overflow:hidden;
-  }
-  .bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
-  .bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
-  @keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
-  @keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
-  .bar-menu a{
-    position:relative; display:flex; align-items:baseline; gap:12px;
-    padding:11px 12px; border-radius:14px; color:#F7F6F2;
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.35rem; line-height:1.1; letter-spacing:-.005em;
-    transition:background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
-  }
-  .bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
-  .bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
-  .bar-menu.open a:nth-child(1){animation-delay:.04s;}
-  .bar-menu.open a:nth-child(2){animation-delay:.09s;}
-  .bar-menu.open a:nth-child(3){animation-delay:.14s;}
-  .bar-menu.open a:nth-child(4){animation-delay:.19s;}
-  .bar-menu.open a:nth-child(5){animation-delay:.25s;}
-  .bar-menu.open a:nth-child(6){animation-delay:.3s;}
-  .bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
-  .bar-menu .bm-cta{
-    margin-top:8px; justify-content:center; background:#FF6B00; color:#fff; font-size:1rem; padding:14px 16px; border-radius:999px;
-    box-shadow:0 4px 0 rgba(0,0,0,.3);
-  }
-  .bar-menu .bm-cta::before{display:none;}
-  .bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
-  @media (prefers-reduced-motion: reduce){ .bar-menu.open, .bar-menu.open a{animation:none;} .bar-dots span{transition:none;} }
+    /* stage */
+    main{ flex:1; display:flex; align-items:flex-start; justify-content:center; padding:18px 18px 40px; }
+    .stage{ width:100%; max-width:720px; }
+    .card{ background:var(--card); border:1.5px solid var(--line); border-radius:32px; padding:34px 32px 28px; box-shadow:0 18px 40px -28px rgba(20,20,20,.25); }
+    .anim-in{ animation:inR .38s cubic-bezier(.2,.9,.3,1.1) both; }
+    .anim-back{ animation:inL .38s cubic-bezier(.2,.9,.3,1.1) both; }
+    @keyframes inR{ from{ opacity:0; transform:translateX(40px) scale(.98) } to{ opacity:1; transform:none } }
+    @keyframes inL{ from{ opacity:0; transform:translateX(-40px) scale(.98) } to{ opacity:1; transform:none } }
+    .shake{ animation:shake .4s; }
+    @keyframes shake{ 0%,100%{transform:none} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
 
-  .ob-meter{ width:auto; display:flex; flex-direction:column; align-items:flex-end; margin:6px 0 8px auto; }
-  .meter-slot{ display:flex; justify-content:flex-end; width:100%; }
-  .step-dots{ display:flex; justify-content:center; gap:7px; align-items:center; padding:5px 12px; background:rgba(255,255,255,.85); border:1.5px solid rgba(20,20,20,.07); border-radius:999px; box-shadow:0 6px 18px rgba(20,20,20,.08); white-space:nowrap; margin-right:auto; }
-  .ob-priv{ font-size:.58rem; font-weight:600; color:var(--soft); letter-spacing:.04em; line-height:1.2; text-align:left; white-space:nowrap; }
-  .step-dot{ width:7px; height:7px; border-radius:50%; background:var(--line); transition:background .25s, transform .25s; }
-  .step-dot.active{ background:var(--pop); transform:scale(1.4); }
-  .step-dot.done{ background:var(--ink); }
-  .step-label{ font-size:.68rem; font-weight:600; color:var(--soft); margin-left:5px; }
+    .qnum{ display:inline-flex; align-items:center; gap:8px; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pop-deep); margin-bottom:12px; }
+    .qnum::before{ content:''; width:22px; height:3px; border-radius:2px; background:var(--pop); }
+    .q{ font-family:var(--display); font-weight:800; font-size:clamp(1.55rem, 4.6vw, 2.2rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 10px; }
+    .q .hl{ background:var(--pop); color:#fff; padding:0 .18em; border-radius:10px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+    .hint{ color:var(--soft); font-size:.98rem; line-height:1.5; margin:0 0 22px; }
+    .opt-tag{ display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:3px 9px; margin-left:8px; vertical-align:middle; }
 
-  /* MAIN + STEPS */
-  .ob-main{ position:relative; min-height:100vh; width:100%; max-width:1080px; margin:0 auto; display:flex; flex-direction:column; align-items:flex-start; padding:150px 24px 60px; }
-  .step{ display:none; width:100%; animation:fadeUp .35s ease both; }
-  .step.active{ display:block; }
-  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+    /* inputs */
+    .inp, .ta{ width:100%; font-family:var(--body); font-size:1.12rem; color:var(--ink); background:#FCFBF8; border:2px solid var(--line); border-radius:18px; padding:16px 18px; outline:none; transition:border-color .15s, box-shadow .15s; }
+    .ta{ min-height:120px; resize:vertical; line-height:1.5; }
+    .inp:focus, .ta:focus{ border-color:var(--pop); box-shadow:0 0 0 5px rgba(255,107,0,.12); }
+    .pair{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .lbl{ display:block; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); margin:0 0 7px 4px; }
+    .err{ color:#C0392B; font-size:.86rem; font-weight:600; margin-top:12px; min-height:1px; }
 
-  .step-eyebrow{ display:flex; align-items:center; gap:9px; font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--pop-deep); margin-bottom:12px; }
-  .step-eyebrow::before{ content:""; width:22px; height:3px; background:var(--pop); border-radius:2px; flex:none; }
-  .step-title{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.15; letter-spacing:-.005em; margin-bottom:10px; }
-  .step-subtitle{ font-size:.95rem; color:var(--soft); line-height:1.65; margin-bottom:6px; max-width:60ch; }
+    /* tap options */
+    .opts{ display:grid; gap:10px; }
+    .opts.two{ grid-template-columns:1fr 1fr; }
+    .opt{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:#FCFBF8; border:2px solid var(--line); border-radius:18px; padding:15px 18px; font-size:1.02rem; font-weight:600; color:var(--ink); cursor:pointer; transition:transform .12s, border-color .15s, background .15s; }
+    .opt:hover{ border-color:var(--pop); transform:translateY(-2px); }
+    .opt:active{ transform:scale(.98); }
+    .opt .key{ flex:none; width:28px; height:28px; border-radius:9px; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:var(--soft); background:#fff; }
+    .opt .em{ font-size:1.35rem; flex:none; }
+    .opt .sub{ display:block; font-weight:500; font-size:.86rem; color:var(--soft); margin-top:2px; }
+    .opt.sel{ background:var(--ink); border-color:var(--ink); color:#fff; }
+    .opt.sel .key{ background:var(--pop); border-color:var(--pop); color:#fff; }
+    .opt.sel .sub{ color:#C9C4BB; }
+    .opt.pop{ animation:popsel .3s; }
+    @keyframes popsel{ 50%{ transform:scale(1.03) } }
 
-  /* CARDS */
-  .ob-card{ background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:24px 22px; margin-bottom:14px; }
-  .ob-card-title{ font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    /* this or that */
+    .tot{ display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch; }
+    .tot .opt{ flex-direction:column; justify-content:center; text-align:center; padding:28px 12px; font-size:1.1rem; }
+    .tot .opt .em{ font-size:2.4rem; }
+    .vs{ align-self:center; font-family:var(--display); font-weight:800; color:var(--pop); font-size:1rem; }
 
-  /* FIELDS */
-  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; align-items:end; }
-  .field-row.single{ grid-template-columns:1fr; }
-  .field-row:last-child{ margin-bottom:0; }
-  .field{ display:flex; flex-direction:column; gap:6px; }
-  .field label{ font-size:.72rem; font-weight:700; letter-spacing:.06em; color:var(--soft); text-transform:uppercase; }
-  .field input, .field select, .field textarea{ font-family:inherit; font-size:.92rem; background:#FCFBF8; border:1.5px solid var(--line); border-radius:11px; padding:11px 13px; color:var(--ink); transition:border-color .2s, box-shadow .2s; outline:none; width:100%; resize:none; }
-  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--pop); box-shadow:0 0 0 3px rgba(255,107,0,.12); }
-  .field input::placeholder, .field textarea::placeholder{ color:#B7B2A8; }
-  .field select{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23CC5500' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; padding-right:36px; }
-  .field input.invalid, .field textarea.invalid, .field select.invalid{ border-color:#D64545; box-shadow:0 0 0 3px rgba(214,69,69,.1); }
-  .error-msg{ font-size:.72rem; color:#D64545; margin-top:4px; }
+    /* scale */
+    .scale{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+    .scale .opt{ flex-direction:column; justify-content:center; text-align:center; padding:16px 4px; gap:6px; }
+    .scale .opt .em{ font-size:1.9rem; }
+    .scale .opt .num{ font-family:var(--display); font-weight:800; font-size:1.05rem; }
+    .scale-ends{ display:flex; justify-content:space-between; font-size:.8rem; color:var(--soft); margin-top:10px; font-weight:600; }
+    .tl .opt .em{ font-size:2.2rem; }
+    .tl{ grid-template-columns:repeat(4,1fr); }
 
-  /* COACHING TYPE CARDS */
-  .coaching-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
-  .coaching-opt{ display:none; }
-  .coaching-label{ display:flex; flex-direction:column; gap:6px; padding:14px 12px; border:1.5px solid var(--line); border-radius:16px; cursor:pointer; transition:border-color .15s, background .15s, transform .15s; text-align:left; background:#FCFBF8; user-select:none; }
-  .coaching-label:hover{ border-color:var(--pop); transform:translateY(-2px); }
-  .cl-num{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:.72rem; color:var(--pop-deep); letter-spacing:.08em; }
-  .cl-name{ font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:.95rem; line-height:1.2; }
-  .cl-desc{ font-size:.72rem; color:var(--soft); line-height:1.4; }
-  .coaching-opt:checked + .coaching-label{ background:var(--pop-soft); border-color:var(--pop); }
-  .coaching-opt:checked + .coaching-label .cl-name{ color:var(--pop-deep); }
+    /* nav */
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:26px; }
+    .back{ background:none; border:0; color:var(--soft); font-weight:700; font-size:.95rem; cursor:pointer; padding:10px 4px; }
+    .back:disabled{ visibility:hidden; }
+    .right{ display:flex; align-items:center; gap:12px; }
+    .skip{ background:none; border:0; color:var(--soft); font-weight:600; font-size:.92rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .go{ background:var(--pop); color:#fff; border:0; border-radius:999px; padding:15px 26px; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.28); transition:transform .1s, box-shadow .1s; }
+    .go:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.28); }
+    .go:disabled{ opacity:.6; cursor:default; }
+    .enter{ font-size:.75rem; color:var(--soft); margin-left:2px; }
 
-  /* SCALES */
-  .scale-legend{ display:flex; justify-content:space-between; font-size:.68rem; color:var(--soft); margin-bottom:8px; }
-  .scale-row{ display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid rgba(20,20,20,.05); }
-  .scale-row:last-child{ border-bottom:none; padding-bottom:0; }
-  .scale-label{ font-size:.85rem; font-weight:500; flex:1; min-width:0; }
-  .scale-pills{ display:flex; gap:6px; }
-  .scale-pill{ width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); background:#FCFBF8; font-size:.78rem; font-weight:600; color:var(--soft); cursor:pointer; transition:all .15s; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .scale-pill:hover{ border-color:var(--pop); color:var(--pop-deep); }
-  .scale-pill.sel{ background:var(--pop); border-color:var(--pop); color:#fff; }
+    /* cheer toast */
+    .cheer{ position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; border-radius:999px; padding:11px 20px; font-weight:700; font-size:.92rem; opacity:0; pointer-events:none; transition:all .3s; z-index:40; white-space:nowrap; }
+    .cheer.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
-  /* CHIPS */
-  .chip-grid{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip-option{ display:none; }
-  .chip-label{ font-size:.82rem; font-weight:500; border:1.5px solid var(--line); border-radius:999px; padding:8px 15px; cursor:pointer; transition:all .15s; color:var(--soft); user-select:none; background:#FCFBF8; }
-  .chip-label:hover{ border-color:var(--pop); color:var(--pop-deep); }
-  .chip-option:checked + .chip-label{ background:var(--ink); border-color:var(--ink); color:#fff; }
+    /* chapter screen */
+    .chapter{ text-align:center; padding:50px 28px 40px; background:var(--peach); border-color:var(--peach); }
+    .chapter .big{ font-size:3.4rem; line-height:1; margin-bottom:14px; }
+    .chapter .q{ font-size:clamp(1.9rem, 6vw, 2.8rem); }
+    .chapter .hint{ max-width:440px; margin:0 auto 26px; color:#4A4640; }
+    .chapter .stats{ display:inline-flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:26px; }
+    .chip{ background:#fff; border-radius:999px; padding:8px 14px; font-size:.82rem; font-weight:700; }
 
-  /* RADIO CARDS */
-  .radio-card-grid{ display:flex; flex-direction:column; gap:8px; }
-  .radio-card-opt{ display:none; }
-  .radio-card-label{ display:flex; align-items:center; gap:12px; padding:13px 16px; border:1.5px solid var(--line); border-radius:14px; cursor:pointer; transition:all .15s; background:#FCFBF8; font-size:.9rem; color:var(--ink); }
-  .radio-card-label::before{ content:''; width:17px; height:17px; border-radius:50%; border:2px solid var(--line); flex-shrink:0; transition:all .15s; }
-  .radio-card-label:hover{ border-color:var(--pop); }
-  .radio-card-opt:checked + .radio-card-label{ border-color:var(--pop); background:var(--pop-soft); }
-  .radio-card-opt:checked + .radio-card-label::before{ border-color:var(--pop); background:var(--pop); box-shadow:inset 0 0 0 3px #fff; }
+    .consent{ font-size:.82rem; color:var(--soft); line-height:1.5; margin-top:16px; }
+    .consent a{ color:var(--pop-deep); }
 
-  /* CONDITIONAL SECTIONS */
-  .conditional-section{ display:none; margin-top:0; animation:fadeUp .3s ease; }
-  .conditional-section.visible{ display:block; }
+    /* done */
+    .done{ text-align:center; padding:56px 30px 46px; }
+    .done .big{ font-size:4rem; margin-bottom:8px; }
+    .done p{ color:#4A4640; line-height:1.6; max-width:470px; margin:0 auto 14px; }
+    .sign{ font-family:var(--display); font-weight:800; font-size:1.6rem; margin-top:14px; }
+    .sign b{ color:var(--pop); }
+    canvas#confetti{ position:fixed; inset:0; pointer-events:none; z-index:50; }
 
-  /* MISC */
-  .field-hint{ font-size:.76rem; color:var(--soft); margin-bottom:12px; }
-  .mini-label{ font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--pop-deep); margin:16px 0 10px; }
-  .mini-label:first-child{ margin-top:0; }
+    .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 
-  /* NAV */
-  .ob-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:12px; }
-  .btn-back{ font-family:inherit; font-size:.85rem; font-weight:600; color:var(--soft); background:none; border:none; cursor:pointer; display:flex; align-items:center; gap:6px; padding:10px 0; transition:color .2s; }
-  .btn-back:hover{ color:var(--ink); }
-  .btn-next{ font-family:inherit; font-size:.92rem; font-weight:600; background:var(--pop); color:#fff; border:none; border-radius:999px; padding:13px 26px; cursor:pointer; transition:transform .2s, box-shadow .2s; margin-left:auto; display:flex; align-items:center; gap:8px; box-shadow:0 10px 26px rgba(255,77,0,.3); }
-  .btn-next:hover{ transform:translateY(-2px); box-shadow:0 14px 32px rgba(255,77,0,.4); }
-  .btn-next .dot{ transition:transform .2s ease; }
-  .btn-next:hover .dot{ transform:translateX(3px); }
-  .btn-submit{ font-family:inherit; font-size:.95rem; font-weight:600; background:var(--ink); color:#fff; border:none; border-radius:999px; padding:15px 34px; cursor:pointer; transition:transform .2s, box-shadow .2s; margin-left:auto; display:flex; align-items:center; gap:8px; box-shadow:0 10px 26px rgba(20,20,20,.25); }
-  .btn-submit:hover{ transform:translateY(-2px); box-shadow:0 14px 34px rgba(20,20,20,.3); }
-  .btn-submit:disabled{ opacity:.6; cursor:not-allowed; transform:none; }
-
-  .consent-line{ font-size:.72rem; color:var(--soft); text-align:left; max-width:560px; margin:16px 0 0; line-height:1.6; }
-  .consent-line a{ color:var(--pop-deep); font-weight:600; }
-
-  /* HONEYPOT */
-  .submit-msg{ display:none; flex-basis:100%; width:100%; margin-top:12px; padding:12px 14px; border-radius:12px; background:#FFF1E8; border:1.5px solid var(--pop); color:var(--pop-deep); font-size:.85rem; font-weight:600; line-height:1.5; }
-  .submit-msg.show{ display:block; }
-  .hp-field{ position:absolute; left:-9999px; top:-9999px; opacity:0; height:0; overflow:hidden; }
-
-  /* SUCCESS */
-  #success-screen{ display:none; flex-direction:column; align-items:center; justify-content:center; min-height:0; margin:auto 0; width:100%; text-align:center; animation:fadeUp .5s ease; }
-  .success-swoosh{ margin-bottom:10px; transform:rotate(-4deg); }
-  .success-swoosh svg{ display:block; }
-  .sw-echo{ stroke:var(--pop-soft); }
-  .sw-main{ stroke:var(--pop); }
-  .sw-dot{ fill:var(--pop); opacity:.55; }
-  .sw-dot.d2{ opacity:.35; }
-  #success-screen h2{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(2.3rem,7vw,3.6rem); line-height:1.12; letter-spacing:-.005em; margin-bottom:16px; }
-  #success-screen p{ font-size:.92rem; color:var(--soft); line-height:1.75; max-width:52ch; margin:0 0 8px; }
-  .success-sign{ margin-top:28px; font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.25rem; color:var(--pop-deep); }
-
-  /* FOOTER (same as the site) */
-  footer{ max-width:1080px; margin:0 auto; padding:0 24px 26px; width:100%; }
-  .foot-panel{ background:var(--card); border:1.5px solid var(--line); border-radius:28px; padding:26px 22px 20px; box-shadow:0 14px 36px rgba(20,20,20,.08); }
-  .foot-top{ display:flex; flex-direction:column; gap:18px; }
-  .foot-line{ font-size:.82rem; color:var(--soft); margin-top:6px; font-weight:600; }
-  .foot-links{ display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.85rem; font-weight:600; }
-  .foot-links a{ color:var(--ink); padding:4px 0; }
-  .foot-cred{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:22px; padding-top:18px; border-top:1.5px solid var(--line); }
-  .foot-cred img{ height:36px; width:auto; opacity:.9; filter:grayscale(1); }
-  .foot-cred img:hover{ opacity:1; filter:none; }
-  .foot-fine{ margin-top:18px; font-size:.78rem; color:var(--soft); font-weight:600; }
-  @media(min-width:900px){
-    .foot-top{ flex-direction:row; justify-content:space-between; align-items:flex-start; }
-    .foot-links{ max-width:420px; justify-content:flex-end; text-align:right; }
-  }
-  @media(max-width:640px){
-    .coaching-grid{ grid-template-columns:1fr; }
-    .field-row{ grid-template-columns:1fr; }
-    .ob-header{ padding:0 16px; }
-    .ob-header-note{ display:none; }
-    .scale-row{ flex-wrap:wrap; }
-    .scale-pills{ width:100%; justify-content:space-between; }
-    .scale-pill{ width:44px; height:38px; }
-  }
-  @media(max-width:759px){
-    .ob-meter{ position:static; width:auto; margin:4px 0 8px auto; align-items:flex-end; }
-    .ob-main{ padding-top:88px; }
-  }
-  /* onboarding2 extras */
-  .tl-scale{ display:flex; gap:8px; }
-  .tl-pill{ flex:1; min-width:0; padding:12px 6px; border-radius:14px; border:1.5px solid var(--line); background:#FCFBF8; text-align:center; cursor:pointer; transition:all .15s; font-size:.78rem; font-weight:600; color:var(--soft); line-height:1.25; }
-  .tl-pill b{ display:block; font-size:1.25rem; margin-bottom:4px; }
-  .tl-pill:hover{ border-color:var(--pop); color:var(--pop-deep); }
-  .tl-pill.sel{ background:var(--pop); border-color:var(--pop); color:#fff; }
-  .tot-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-  .tot-row .chip-label{ flex:1; justify-content:center; text-align:center; margin:0; }
-  .tot-or{ font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); flex:none; }
-  .finish{ font-weight:700; }
-  .fun-note{ font-size:.82rem; color:var(--soft); margin:-4px 0 12px; }
-  @media (max-width:560px){ .tl-pill{ font-size:.7rem; padding:10px 3px; } .tl-pill b{ font-size:1.1rem; } }
-</style>
+    @media (max-width:560px){
+      .card{ padding:28px 20px 22px; border-radius:26px; }
+      .pair{ grid-template-columns:1fr; }
+      .opts.two{ grid-template-columns:1fr; }
+      .scale{ gap:6px; }
+      .scale .opt{ padding:12px 2px; border-radius:14px; }
+      .scale .opt .em{ font-size:1.5rem; }
+      .tl{ grid-template-columns:repeat(2,1fr); }
+      .tot .opt{ padding:22px 8px; font-size:1rem; }
+      .enter{ display:none; }
+      .go{ padding:14px 22px; }
+    }
+    @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
+  </style>
 </head>
 <body>
 
-<div class="ob-top">
-  <nav class="bar">
-    <div class="bar-in">
-      <a href="/" class="wordmark">coach kris<b>.</b></a>
-      <div class="bar-links">
-        <a href="/about.html">About me</a>
-        <a href="/focus.html">My focus</a>
-        <a href="/coaches.html">For coaches</a>
-        <a href="/blog.html">Blog</a>
-        <a href="/#book-form" class="bar-cta">Book a session</a>
-      </div>
-      <button class="bar-dots" id="barDots" aria-label="Open options" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+<header class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <a href="/" class="brand">coach kris<b>.</b></a>
+      <span class="miles" aria-live="polite">⚓ <span class="n" id="miles">0</span> sea miles<span class="plus" id="plus">+10</span></span>
     </div>
-    <div class="bar-menu" id="barMenu">
-      <a href="/" data-n="01">Home</a>
-      <a href="/about.html" data-n="02">About me</a>
-      <a href="/focus.html" data-n="03">My focus</a>
-      <a href="/coaches.html" data-n="04">For coaches</a>
-      <a href="/blog.html" data-n="05">Blog</a>
-      <a href="/#book-form" class="bm-cta">Book a session</a>
+    <div class="voyage" aria-hidden="true">
+      <div class="sea"><div class="sea-fill" id="seaFill"></div></div>
+      <div class="ports" id="ports"></div>
+      <div class="boat" id="boat">⛵</div>
     </div>
-  </nav>
-</div>
-
-<main class="ob-main">
-
-
-<!-- honeypot: real people never see this -->
-<div class="hp-field" aria-hidden="true">
-  <label for="hp-website">Website</label>
-  <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" />
-</div>
-
-<!-- STEP 1 - The basics -->
-<div class="step active" id="step-1">
-  <p class="step-eyebrow">Step 1 of 4 &middot; Leaving the harbour</p>
-  <h1 class="step-title">Welcome aboard<span id="hello-name"></span>. <span class="hl">Let's set you up.</span></h1>
-  <p class="step-subtitle">Four quick steps, about seven minutes. Your details here go straight into your coaching agreement, and the rest is how I walk into our first session already knowing where to dig. Go with the first answer that comes to mind: honest beats polished, every time.</p>
-  <div class="meter-slot" id="meter-slot-1">
-<div class="ob-meter">
-    <div class="step-dots">
-      <div class="step-dot active" id="dot-1"></div>
-      <div class="step-dot" id="dot-2"></div>
-      <div class="step-dot" id="dot-3"></div>
-      <div class="step-dot" id="dot-4"></div>
-      <span class="step-label" id="dot-label">Step 1 of 4</span>
-    </div>
+    <div class="meta"><span class="ch" id="chName">Leaving the harbour</span><span id="left">about 7 min</span></div>
   </div>
-</div>
+</header>
 
-  <div class="ob-card">
-    <p class="ob-card-title">The basics</p>
-    <p class="field-hint">Your full name as you'd like it on your agreement.</p>
-    <div class="field-row">
-      <div class="field"><label for="first-name">First name *</label><input type="text" id="first-name" placeholder="e.g. Alex" autocomplete="given-name" required /></div>
-      <div class="field"><label for="last-name">Last name *</label><input type="text" id="last-name" placeholder="e.g. Morgan" autocomplete="family-name" required /></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label for="email">Email *</label><input type="email" id="email" placeholder="your@email.com" autocomplete="email" required /></div>
-      <div class="field"><label for="phone">Phone *</label><input type="tel" id="phone" placeholder="+44 7..." autocomplete="tel" required /></div>
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="age">Age range *</label>
-        <select id="age" required>
-          <option value="" disabled selected>Select...</option>
-          <option>18-24</option><option>25-34</option><option>35-44</option>
-          <option>45-54</option><option>55-64</option><option>65+</option>
-        </select>
-      </div>
-      <div class="field"><label for="location">Country / city *</label><input type="text" id="location" placeholder="e.g. London, UK" required /></div>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">What are we working on?</p>
-    <p class="field-hint">Pick all that apply. More than one is fine, and very normal.</p>
-    <div class="coaching-grid" id="coaching-type-grid">
-      <input type="checkbox" class="coaching-opt" id="ct-life" name="coaching_type" value="Life Coaching" />
-      <label class="coaching-label" for="ct-life">
-        <span class="cl-num">01</span>
-        <span class="cl-name">Life Coaching</span>
-        <span class="cl-desc">The loop you keep walking, and how to break it</span>
-      </label>
-
-      <input type="checkbox" class="coaching-opt" id="ct-longevity" name="coaching_type" value="Longevity" />
-      <label class="coaching-label" for="ct-longevity">
-        <span class="cl-num">02</span>
-        <span class="cl-name">Longevity</span>
-        <span class="cl-desc">Energy and health that keep up with your plans</span>
-      </label>
-
-      <input type="checkbox" class="coaching-opt" id="ct-business" name="coaching_type" value="Business / Project" />
-      <label class="coaching-label" for="ct-business">
-        <span class="cl-num">03</span>
-        <span class="cl-name">Business / Project</span>
-        <span class="cl-desc">Strategy, momentum, getting the thing moving</span>
-      </label>
-    </div>
-    <div id="coaching-error" class="error-msg" style="display:none;margin-top:8px;">Pick at least one so I know where to start.</div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Your world right now</p>
-    <div class="field-row">
-      <div class="field"><label for="occupation">What do you do? *</label><input type="text" id="occupation" placeholder="Role, business, or 'in transition'" required /></div>
-      <div class="field">
-        <label for="life-stage">Life stage</label>
-        <select id="life-stage">
-          <option value="" disabled selected>Best description...</option>
-          <option>Building something new</option>
-          <option>Scaling / growing</option>
-          <option>Stuck and wanting change</option>
-          <option>In transition</option>
-          <option>Burnout recovery</option>
-          <option>Generally fine, want more</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <div class="ob-nav">
-    <span class="ob-priv">Private &amp; confidential</span>
-    <button class="btn-next" onclick="goNext(1)">Next <span class="dot">&rarr;</span></button>
-  </div>
-</div>
-
-
-<!-- STEP 2 - Life snapshot -->
-<div class="step" id="step-2">
-  <p class="step-eyebrow">Step 2 of 4 &middot; Checking the weather</p>
-  <h1 class="step-title">Where's it <span class="hl">actually at?</span></h1>
-  <p class="step-subtitle">Score each area as it is today, not as you'd like it to be. Nobody sees this but me, and honest numbers are far more useful than kind ones.</p>
-  <div class="meter-slot" id="meter-slot-2"></div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Life scores</p>
-    <div class="scale-legend"><span>1 &middot; struggling</span><span>5 &middot; thriving</span></div>
-
-    <div class="scale-row">
-      <span class="scale-label">Energy &amp; physical health</span>
-      <div class="scale-pills" data-scale="s-energy">
-        <div class="scale-pill" onclick="selectScale(this,'s-energy',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-energy',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-energy',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-energy',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-energy',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Work / career / business</span>
-      <div class="scale-pills" data-scale="s-work">
-        <div class="scale-pill" onclick="selectScale(this,'s-work',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-work',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-work',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-work',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-work',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Finances &amp; stability</span>
-      <div class="scale-pills" data-scale="s-finance">
-        <div class="scale-pill" onclick="selectScale(this,'s-finance',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-finance',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-finance',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-finance',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-finance',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Relationships &amp; connection</span>
-      <div class="scale-pills" data-scale="s-relationships">
-        <div class="scale-pill" onclick="selectScale(this,'s-relationships',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-relationships',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-relationships',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-relationships',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-relationships',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Direction &amp; sense of purpose</span>
-      <div class="scale-pills" data-scale="s-purpose">
-        <div class="scale-pill" onclick="selectScale(this,'s-purpose',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-purpose',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-purpose',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-purpose',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-purpose',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Habits &amp; daily consistency</span>
-      <div class="scale-pills" data-scale="s-habits">
-        <div class="scale-pill" onclick="selectScale(this,'s-habits',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-habits',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-habits',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-habits',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-habits',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Mental clarity &amp; focus</span>
-      <div class="scale-pills" data-scale="s-clarity">
-        <div class="scale-pill" onclick="selectScale(this,'s-clarity',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-clarity',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-clarity',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-clarity',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-clarity',5)">5</div>
-      </div>
-    </div>
-    <div class="scale-row">
-      <span class="scale-label">Overall happiness &amp; fulfilment</span>
-      <div class="scale-pills" data-scale="s-happiness">
-        <div class="scale-pill" onclick="selectScale(this,'s-happiness',1)">1</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-happiness',2)">2</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-happiness',3)">3</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-happiness',4)">4</div>
-        <div class="scale-pill" onclick="selectScale(this,'s-happiness',5)">5</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">What's on your mind?</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="want-most">What do you want most right now? *</label>
-        <textarea id="want-most" rows="3" placeholder="Specific or vague, both are fine. First thing that comes to mind." required></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="eliminate">What would you love to get rid of?</label>
-        <textarea id="eliminate" rows="2" required placeholder="A habit, a situation, a feeling. Anything counts."></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="tolerating">What are you quietly putting up with?</label>
-        <textarea id="tolerating" rows="2" required placeholder="The things that drain you slowly, that you've stopped noticing..."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="ob-nav">
-    <button class="btn-back" onclick="goBack(2)">&larr; Back</button>
-    <span class="ob-priv">Private &amp; confidential</span>
-    <button class="btn-next" onclick="goNext(2)">Next <span class="dot">&rarr;</span></button>
-  </div>
-</div>
-
-
-<!-- STEP 3 - Goals & coaching fit (adaptive) -->
-<div class="step" id="step-3">
-  <p class="step-eyebrow">Step 3 of 4 &middot; Setting the course</p>
-  <h1 class="step-title">What does <span class="hl">winning</span> look like?</h1>
-  <p class="step-subtitle">Tell me where you want to go and how you work best. I'll build our first session entirely around what you write here.</p>
-  <div class="meter-slot" id="meter-slot-3"></div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Your 90-day win</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="goal-90">What would a real win look like in the next 90 days? *</label>
-        <textarea id="goal-90" rows="3" placeholder="What would make you look back and think 'that changed things'?" required></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="big-obstacle">And what usually gets in your way?</label>
-        <textarea id="big-obstacle" rows="2" required placeholder="You'll probably be right. And if you're not, that's interesting too."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIFE COACHING -->
-  <div class="ob-card conditional-section" id="cond-life">
-    <p class="ob-card-title">Life coaching &middot; a bit deeper</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="life-pattern">Is there a loop you keep finding yourself in?</label>
-        <textarea id="life-pattern" rows="2" placeholder="Starting strong then stalling. Saying yes when you mean no. 'That's just who I am.' All of it counts."></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="life-tried">What have you already tried that didn't stick?</label>
-        <textarea id="life-tried" rows="2" placeholder="Books, apps, therapy, courses, willpower. The honest list."></textarea>
-      </div>
-    </div>
-    <p class="mini-label">Where does it feel most off-track?</p>
-    <div class="chip-grid">
-      <input type="checkbox" class="chip-option" id="lc-habits" name="life_focus" value="Daily habits" /><label class="chip-label" for="lc-habits">Daily habits</label>
-      <input type="checkbox" class="chip-option" id="lc-confidence" name="life_focus" value="Confidence" /><label class="chip-label" for="lc-confidence">Confidence</label>
-      <input type="checkbox" class="chip-option" id="lc-purpose" name="life_focus" value="Sense of purpose" /><label class="chip-label" for="lc-purpose">Sense of purpose</label>
-      <input type="checkbox" class="chip-option" id="lc-anxiety" name="life_focus" value="Anxiety or overwhelm" /><label class="chip-label" for="lc-anxiety">Anxiety / overwhelm</label>
-      <input type="checkbox" class="chip-option" id="lc-adhd" name="life_focus" value="ADHD or focus" /><label class="chip-label" for="lc-adhd">ADHD / focus</label>
-      <input type="checkbox" class="chip-option" id="lc-relationships" name="life_focus" value="Relationships" /><label class="chip-label" for="lc-relationships">Relationships</label>
-      <input type="checkbox" class="chip-option" id="lc-balance" name="life_focus" value="Work-life balance" /><label class="chip-label" for="lc-balance">Work-life balance</label>
-      <input type="checkbox" class="chip-option" id="lc-selftalk" name="life_focus" value="Self-talk and inner critic" /><label class="chip-label" for="lc-selftalk">Self-talk</label>
-      <input type="checkbox" class="chip-option" id="lc-identity" name="life_focus" value="'That's just who I am' beliefs" /><label class="chip-label" for="lc-identity">'That's just who I am' beliefs</label>
-      <input type="checkbox" class="chip-option" id="lc-other" name="life_focus" value="Something else" /><label class="chip-label" for="lc-other">Something else</label>
-    </div>
-  </div>
-
-  <!-- LONGEVITY -->
-  <div class="ob-card conditional-section" id="cond-longevity">
-    <p class="ob-card-title">Longevity &middot; a bit deeper</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="lon-current">How's your health and energy, honestly?</label>
-        <textarea id="lon-current" rows="2" placeholder="Sleep, food, movement, stress. The real picture, not the highlight reel."></textarea>
-      </div>
-    </div>
-    <p class="mini-label">Where do you want to focus?</p>
-    <div class="chip-grid">
-      <input type="checkbox" class="chip-option" id="lo-sleep" name="lon_focus" value="Sleep" /><label class="chip-label" for="lo-sleep">Sleep</label>
-      <input type="checkbox" class="chip-option" id="lo-energy" name="lon_focus" value="Daily energy" /><label class="chip-label" for="lo-energy">Daily energy</label>
-      <input type="checkbox" class="chip-option" id="lo-food" name="lon_focus" value="Food and nutrition" /><label class="chip-label" for="lo-food">Food</label>
-      <input type="checkbox" class="chip-option" id="lo-movement" name="lon_focus" value="Movement and training" /><label class="chip-label" for="lo-movement">Movement</label>
-      <input type="checkbox" class="chip-option" id="lo-stress" name="lon_focus" value="Stress and recovery" /><label class="chip-label" for="lo-stress">Stress / recovery</label>
-      <input type="checkbox" class="chip-option" id="lo-longterm" name="lon_focus" value="Long-term health strategy" /><label class="chip-label" for="lo-longterm">Playing the long game</label>
-    </div>
-    <div class="field-row single" style="margin-top:14px;">
-      <div class="field">
-        <label for="lon-blocks">What's been the biggest blocker to better health habits?</label>
-        <textarea id="lon-blocks" rows="2" placeholder="Time, motivation, consistency, not knowing where to start..."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- BUSINESS / PROJECT -->
-  <div class="ob-card conditional-section" id="cond-business">
-    <p class="ob-card-title">Business / project &middot; a bit deeper</p>
-    <div class="field-row">
-      <div class="field">
-        <label for="biz-stage">Where's the business right now?</label>
-        <select id="biz-stage">
-          <option value="" disabled selected>Best description...</option>
-          <option>Idea, not started yet</option>
-          <option>Just launched</option>
-          <option>Running, want growth</option>
-          <option>Established, want more</option>
-          <option>Side project alongside a job</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="biz-sector">Sector / industry</label><input type="text" id="biz-sector" placeholder="e.g. Tech, hospitality, e-commerce..." /></div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="biz-challenge">The single biggest challenge in the business right now?</label>
-        <textarea id="biz-challenge" rows="2" placeholder="Be specific. Sales, team, product, clarity on where to even start..."></textarea>
-      </div>
-    </div>
-    <p class="mini-label">Where's the focus?</p>
-    <div class="chip-grid">
-      <input type="checkbox" class="chip-option" id="biz-strategy" name="biz_focus" value="Strategy and direction" /><label class="chip-label" for="biz-strategy">Strategy / direction</label>
-      <input type="checkbox" class="chip-option" id="biz-brand" name="biz_focus" value="Brand and positioning" /><label class="chip-label" for="biz-brand">Brand / positioning</label>
-      <input type="checkbox" class="chip-option" id="biz-sales" name="biz_focus" value="Sales and revenue" /><label class="chip-label" for="biz-sales">Sales / revenue</label>
-      <input type="checkbox" class="chip-option" id="biz-team" name="biz_focus" value="Team and leadership" /><label class="chip-label" for="biz-team">Team / leadership</label>
-      <input type="checkbox" class="chip-option" id="biz-systems" name="biz_focus" value="Systems and productivity" /><label class="chip-label" for="biz-systems">Systems / productivity</label>
-      <input type="checkbox" class="chip-option" id="biz-idea" name="biz_focus" value="Validating or developing an idea" /><label class="chip-label" for="biz-idea">Validating an idea</label>
-    </div>
-  </div>
-
-  <!-- SUPPORT STYLE (always shown) -->
-  <div class="ob-card">
-    <p class="ob-card-title">How do you work best?</p>
-    <p class="mini-label">What actually helps you? Pick all that apply.</p>
-    <div class="chip-grid">
-      <input type="checkbox" class="chip-option" id="sup-listen" name="support" value="Someone to listen without judgment" /><label class="chip-label" for="sup-listen">Someone to listen without judgment</label>
-      <input type="checkbox" class="chip-option" id="sup-strategy" name="support" value="A clear action plan" /><label class="chip-label" for="sup-strategy">A clear action plan</label>
-      <input type="checkbox" class="chip-option" id="sup-challenge" name="support" value="Being challenged and pushed" /><label class="chip-label" for="sup-challenge">Being challenged</label>
-      <input type="checkbox" class="chip-option" id="sup-questions" name="support" value="Being asked the right questions" /><label class="chip-label" for="sup-questions">The right questions</label>
-      <input type="checkbox" class="chip-option" id="sup-accountability" name="support" value="Accountability check-ins" /><label class="chip-label" for="sup-accountability">Accountability check-ins</label>
-      <input type="checkbox" class="chip-option" id="sup-science" name="support" value="Science-backed frameworks" /><label class="chip-label" for="sup-science">Science-backed frameworks</label>
-    </div>
-    <p class="mini-label" style="margin-top:18px;">When you commit to something, what usually happens?</p>
-    <div class="radio-card-grid">
-      <input type="radio" class="radio-card-opt" name="commitment" id="com-always" value="Always - once I'm in, I'm fully in" /><label class="radio-card-label" for="com-always">Always. Once I'm in, I'm fully in.</label>
-      <input type="radio" class="radio-card-opt" name="commitment" id="com-usually" value="Usually, but I need external accountability" /><label class="radio-card-label" for="com-usually">Usually. But I need someone holding me to it.</label>
-      <input type="radio" class="radio-card-opt" name="commitment" id="com-sometimes" value="Sometimes - life gets in the way" /><label class="radio-card-label" for="com-sometimes">Sometimes. Life tends to get in the way.</label>
-      <input type="radio" class="radio-card-opt" name="commitment" id="com-rarely" value="Rarely - that's partly why I'm here" /><label class="radio-card-label" for="com-rarely">Rarely. Honestly, that's partly why I'm here.</label>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">How should I coach you?</p>
-    <p class="mini-label">The tough love meter. How hard should I push?</p>
-    <div class="tl-scale" id="tl-scale">
-      <div class="tl-pill" onclick="selectTL(this,1)"><b>🧸</b>Gentle nudge</div>
-      <div class="tl-pill" onclick="selectTL(this,2)"><b>🙂</b>Kind but clear</div>
-      <div class="tl-pill" onclick="selectTL(this,3)"><b>💪</b>Push me</div>
-      <div class="tl-pill" onclick="selectTL(this,4)"><b>🔥</b>Call me out</div>
-    </div>
-    <div class="field-row single" style="margin-top:18px;">
-      <div class="field">
-        <label for="call-out">What should I call you out on when I see you doing it?</label>
-        <textarea id="call-out" rows="2" placeholder="Overthinking, people-pleasing, 'I'll start Monday'... you know the one."></textarea>
-      </div>
-    </div>
-    <p class="mini-label" style="margin-top:18px;">This or that? Quick taps, no overthinking.</p>
-    <div class="tot-row">
-      <input type="radio" class="chip-option" name="tot_time" id="tot-morning" value="Morning person" /><label class="chip-label" for="tot-morning">☀️ Morning person</label>
-      <span class="tot-or">or</span>
-      <input type="radio" class="chip-option" name="tot_time" id="tot-night" value="Night owl" /><label class="chip-label" for="tot-night">🌙 Night owl</label>
-    </div>
-    <div class="tot-row">
-      <input type="radio" class="chip-option" name="tot_plan" id="tot-plan" value="Plan it" /><label class="chip-label" for="tot-plan">📋 Plan it</label>
-      <span class="tot-or">or</span>
-      <input type="radio" class="chip-option" name="tot_plan" id="tot-wing" value="Wing it" /><label class="chip-label" for="tot-wing">🎲 Wing it</label>
-    </div>
-    <div class="tot-row">
-      <input type="radio" class="chip-option" name="tot_steps" id="tot-leaps" value="Big leaps" /><label class="chip-label" for="tot-leaps">🚀 Big leaps</label>
-      <span class="tot-or">or</span>
-      <input type="radio" class="chip-option" name="tot_steps" id="tot-small" value="Small steps" /><label class="chip-label" for="tot-small">👣 Small steps</label>
-    </div>
-    <div class="tot-row">
-      <input type="radio" class="chip-option" name="tot_msg" id="tot-voice" value="Voice notes" /><label class="chip-label" for="tot-voice">🎙️ Voice notes</label>
-      <span class="tot-or">or</span>
-      <input type="radio" class="chip-option" name="tot_msg" id="tot-text" value="Texts" /><label class="chip-label" for="tot-text">💬 Texts</label>
-    </div>
-  </div>
-
-  <div class="ob-nav">
-    <button class="btn-back" onclick="goBack(3)">&larr; Back</button>
-    <span class="ob-priv">Private &amp; confidential</span>
-    <button class="btn-next" onclick="goNext(3)">Next <span class="dot">&rarr;</span></button>
-  </div>
-</div>
-
-
-<!-- STEP 4 - Final -->
-<div class="step" id="step-4">
-  <p class="step-eyebrow">Step 4 of 4 &middot; Full sail</p>
-  <h1 class="step-title">Nearly there. <span class="hl">Then we go.</span></h1>
-  <p class="step-subtitle">The fun bit. These are the ones that make our sessions feel like yours, not anyone else's.</p>
-  <div class="meter-slot" id="meter-slot-4"></div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">A little deeper</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="proud-of">Something you're quietly proud of that most people don't know</label>
-        <textarea id="proud-of" rows="2" required placeholder="Professional, personal, or something small. It all counts."></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="accomplish-unsure">Something you'd love to do, but don't know how to start?</label>
-        <textarea id="accomplish-unsure" rows="2" required placeholder="No idea is too big or too vague here."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Finish the sentence</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="worked-when" class="finish">I'll know this worked when&hellip; *</label>
-        <textarea id="worked-when" rows="2" required placeholder="Picture it. What's different?"></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="go-to-excuse" class="finish">My go-to excuse is usually&hellip;</label>
-        <textarea id="go-to-excuse" rows="2" placeholder="No judgement. We all have one."></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="pre-mortem" class="finish">If this doesn't work out in 90 days, the reason will probably be&hellip;</label>
-        <textarea id="pre-mortem" rows="2" placeholder="Be brutally honest. Naming it now is how we stop it."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Just for fun</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="theme-song">Pick a theme song for the next 90 days 🎵</label>
-        <input type="text" id="theme-song" placeholder="Song and artist. Guilty pleasures welcome." />
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="future-note">A short note from you, 90 days from now 💌</label>
-        <p class="fun-note">What would future you want to say to you today? I'll keep it safe and send it back to you at the end of our time together.</p>
-        <textarea id="future-note" rows="3" placeholder="Dear me, ..."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Between sessions</p>
-    <p class="mini-label">How would you like to stay in touch? Pick any.</p>
-    <div class="chip-grid">
-      <input type="checkbox" class="chip-option" id="ci-whatsapp" name="checkins" value="WhatsApp" /><label class="chip-label" for="ci-whatsapp">WhatsApp</label>
-      <input type="checkbox" class="chip-option" id="ci-email" name="checkins" value="Email" /><label class="chip-label" for="ci-email">Email</label>
-      <input type="checkbox" class="chip-option" id="ci-voice" name="checkins" value="Voice notes" /><label class="chip-label" for="ci-voice">Voice notes</label>
-      <input type="checkbox" class="chip-option" id="ci-none" name="checkins" value="Just the sessions" /><label class="chip-label" for="ci-none">Just the sessions</label>
-    </div>
-  </div>
-
-  <div class="ob-card">
-    <p class="ob-card-title">Anything else?</p>
-    <div class="field-row single">
-      <div class="field">
-        <label for="session-goal">The one thing you want out of our first session</label>
-        <textarea id="session-goal" rows="2" required placeholder="Even 'clarity on what to do next' is a perfectly good answer."></textarea>
-      </div>
-    </div>
-    <div class="field-row single">
-      <div class="field">
-        <label for="additional">Anything you want me to know before we meet?</label>
-        <textarea id="additional" rows="2" placeholder="Questions, concerns, context. No filter needed, this is your space."></textarea>
-      </div>
-    </div>
-  </div>
-
-
-  <p class="consent-line">By sending this form you confirm the info is accurate and agree it's used to prepare your coaching agreement and sessions. Kept strictly private, never shared. Read the <a href="/legal.html">privacy bit</a>.</p>
-  <div class="ob-nav">
-    <button class="btn-back" onclick="goBack(4)">&larr; Back</button>
-    <span class="ob-priv">Private &amp; confidential</span>
-    <button class="btn-submit" id="submit-btn" onclick="submitForm()">Send it off</button>
-    <div class="submit-msg" id="submit-msg" role="alert" aria-live="polite"></div>
-  </div>
-</div>
-
-<!-- SUCCESS -->
-<div id="success-screen">
-  <div class="success-swoosh" aria-hidden="true">
-    <svg viewBox="0 0 150 104" width="150" height="104" role="img" aria-label="Done">
-      <path class="sw-echo" d="M26 66 C 42 48, 54 54, 63 72 C 76 40, 108 22, 134 20" fill="none" stroke-linecap="round" stroke-width="12"/>
-      <path class="sw-main" d="M20 58 C 36 40, 48 46, 57 64 C 70 32, 102 14, 128 12" fill="none" stroke-linecap="round" stroke-width="11"/>
-      <circle class="sw-dot" cx="8" cy="72" r="3.5"/>
-      <circle class="sw-dot d2" cx="4" cy="55" r="2.5"/>
-    </svg>
-  </div>
-  <h2>Welcome aboard, <span class="hl" id="success-name">you.</span><br>That's everything.</h2>
-  <p style="margin-bottom:14px;">Your answers are already with me. I'll read every word to make sure I create a coaching plan that really suits your needs. And I recommend bringing a notepad and pen, for taking some notes or for what comes up in the session.</p>
-  <p><b>What happens next:</b> I'll put your coaching agreement together and send it over by email shortly. Once it's signed, we set sail.</p>
-  <p class="success-sign">- Kris</p>
-</div>
-
+<main>
+  <div class="stage"><div id="screen"></div></div>
 </main>
 
-<footer>
-  <div class="foot-panel">
-    <div class="foot-top">
-      <div>
-        <a href="/" class="wordmark">coach kris<b>.</b></a>
-        <p class="foot-line">Life · Longevity · Business coaching, online by video, worldwide.</p>
-      </div>
-      <div class="foot-links">
-        <a href="/about.html">About me</a>
-        <a href="/focus.html">My focus</a>
-        <a href="/coaches.html">For coaches</a>
-        <a href="/blog.html">Blog</a>
-        <a href="https://www.instagram.com/kristian.sokol/" rel="noopener">Instagram</a>
-        <a href="https://coachcompare.com/coach/16039-kristian-sokol" rel="noopener">CoachCompare</a>
-        <a href="https://app.coach.me/CoachKris" rel="noopener">Coach.me</a>
-      </div>
-    </div>
-    <div class="foot-cred">
-      <img src="/accreditations/cpd.png" alt="CPD accredited" width="50" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/nccap.png" alt="NCCAP accredited" width="49" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/cma.png" alt="CMA accredited" width="110" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/iphm.png" alt="IPHM accredited" width="91" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/icahp.png" alt="ICAHP accredited" width="70" height="47" loading="lazy" decoding="async">
-    </div>
-    <div class="foot-fine">&copy; coach kris. 2026 · Sessions online, by video, worldwide. Usually 60 minutes.</div>
-  </div>
-</footer>
+<div class="hp" aria-hidden="true"><label for="hp-website">Website</label><input type="text" id="hp-website" tabindex="-1" autocomplete="off"></div>
+<div class="cheer" id="cheer"></div>
+<canvas id="confetti" width="0" height="0"></canvas>
 
 <script>
-  (function(){
-    var d=document.getElementById('barDots'), m=document.getElementById('barMenu');
-    if(d && m){
-      d.addEventListener('click', function(e){ e.stopPropagation();
-        var open=m.classList.toggle('open');
-        d.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      document.addEventListener('click', function(e){
-        if(m.classList.contains('open') && !m.contains(e.target)){ m.classList.remove('open'); d.setAttribute('aria-expanded','false'); }
-      });
-    }
-  })();
+(function(){
+  var ACCESS_KEY = 'bf4af9a0-b43a-4bf9-97fc-889109234018';
+  var STORE = 'ck_welcome_v1';
 
-  var currentStep = 1;
-  var TOTAL = 4;
-  var scaleValues = {};
+  var CHAPTERS = [
+    { name:'Leaving the harbour', emoji:'⚓', title:'Welcome aboard{name}.', hl:"Let's set you up.", text:"One question at a time, about five minutes. Your details go straight into your coaching agreement. Tap, type, done. Honest beats polished, every time." },
+    { name:'Checking the weather', emoji:'🌤️', title:"How's the weather", hl:'out there?', text:"Quick taps. Score each part of life as it is today, not how you'd like it to be. Nobody sees this but me." },
+    { name:'Setting the course', emoji:'🧭', title:'Where are', hl:'we heading?', text:"What winning looks like for you, and how you like to be coached. This is where it gets fun." },
+    { name:'Full sail', emoji:'🚢', title:'Last stretch.', hl:'Then we go.', text:"The fun bit. These are the ones that make our sessions feel like yours, not anyone else's." }
+  ];
 
-  // adaptive sections
-  function updateConditionalSections() {
-    var lifeChecked = document.getElementById('ct-life').checked;
-    var lonChecked  = document.getElementById('ct-longevity').checked;
-    var bizChecked  = document.getElementById('ct-business').checked;
-    document.getElementById('cond-life').classList.toggle('visible', lifeChecked);
-    document.getElementById('cond-longevity').classList.toggle('visible', lonChecked);
-    document.getElementById('cond-business').classList.toggle('visible', bizChecked);
-  }
-  document.querySelectorAll('.coaching-opt').forEach(function(el) {
-    el.addEventListener('change', updateConditionalSections);
-  });
+  var SCORE_FACES = ['😩','😕','😐','🙂','🤩'];
+  function has(area){ return function(a){ return (a.areas||[]).indexOf(area) > -1; }; }
 
-  // tough love meter
-  var toughLove = '';
-  function selectTL(el, val) {
-    document.querySelectorAll('#tl-scale .tl-pill').forEach(function(p){ p.classList.remove('sel'); });
-    el.classList.add('sel');
-    var lbl = el.cloneNode(true); var em = lbl.querySelector('b'); if (em) em.remove();
-    toughLove = val + '/4 - ' + lbl.textContent.trim();
-  }
+  // Every question. Ids match the original intake so the email reads the same.
+  var Q = [
+    // Chapter 1
+    { ch:0, id:'name', type:'name', q:"First up, what's your name?", hint:"Your full name, as you'd like it on your agreement.", req:true },
+    { ch:0, id:'contact', type:'contact', q:"Where can I reach you?", hint:"For your agreement and session links. Never shared.", req:true },
+    { ch:0, id:'age', type:'single', q:"Which age range are you in?", req:true, options:['18-24','25-34','35-44','45-54','55-64','65+'], cols:2 },
+    { ch:0, id:'location', type:'text', q:"Where in the world are you?", hint:"Country and city, so I get the time zones right.", ph:'e.g. London, UK', req:true },
+    { ch:0, id:'areas', type:'multi', q:"What are we working on?", hint:"Pick all that apply. More than one is very normal.", req:true, options:[
+        { v:'Life Coaching', em:'🌱', t:'Life', s:'The loop you keep walking, and how to break it' },
+        { v:'Longevity', em:'⚡', t:'Longevity', s:'Energy and health that keep up with your plans' },
+        { v:'Business / Project', em:'🚀', t:'Business / Project', s:'Strategy, momentum, getting the thing moving' } ] },
+    { ch:0, id:'occupation', type:'text', q:"What do you do?", ph:"Role, business, or 'in transition'", req:true },
+    { ch:0, id:'lifeStage', type:'single', q:"Which one sounds most like you right now?", options:['Building something new','Scaling / growing','Stuck and wanting change','In transition','Burnout recovery','Generally fine, want more'], cols:2 },
 
-  // name from the link, e.g. /onboarding2.html?name=Jordan
-  (function(){
-    try {
-      var n = new URLSearchParams(location.search).get('name');
-      if (n) {
-        n = n.trim().slice(0, 40);
-        var first = n.split(/\s+/)[0];
-        document.getElementById('hello-name').textContent = ', ' + first;
-        var fn = document.getElementById('first-name'); if (fn && !fn.value) fn.value = first;
-        var rest = n.split(/\s+/).slice(1).join(' ');
-        var ln = document.getElementById('last-name'); if (ln && rest && !ln.value) ln.value = rest;
-      }
-    } catch(e) {}
-  })();
+    // Chapter 2
+    { ch:1, id:'s-energy', type:'scale', q:"Energy & physical health", req:true },
+    { ch:1, id:'s-work', type:'scale', q:"Work, career or business", req:true },
+    { ch:1, id:'s-finance', type:'scale', q:"Finances & stability", req:true },
+    { ch:1, id:'s-relationships', type:'scale', q:"Relationships & connection", req:true },
+    { ch:1, id:'s-purpose', type:'scale', q:"Direction & sense of purpose", req:true },
+    { ch:1, id:'s-habits', type:'scale', q:"Habits & daily consistency", req:true },
+    { ch:1, id:'s-clarity', type:'scale', q:"Mental clarity & focus", req:true },
+    { ch:1, id:'s-happiness', type:'scale', q:"Overall happiness & fulfilment", req:true },
+    { ch:1, id:'want-most', type:'textarea', q:"What do you want most right now?", ph:"Specific or vague, both are fine. First thing that comes to mind.", req:true },
+    { ch:1, id:'eliminate', type:'textarea', q:"What would you love to get rid of?", ph:"A habit, a situation, a feeling. Anything counts.", req:true },
+    { ch:1, id:'tolerating', type:'textarea', q:"What are you quietly putting up with?", ph:"The things that drain you slowly, that you've stopped noticing...", req:true },
 
-  // scale pills
-  function selectScale(el, group, val) {
-    el.parentElement.querySelectorAll('.scale-pill').forEach(function(p) { p.classList.remove('sel'); });
-    el.classList.add('sel');
-    scaleValues[group] = val;
-  }
+    // Chapter 3
+    { ch:2, id:'goal-90', type:'textarea', q:"What would a real win look like in 90 days?", ph:"What would make you look back and think 'that changed things'?", req:true },
+    { ch:2, id:'big-obstacle', type:'textarea', q:"And what usually gets in the way?", ph:"You'll probably be right. And if you're not, that's interesting too.", req:true },
+    { ch:2, id:'life_focus', when:has('Life Coaching'), type:'multi', q:"Life stuff: where does it feel most off-track?", hint:"Pick any.", options:['Daily habits','Confidence','Sense of purpose','Anxiety or overwhelm','ADHD or focus','Relationships','Work-life balance','Self-talk and inner critic',"'That's just who I am' beliefs",'Something else'], cols:2 },
+    { ch:2, id:'life-pattern', when:has('Life Coaching'), type:'textarea', q:"Is there a loop you keep finding yourself in?", ph:"Starting strong then stalling. Saying yes when you mean no. 'That's just who I am.' All of it counts." },
+    { ch:2, id:'life-tried', when:has('Life Coaching'), type:'textarea', q:"What have you already tried that didn't stick?", ph:"Books, apps, therapy, courses, willpower. The honest list." },
+    { ch:2, id:'lon_focus', when:has('Longevity'), type:'multi', q:"Longevity: where do you want to focus?", hint:"Pick any.", options:['Sleep','Daily energy','Food and nutrition','Movement and training','Stress and recovery','Long-term health strategy'], cols:2 },
+    { ch:2, id:'lon-current', when:has('Longevity'), type:'textarea', q:"How's your health and energy, honestly?", ph:"Sleep, food, movement, stress. The real picture, not the highlight reel." },
+    { ch:2, id:'lon-blocks', when:has('Longevity'), type:'textarea', q:"What's been the biggest blocker to better health habits?", ph:"Time, motivation, consistency, not knowing where to start..." },
+    { ch:2, id:'biz-stage', when:has('Business / Project'), type:'single', q:"Where's the business right now?", options:['Idea, not started yet','Just launched','Running, want growth','Established, want more','Side project alongside a job','Something else'], cols:2 },
+    { ch:2, id:'biz-sector', when:has('Business / Project'), type:'text', q:"What sector or industry?", ph:"e.g. Tech, hospitality, e-commerce..." },
+    { ch:2, id:'biz_focus', when:has('Business / Project'), type:'multi', q:"Business: where's the focus?", hint:"Pick any.", options:['Strategy and direction','Brand and positioning','Sales and revenue','Team and leadership','Systems and productivity','Validating or developing an idea'], cols:2 },
+    { ch:2, id:'biz-challenge', when:has('Business / Project'), type:'textarea', q:"The single biggest challenge in the business right now?", ph:"Be specific. Sales, team, product, clarity on where to even start..." },
+    { ch:2, id:'support', type:'multi', q:"What actually helps you?", hint:"Pick all that apply.", options:['Someone to listen without judgment','A clear action plan','Being challenged and pushed','Being asked the right questions','Accountability check-ins','Science-backed frameworks'], cols:2 },
+    { ch:2, id:'commitment', type:'single', q:"When you commit to something, what usually happens?", options:[
+        { v:"Always - once I'm in, I'm fully in", t:"Always. Once I'm in, I'm fully in." },
+        { v:'Usually, but I need external accountability', t:'Usually. But I need someone holding me to it.' },
+        { v:'Sometimes - life gets in the way', t:'Sometimes. Life tends to get in the way.' },
+        { v:"Rarely - that's partly why I'm here", t:"Rarely. Honestly, that's partly why I'm here." } ] },
+    { ch:2, id:'toughLove', type:'tl', q:"The tough love meter. How hard should I push?", req:true },
+    { ch:2, id:'call-out', type:'textarea', q:"What should I call you out on when I see you doing it?", ph:"Overthinking, people-pleasing, 'I'll start Monday'... you know the one." },
+    { ch:2, id:'tot_time', type:'tot', q:"This or that?", a:{ v:'Morning person', em:'☀️', t:'Morning person' }, b:{ v:'Night owl', em:'🌙', t:'Night owl' } },
+    { ch:2, id:'tot_plan', type:'tot', q:"This or that?", a:{ v:'Plan it', em:'📋', t:'Plan it' }, b:{ v:'Wing it', em:'🎲', t:'Wing it' } },
+    { ch:2, id:'tot_steps', type:'tot', q:"This or that?", a:{ v:'Big leaps', em:'🚀', t:'Big leaps' }, b:{ v:'Small steps', em:'👣', t:'Small steps' } },
+    { ch:2, id:'tot_msg', type:'tot', q:"This or that?", a:{ v:'Voice notes', em:'🎙️', t:'Voice notes' }, b:{ v:'Texts', em:'💬', t:'Texts' } },
 
-  // validation
-  function validateStep(step) {
-    var ok = true;
-    var firstInvalid = null;
+    // Chapter 4
+    { ch:3, id:'proud-of', type:'textarea', q:"Something you're quietly proud of that most people don't know?", ph:"Professional, personal, or something small. It all counts.", req:true },
+    { ch:3, id:'accomplish-unsure', type:'textarea', q:"Something you'd love to do, but don't know how to start?", ph:"No idea is too big or too vague here.", req:true },
+    { ch:3, id:'worked-when', type:'textarea', q:"Finish the sentence: <span class=\"hl\">I'll know this worked when&hellip;</span>", ph:"Picture it. What's different?", req:true },
+    { ch:3, id:'go-to-excuse', type:'textarea', q:"Finish the sentence: <span class=\"hl\">My go-to excuse is usually&hellip;</span>", ph:"No judgement. We all have one." },
+    { ch:3, id:'pre-mortem', type:'textarea', q:"If this doesn't work out in 90 days, the reason will probably be&hellip;", ph:"Be brutally honest. Naming it now is how we stop it." },
+    { ch:3, id:'theme-song', type:'text', q:"Pick a theme song for the next 90 days 🎵", ph:"Song and artist. Guilty pleasures welcome." },
+    { ch:3, id:'future-note', type:'textarea', q:"A short note from you, 90 days from now 💌", hint:"What would future you want to say to you today? I'll keep it safe and send it back at the end of our time together.", ph:"Dear me, ..." },
+    { ch:3, id:'checkins', type:'multi', q:"Between sessions, how should we stay in touch?", hint:"Pick any.", options:[ {v:'WhatsApp',em:'💬',t:'WhatsApp'}, {v:'Email',em:'✉️',t:'Email'}, {v:'Voice notes',em:'🎙️',t:'Voice notes'}, {v:'Just the sessions',em:'🗓️',t:'Just the sessions'} ], cols:2 },
+    { ch:3, id:'session-goal', type:'textarea', q:"The one thing you want out of our first session?", ph:"Even 'clarity on what to do next' is a perfectly good answer.", req:true },
+    { ch:3, id:'additional', type:'textarea', q:"Anything else you want me to know?", ph:"Questions, concerns, context. No filter needed, this is your space.", last:true }
+  ];
 
-    if (step === 1) {
-      var anyCoaching = document.querySelectorAll('.coaching-opt:checked').length > 0;
-      var err = document.getElementById('coaching-error');
-      if (!anyCoaching) {
-        err.style.display = 'block';
-        if (!firstInvalid) firstInvalid = err;
-        ok = false;
-      } else {
-        err.style.display = 'none';
-      }
-    }
+  var CHEERS = ['Nice.','Love that.','Honest. Good.','Great answer.','Keep going.','Smooth sailing ⛵','Noted.','Ooh, interesting.','Good one.','You\'re flying.'];
 
-    document.querySelectorAll('#step-' + step + ' [required]').forEach(function(el) {
-      el.classList.remove('invalid');
-      var old = el.parentElement.querySelector('.error-msg');
-      if (old) old.remove();
-      if (!el.value.trim()) {
-        el.classList.add('invalid');
-        var e = document.createElement('span');
-        e.className = 'error-msg';
-        e.textContent = 'Please fill this in.';
-        el.parentElement.appendChild(e);
-        if (!firstInvalid) firstInvalid = el;
-        ok = false;
-      }
+  // ---------- state ----------
+  var A = {}, pos = 0, miles = 0, earned = {}, introSeen = {};
+  try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved) { A = saved.A || {}; pos = saved.pos || 0; miles = saved.miles || 0; earned = saved.earned || {}; introSeen = saved.introSeen || {}; } } catch(e) {}
+  function save(){ try { localStorage.setItem(STORE, JSON.stringify({ A:A, pos:pos, miles:miles, earned:earned, introSeen:introSeen })); } catch(e) {} }
+
+  try {
+    var qn = new URLSearchParams(location.search).get('name');
+    if (qn && !A.firstName) { var parts = qn.trim().slice(0,60).split(/\s+/); A.firstName = parts[0]; if (parts.length > 1) A.lastName = parts.slice(1).join(' '); }
+  } catch(e) {}
+
+  function visible(){ return Q.filter(function(q){ return !q.when || q.when(A); }); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function firstName(){ return (A.firstName || '').trim(); }
+
+  // ---------- progress ----------
+  function drawPorts(){
+    var list = visible(), ports = document.getElementById('ports'); ports.innerHTML = '';
+    var starts = [0,1,2,3].map(function(c){ for (var i=0;i<list.length;i++) if (list[i].ch === c) return i; return list.length; });
+    starts.slice(1).concat([list.length]).forEach(function(idx, k){
+      var p = document.createElement('div'); p.className = 'port' + (pos >= idx ? ' reached' : '');
+      p.style.left = (idx / list.length * 100) + '%'; ports.appendChild(p);
     });
-
-    if (firstInvalid && firstInvalid.scrollIntoView) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return ok;
+  }
+  function progress(){
+    var list = visible(), pct = Math.min(100, pos / list.length * 100);
+    document.getElementById('seaFill').style.width = pct + '%';
+    document.getElementById('boat').style.left = 'calc(' + pct + '% * 0.96 + 2%)';
+    var cur = list[Math.min(pos, list.length-1)];
+    document.getElementById('chName').textContent = CHAPTERS[cur ? cur.ch : 3].name;
+    var leftQ = Math.max(0, list.length - pos), mins = Math.max(1, Math.round(leftQ * 8 / 60));
+    document.getElementById('left').textContent = pos >= list.length ? 'Done!' : (leftQ <= 3 ? 'nearly there' : 'about ' + mins + ' min left');
+    drawPorts();
+  }
+  function addMiles(key){
+    if (earned[key]) return; earned[key] = 1; miles += 10;
+    document.getElementById('miles').textContent = miles;
+    var p = document.getElementById('plus'); p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+  }
+  var cheerT;
+  function cheer(force){
+    if (!force && Math.random() > .35) return;
+    var c = document.getElementById('cheer'); c.textContent = CHEERS[Math.floor(Math.random()*CHEERS.length)];
+    c.classList.add('show'); clearTimeout(cheerT); cheerT = setTimeout(function(){ c.classList.remove('show'); }, 1300);
   }
 
-  function goNext(from) {
-    if (!validateStep(from)) return;
-    showStep(from + 1);
-  }
-  function goBack(from) { showStep(from - 1); }
+  // ---------- rendering ----------
+  var screen = document.getElementById('screen'), dir = 'in';
 
-  function showStep(n) {
-    document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
-    document.getElementById('step-' + n).classList.add('active');
-    currentStep = n;
-    var slot = document.getElementById('meter-slot-' + n), meterEl = document.querySelector('.ob-meter');
-    if (slot && meterEl) slot.appendChild(meterEl);
-    updateProgress(n);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function render(){
+    var list = visible();
+    if (pos >= list.length) return renderReview();
+    var q = list[pos];
+    if (!introSeen[q.ch] && (pos === 0 || list[pos-1].ch !== q.ch)) return renderChapter(q.ch);
+    progress(); save();
+
+    var idx = pos + 1, total = list.length;
+    var h = '<div class="card anim-' + dir + '" id="card">';
+    h += '<div class="qnum">Question ' + idx + ' of ' + total + '</div>';
+    h += '<h1 class="q">' + q.q + (q.req ? '' : '<span class="opt-tag">optional</span>') + '</h1>';
+    if (q.type === 'scale') h += '<p class="hint">Score it as it is today.</p>';
+    else if (q.hint) h += '<p class="hint">' + esc(q.hint) + '</p>';
+    else h += '<div style="height:12px"></div>';
+    h += body(q);
+    h += '<div class="err" id="err"></div>';
+    var auto = (q.type === 'single' || q.type === 'scale' || q.type === 'tot' || q.type === 'tl');
+    h += '<div class="nav"><button class="back" id="back"' + (pos === 0 ? ' disabled' : '') + '>&larr; Back</button><div class="right">';
+    if (!q.req) h += '<button class="skip" id="skip">Skip</button>';
+    if (!auto || A[q.id] !== undefined) h += '<button class="go" id="next">' + (q.last ? 'Almost done &rarr;' : 'OK &rarr;') + '</button>' + (auto ? '' : '<span class="enter">or press Enter</span>');
+    h += '</div></div></div>';
+    screen.innerHTML = h;
+    wire(q);
+    var f = screen.querySelector('.inp, .ta'); if (f && window.innerWidth > 560) setTimeout(function(){ f.focus(); }, 60);
   }
 
-  function updateProgress(n) {
-    document.getElementById('dot-label').textContent = 'Step ' + n + ' of ' + TOTAL;
-    for (var i = 1; i <= TOTAL; i++) {
-      var d = document.getElementById('dot-' + i);
-      d.classList.remove('active','done');
-      if (i < n) d.classList.add('done');
-      if (i === n) d.classList.add('active');
+  function optList(q){ return q.options.map(function(o){ return typeof o === 'string' ? { v:o, t:o } : o; }); }
+
+  function body(q){
+    var v = A[q.id], keys = 'ABCDEFGHIJ';
+    switch (q.type) {
+      case 'name':
+        return '<div class="pair"><div><label class="lbl" for="f-first">First name</label><input class="inp" id="f-first" autocomplete="given-name" placeholder="e.g. Alex" value="' + esc(A.firstName) + '"></div>' +
+               '<div><label class="lbl" for="f-last">Last name</label><input class="inp" id="f-last" autocomplete="family-name" placeholder="e.g. Morgan" value="' + esc(A.lastName) + '"></div></div>';
+      case 'contact':
+        return '<div class="pair"><div><label class="lbl" for="f-email">Email</label><input class="inp" id="f-email" type="email" autocomplete="email" placeholder="your@email.com" value="' + esc(A.email) + '"></div>' +
+               '<div><label class="lbl" for="f-phone">Phone</label><input class="inp" id="f-phone" type="tel" autocomplete="tel" placeholder="+44 7..." value="' + esc(A.phone) + '"></div></div>';
+      case 'text':
+        return '<input class="inp" id="f-val" placeholder="' + esc(q.ph || '') + '" value="' + esc(v) + '">';
+      case 'textarea':
+        return '<textarea class="ta" id="f-val" placeholder="' + esc(q.ph || '') + '">' + esc(v) + '</textarea>';
+      case 'single': case 'multi':
+        var sel = q.type === 'multi' ? (v || []) : [v];
+        return '<div class="opts' + (q.cols === 2 ? ' two' : '') + '">' + optList(q).map(function(o, i){
+          return '<button type="button" class="opt' + (sel.indexOf(o.v) > -1 ? ' sel' : '') + '" data-v="' + esc(o.v) + '">' +
+            (o.em ? '<span class="em">' + o.em + '</span>' : '<span class="key">' + keys[i] + '</span>') +
+            '<span>' + esc(o.t) + (o.s ? '<span class="sub">' + esc(o.s) + '</span>' : '') + '</span></button>';
+        }).join('') + '</div>' + (q.type === 'multi' ? '<p class="hint" style="margin:12px 0 0;font-size:.85rem">Tap as many as you like, then OK.</p>' : '');
+      case 'scale':
+        return '<div class="opts scale">' + [1,2,3,4,5].map(function(n){
+          return '<button type="button" class="opt' + (v === n ? ' sel' : '') + '" data-v="' + n + '"><span class="em">' + SCORE_FACES[n-1] + '</span><span class="num">' + n + '</span></button>';
+        }).join('') + '</div><div class="scale-ends"><span>1 · struggling</span><span>5 · thriving</span></div>';
+      case 'tl':
+        var tl = [['🧸','Gentle nudge'],['🙂','Kind but clear'],['💪','Push me'],['🔥','Call me out']];
+        return '<div class="opts scale tl">' + tl.map(function(t, i){
+          var val = (i+1) + '/4 - ' + t[1];
+          return '<button type="button" class="opt' + (v === val ? ' sel' : '') + '" data-v="' + esc(val) + '"><span class="em">' + t[0] + '</span><span>' + t[1] + '</span></button>';
+        }).join('') + '</div>';
+      case 'tot':
+        var b = function(o){ return '<button type="button" class="opt' + (v === o.v ? ' sel' : '') + '" data-v="' + esc(o.v) + '"><span class="em">' + o.em + '</span>' + esc(o.t) + '</button>'; };
+        return '<div class="tot">' + b(q.a) + '<span class="vs">or</span>' + b(q.b) + '</div>';
     }
+    return '';
   }
 
-  function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
-  function chips(name) { return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(c){ return c.value; }).join(', ') || 'None selected'; }
-  function radioVal(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : 'Not selected'; }
-  function coachingTypes() { return Array.from(document.querySelectorAll('.coaching-opt:checked')).map(function(c){ return c.value; }).join(', ') || 'None selected'; }
-
-  function buildEmailBody(d) {
-    var lifeChecked = document.getElementById('ct-life').checked;
-    var lonChecked  = document.getElementById('ct-longevity').checked;
-    var bizChecked  = document.getElementById('ct-business').checked;
-
-    var lines = [
-      'WELCOME FORM (after discovery) - ' + d.firstName + ' ' + d.lastName,
-      'Submitted: ' + new Date().toLocaleString(),
-      '',
-      '=== CONTACT ===',
-      'Name: ' + d.firstName + ' ' + d.lastName,
-      'Email: ' + d.email,
-      'Phone: ' + d.phone,
-      'Age Range: ' + d.age,
-      'Location: ' + d.location,
-      '',
-      '=== COACHING TYPE REQUESTED ===',
-      d.coachingTypes,
-      '',
-      '=== WHO THEY ARE ===',
-      'Occupation: ' + d.occupation,
-      'Life Stage: ' + d.lifeStage,
-      '',
-      '=== LIFE SCORES (1=struggling, 5=thriving) ===',
-      'Energy & Health:        ' + d.scoreEnergy,
-      'Work / Business:        ' + d.scoreWork,
-      'Finances:               ' + d.scoreFinance,
-      'Relationships:          ' + d.scoreRelationships,
-      'Purpose & Direction:    ' + d.scorePurpose,
-      'Habits & Consistency:   ' + d.scoreHabits,
-      'Mental Clarity:         ' + d.scoreClarity,
-      'Overall Happiness:      ' + d.scoreHappiness,
-      '',
-      '=== WHAT THEY WANT ===',
-      'Most want right now:',
-      d.wantMost,
-      '',
-      'Would most like to eliminate:',
-      d.eliminate,
-      '',
-      'Currently tolerating:',
-      d.tolerating,
-      '',
-      '=== GOALS ===',
-      '90-Day Win:',
-      d.goal90,
-      '',
-      'Main obstacle:',
-      d.bigObstacle,
-    ];
-
-    if (lifeChecked) {
-      lines = lines.concat([
-        '',
-        '=== LIFE COACHING - DEEPER ===',
-        'Life focus areas: ' + chips('life_focus'),
-        '',
-        'Loop they keep finding themselves in:',
-        v('life-pattern'),
-        '',
-        "What they've tried before:",
-        v('life-tried'),
-      ]);
-    }
-
-    if (lonChecked) {
-      lines = lines.concat([
-        '',
-        '=== LONGEVITY - DEEPER ===',
-        'Longevity focus areas: ' + chips('lon_focus'),
-        '',
-        'Current health & energy:',
-        v('lon-current'),
-        '',
-        'Biggest health habit blocker:',
-        v('lon-blocks'),
-      ]);
-    }
-
-    if (bizChecked) {
-      lines = lines.concat([
-        '',
-        '=== BUSINESS / PROJECT - DEEPER ===',
-        'Business stage: ' + v('biz-stage'),
-        'Sector / industry: ' + v('biz-sector'),
-        'Business focus areas: ' + chips('biz_focus'),
-        '',
-        'Biggest business challenge:',
-        v('biz-challenge'),
-      ]);
-    }
-
-    lines = lines.concat([
-      '',
-      '=== COACHING FIT ===',
-      'Support style: ' + chips('support'),
-      'Commitment tendency: ' + d.commitment,
-      '',
-      '=== DEEPER INSIGHTS ===',
-      'Proud of (hidden from others):',
-      d.proudOf,
-      '',
-      'Want to accomplish but unsure how:',
-      d.accomplishUnsure,
-      '',
-      '=== HOW TO COACH THEM ===',
-      'Tough love meter: ' + (d.toughLove || 'Not selected'),
-      'Call them out on: ' + (d.callOut || '-'),
-      'This or that: ' + [radioVal('tot_time'), radioVal('tot_plan'), radioVal('tot_steps'), radioVal('tot_msg')].join(' · '),
-      '',
-      '=== FINISH THE SENTENCE ===',
-      "I'll know this worked when: " + d.workedWhen,
-      'Go-to excuse: ' + (d.goToExcuse || '-'),
-      'If it fails in 90 days, the reason: ' + (d.preMortem || '-'),
-      '',
-      '=== JUST FOR FUN ===',
-      '90-day theme song: ' + (d.themeSong || '-'),
-      'Note from future them (send back at the end):',
-      d.futureNote || '-',
-      '',
-      '=== BETWEEN SESSIONS ===',
-      'Check-ins: ' + chips('checkins'),
-      '',
-      '=== FINAL ===',
-      'Session goal:',
-      d.sessionGoal,
-      '',
-      'Anything else:',
-      d.additional,
-    ]);
-
-
-    return lines.join('\n');
-  }
-
-  function submitNote(msg){
-    var m=document.getElementById('submit-msg'); if(!m) return;
-    if(msg){ m.textContent=msg; m.classList.add('show'); } else { m.textContent=''; m.classList.remove('show'); }
-  }
-
-  async function submitForm() {
-    submitNote('');
-    if (!validateStep(4)) {
-      var missing = [];
-      document.querySelectorAll('#step-4 .invalid').forEach(function(el){
-        var l = el.id ? document.querySelector('label[for="'+el.id+'"]') : null;
-        missing.push(l ? l.textContent.replace('*','').trim() : (el.id||'a field'));
+  function wire(q){
+    var back = document.getElementById('back'), next = document.getElementById('next'), skip = document.getElementById('skip');
+    back && back.addEventListener('click', goBack);
+    next && next.addEventListener('click', function(){ commit(q, false); });
+    skip && skip.addEventListener('click', function(){ commit(q, true); });
+    screen.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var val = btn.getAttribute('data-v');
+        if (q.type === 'scale') val = parseInt(val, 10);
+        if (q.type === 'multi') {
+          var arr = (A[q.id] || []).slice(), i = arr.indexOf(val);
+          if (i > -1) arr.splice(i, 1); else arr.push(val);
+          A[q.id] = arr; btn.classList.toggle('sel'); btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+          if (!next) render(); save(); return;
+        }
+        A[q.id] = val;
+        screen.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+        btn.classList.add('sel','pop');
+        save();
+        setTimeout(function(){ commit(q, false); }, 260);
       });
-      submitNote('Nearly there. A few things still need filling in above' + (missing.length ? ': ' + missing.slice(0,4).join(', ') + (missing.length>4 ? ' and more' : '') : '') + '.');
-      return;
+    });
+  }
+
+  function readFields(q){
+    if (q.type === 'name') { A.firstName = val('f-first'); A.lastName = val('f-last'); }
+    else if (q.type === 'contact') { A.email = val('f-email'); A.phone = val('f-phone'); }
+    else if (q.type === 'text' || q.type === 'textarea') { A[q.id] = val('f-val'); }
+  }
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+
+  function problem(q){
+    if (q.type === 'name') return (!A.firstName || !A.lastName) ? 'Both names please, for your agreement.' : '';
+    if (q.type === 'contact') {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email || '')) return "That email doesn't look quite right.";
+      if (!A.phone) return 'A phone number please, just in case.';
+      return '';
     }
+    if (!q.req) return '';
+    var v = A[q.id];
+    if (q.type === 'multi') return (v && v.length) ? '' : 'Pick at least one.';
+    return (v === undefined || v === null || String(v).trim() === '') ? (q.type === 'textarea' || q.type === 'text' ? 'Just a few words is fine.' : 'Tap one to carry on.') : '';
+  }
 
-    // honeypot: bots fill it, people never see it
-    if (v('hp-website')) { showSuccess('friend'); return; }
+  function commit(q, skipped){
+    readFields(q);
+    if (skipped) { if (q.type === 'text' || q.type === 'textarea') A[q.id] = ''; }
+    else {
+      var p = problem(q);
+      if (p) { var e = document.getElementById('err'); e.textContent = p; var c = document.getElementById('card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return; }
+      var answered = A[q.id] !== undefined && String(A[q.id]).length && !(Array.isArray(A[q.id]) && !A[q.id].length);
+      if (answered || q.type === 'name' || q.type === 'contact') { addMiles(q.id); cheer(q.type === 'textarea'); }
+    }
+    pos++; dir = 'in'; save(); render();
+  }
+  function goBack(){ if (pos > 0) { readFieldsSafe(); pos--; dir = 'back'; render(); } }
+  function readFieldsSafe(){ var list = visible(); var q = list[pos]; if (q) readFields(q); }
 
-    var btn = document.getElementById('submit-btn');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
+  function renderChapter(c){
+    var ch = CHAPTERS[c]; progress();
+    var title = ch.title.replace('{name}', firstName() ? ', ' + esc(firstName()) : '');
+    var h = '<div class="card chapter anim-' + dir + '">';
+    h += '<div class="big">' + ch.emoji + '</div>';
+    h += '<div class="qnum" style="justify-content:center">Chapter ' + (c+1) + ' of 4</div>';
+    h += '<h1 class="q">' + title + '<br><span class="hl">' + ch.hl + '</span></h1>';
+    h += '<p class="hint">' + ch.text + '</p>';
+    if (c > 0) h += '<div class="stats"><span class="chip">⚓ ' + miles + ' sea miles so far</span><span class="chip">' + ['','🌊 Harbour cleared','🌤️ Weather checked','🧭 Course set'][c] + '</span></div><br>';
+    h += '<button class="go" id="start">' + (c === 0 ? "Let's go" : 'Carry on') + ' &rarr;</button>';
+    if (c > 0) h += '<div><button class="back" id="back" style="margin-top:14px">&larr; Back</button></div>';
+    h += '</div>';
+    screen.innerHTML = h;
+    document.getElementById('start').addEventListener('click', function(){ introSeen[c] = 1; dir = 'in'; save(); render(); });
+    var b = document.getElementById('back'); b && b.addEventListener('click', function(){ pos--; dir = 'back'; render(); });
+    if (c > 0) confetti(40);
+  }
 
-    var d = {
-      firstName: v('first-name'), lastName: v('last-name'),
-      email: v('email'), phone: v('phone'),
-      age: v('age'), location: v('location'),
-      coachingTypes: coachingTypes(),
-      occupation: v('occupation'), lifeStage: v('life-stage'),
-      scoreEnergy: scaleValues['s-energy'] || '-',
-      scoreWork: scaleValues['s-work'] || '-',
-      scoreFinance: scaleValues['s-finance'] || '-',
-      scoreRelationships: scaleValues['s-relationships'] || '-',
-      scorePurpose: scaleValues['s-purpose'] || '-',
-      scoreHabits: scaleValues['s-habits'] || '-',
-      scoreClarity: scaleValues['s-clarity'] || '-',
-      scoreHappiness: scaleValues['s-happiness'] || '-',
-      wantMost: v('want-most'), eliminate: v('eliminate'), tolerating: v('tolerating'),
-      goal90: v('goal-90'), bigObstacle: v('big-obstacle'),
-      commitment: radioVal('commitment'),
-      proudOf: v('proud-of'), accomplishUnsure: v('accomplish-unsure'),
-      toughLove: toughLove, callOut: v('call-out'),
-      workedWhen: v('worked-when'), goToExcuse: v('go-to-excuse'), preMortem: v('pre-mortem'),
-      themeSong: v('theme-song'), futureNote: v('future-note'),
-      sessionGoal: v('session-goal'), additional: v('additional')
-    };
+  function renderReview(){
+    progress(); save();
+    var h = '<div class="card chapter anim-in"><div class="big">🏁</div>';
+    h += '<h1 class="q">Land ho' + (firstName() ? ', ' + esc(firstName()) : '') + '!<br><span class="hl">Ready to send?</span></h1>';
+    h += '<p class="hint">That\'s every question. You\'ve covered ' + miles + ' sea miles. Hit send and your answers come straight to me.</p>';
+    h += '<button class="go" id="send">Send it off &rarr;</button>';
+    h += '<div class="err" id="err" style="text-align:center"></div>';
+    h += '<p class="consent">By sending this you confirm the info is accurate and agree it\'s used to prepare your coaching agreement and sessions. Kept strictly private, never shared. Read the <a href="/legal.html">privacy bit</a>.</p>';
+    h += '<div><button class="back" id="back">&larr; Back</button></div></div>';
+    screen.innerHTML = h;
+    document.getElementById('send').addEventListener('click', send);
+    document.getElementById('back').addEventListener('click', function(){ pos--; dir = 'back'; render(); });
+  }
 
+  // ---------- email ----------
+  function list(id){ var v = A[id]; return (v && v.length) ? v.join(', ') : 'None selected'; }
+  function s(id){ var v = A[id]; return (v === undefined || v === null || v === '') ? '' : String(v); }
+  function buildEmailBody(){
+    var areas = A.areas || [];
+    var L = [
+      'WELCOME FORM (after discovery) - ' + s('firstName') + ' ' + s('lastName'),
+      'Submitted: ' + new Date().toLocaleString(), '',
+      '=== CONTACT ===',
+      'Name: ' + s('firstName') + ' ' + s('lastName'), 'Email: ' + s('email'), 'Phone: ' + s('phone'),
+      'Age Range: ' + s('age'), 'Location: ' + s('location'), '',
+      '=== COACHING TYPE REQUESTED ===', list('areas'), '',
+      '=== WHO THEY ARE ===', 'Occupation: ' + s('occupation'), 'Life Stage: ' + s('lifeStage'), '',
+      '=== LIFE SCORES (1=struggling, 5=thriving) ===',
+      'Energy & Health:        ' + (s('s-energy') || '-'),
+      'Work / Business:        ' + (s('s-work') || '-'),
+      'Finances:               ' + (s('s-finance') || '-'),
+      'Relationships:          ' + (s('s-relationships') || '-'),
+      'Purpose & Direction:    ' + (s('s-purpose') || '-'),
+      'Habits & Consistency:   ' + (s('s-habits') || '-'),
+      'Mental Clarity:         ' + (s('s-clarity') || '-'),
+      'Overall Happiness:      ' + (s('s-happiness') || '-'), '',
+      '=== WHAT THEY WANT ===', 'Most want right now:', s('want-most'), '', 'Would most like to eliminate:', s('eliminate'), '', 'Currently tolerating:', s('tolerating'), '',
+      '=== GOALS ===', '90-Day Win:', s('goal-90'), '', 'Main obstacle:', s('big-obstacle')
+    ];
+    if (areas.indexOf('Life Coaching') > -1) L = L.concat(['', '=== LIFE COACHING - DEEPER ===', 'Life focus areas: ' + list('life_focus'), '', 'Loop they keep finding themselves in:', s('life-pattern'), '', "What they've tried before:", s('life-tried')]);
+    if (areas.indexOf('Longevity') > -1) L = L.concat(['', '=== LONGEVITY - DEEPER ===', 'Longevity focus areas: ' + list('lon_focus'), '', 'Current health & energy:', s('lon-current'), '', 'Biggest health habit blocker:', s('lon-blocks')]);
+    if (areas.indexOf('Business / Project') > -1) L = L.concat(['', '=== BUSINESS / PROJECT - DEEPER ===', 'Business stage: ' + s('biz-stage'), 'Sector / industry: ' + s('biz-sector'), 'Business focus areas: ' + list('biz_focus'), '', 'Biggest business challenge:', s('biz-challenge')]);
+    L = L.concat([
+      '', '=== COACHING FIT ===', 'Support style: ' + list('support'), 'Commitment tendency: ' + (s('commitment') || 'Not selected'),
+      '', '=== DEEPER INSIGHTS ===', 'Proud of (hidden from others):', s('proud-of'), '', 'Want to accomplish but unsure how:', s('accomplish-unsure'),
+      '', '=== HOW TO COACH THEM ===', 'Tough love meter: ' + (s('toughLove') || 'Not selected'), 'Call them out on: ' + (s('call-out') || '-'),
+      'This or that: ' + ['tot_time','tot_plan','tot_steps','tot_msg'].map(function(k){ return s(k) || 'Not selected'; }).join(' · '),
+      '', '=== FINISH THE SENTENCE ===', "I'll know this worked when: " + s('worked-when'), 'Go-to excuse: ' + (s('go-to-excuse') || '-'), 'If it fails in 90 days, the reason: ' + (s('pre-mortem') || '-'),
+      '', '=== JUST FOR FUN ===', '90-day theme song: ' + (s('theme-song') || '-'), 'Note from future them (send back at the end):', s('future-note') || '-',
+      '', '=== BETWEEN SESSIONS ===', 'Check-ins: ' + list('checkins'),
+      '', '=== FINAL ===', 'Session goal:', s('session-goal'), '', 'Anything else:', s('additional'),
+      '', 'Sea miles earned: ' + miles
+    ]);
+    return L.join('\n');
+  }
+
+  async function send(){
+    var btn = document.getElementById('send'), err = document.getElementById('err');
+    err.textContent = '';
+    if (val('hp-website')) { return finish(); }
+    btn.disabled = true; btn.textContent = 'Sending...';
     try {
       var res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
         body: JSON.stringify({
-          access_key: 'bf4af9a0-b43a-4bf9-97fc-889109234018',
-          subject: 'Welcome form: ' + d.firstName + ' ' + d.lastName + ' (' + d.coachingTypes + ')',
-          email: d.email,
-          name: d.firstName + ' ' + d.lastName,
-          message: buildEmailBody(d)
+          access_key: ACCESS_KEY,
+          subject: 'Welcome form: ' + s('firstName') + ' ' + s('lastName') + ' (' + list('areas') + ')',
+          email: s('email'), name: s('firstName') + ' ' + s('lastName'),
+          message: buildEmailBody()
         })
       });
-      if (res.ok) {
-        showSuccess(d.firstName);
-      } else {
-        var why = '';
-        try { var j = await res.json(); why = (j && j.errors && j.errors[0] && j.errors[0].message) || j.error || ''; } catch(e2) {}
-        throw new Error('HTTP ' + res.status + (why ? ': ' + why : ''));
-      }
-    } catch(err) {
-      btn.textContent = 'Send it off';
-      btn.disabled = false;
-      var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
-      submitNote((offline ? 'You look to be offline. ' : 'That did not go through (' + (err && err.message ? err.message : 'network') + '). ') + 'Nothing was lost, your answers are still here. Try Send it off again, or email me at kristian.sokol@icloud.com.');
+      if (!res.ok) { var why = ''; try { var j = await res.json(); why = (j && (j.message || j.error)) || ''; } catch(e2) {} throw new Error('HTTP ' + res.status + (why ? ': ' + why : '')); }
+      finish();
+    } catch(e) {
+      btn.disabled = false; btn.innerHTML = 'Send it off &rarr;';
+      err.textContent = "That didn't go through (" + (e && e.message ? e.message : 'network') + "). Nothing was lost, your answers are saved. Try again, or email me at hello@coachkris.co.uk.";
     }
   }
 
-  function showSuccess(name) {
-    document.getElementById('step-4').classList.remove('active');
-    var s = document.getElementById('success-screen');
-    s.style.display = 'flex';
-    document.getElementById('success-name') && (document.getElementById('success-name').textContent = name);
-    for (var i = 1; i <= TOTAL; i++) {
-      var dot = document.getElementById('dot-' + i);
-      dot.classList.remove('active'); dot.classList.add('done');
-    }
+  function finish(){
+    try { localStorage.removeItem(STORE); } catch(e) {}
+    document.getElementById('seaFill').style.width = '100%';
+    document.getElementById('boat').style.left = '98%';
+    document.getElementById('left').textContent = 'Done!';
+    document.querySelectorAll('.port').forEach(function(p){ p.classList.add('reached'); });
+    screen.innerHTML = '<div class="card done anim-in"><div class="big">🚢</div>' +
+      '<h1 class="q">Welcome aboard' + (firstName() ? ', <span class="hl">' + esc(firstName()) + '</span>' : '') + '.<br>That\'s everything.</h1>' +
+      '<p>Your answers are already with me. I\'ll read every word to make sure I create a coaching plan that really suits you.</p>' +
+      '<p><b>What happens next:</b> I\'ll put your coaching agreement together and send it over by email shortly. Once it\'s signed, we set sail.</p>' +
+      '<p>Bring a notepad and pen to our first session. Ideas come fast.</p>' +
+      '<div class="sign">Kris<b>.</b></div></div>';
+    confetti(160);
   }
+
+  // ---------- keyboard ----------
+  document.addEventListener('keydown', function(e){
+    var list = visible(), q = list[pos];
+    if (e.key === 'Enter') {
+      var start = document.getElementById('start'); if (start) { e.preventDefault(); start.click(); return; }
+      if (!q) return;
+      if (q.type === 'textarea' && (e.shiftKey)) return;
+      if (q.type === 'textarea' && !(e.metaKey || e.ctrlKey) && document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
+      var n = document.getElementById('next'); if (n) { e.preventDefault(); n.click(); }
+      return;
+    }
+    if (!q || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
+    var opts = screen.querySelectorAll('.opt');
+    if (q.type === 'scale' && /^[1-5]$/.test(e.key)) { opts[parseInt(e.key,10)-1].click(); }
+    else if ((q.type === 'single' || q.type === 'multi') && /^[a-j]$/i.test(e.key)) { var i = e.key.toUpperCase().charCodeAt(0) - 65; if (opts[i]) opts[i].click(); }
+    else if (q.type === 'tot' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { opts[e.key === 'ArrowLeft' ? 0 : 1].click(); }
+  });
+
+  // ---------- confetti ----------
+  function confetti(n){
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.getElementById('confetti'), ctx = cv.getContext('2d');
+    cv.width = innerWidth; cv.height = innerHeight;
+    var colours = ['#FF6B00','#141414','#FFEBD6','#CC5500','#FFB27A'], P = [];
+    for (var i=0;i<n;i++) P.push({ x:innerWidth/2 + (Math.random()-.5)*200, y:innerHeight*0.35, vx:(Math.random()-.5)*12, vy:-Math.random()*12-4, r:Math.random()*6+3, c:colours[i%colours.length], a:Math.random()*6, s:(Math.random()-.5)*.3 });
+    var t = 0;
+    (function tick(){
+      ctx.clearRect(0,0,cv.width,cv.height); t++;
+      P.forEach(function(p){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.s; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6); ctx.restore(); });
+      if (t < 140) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+    })();
+  }
+
+  document.getElementById('miles').textContent = miles;
+  render();
+})();
 </script>
-
 </body>
 </html>
