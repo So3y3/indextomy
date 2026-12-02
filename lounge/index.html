@@ -12,7 +12,10 @@
   <link rel="apple-touch-icon" href="/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap"></noscript>
+  <script>window.__lounge = fetch('/api/lounge', {cache:'no-store'}).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); }).catch(function(){ return {ok:false, j:{error:'offline'}}; });</script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="e3a3b8f7-3dc7-42db-86e7-c93776b620da"></script>
 <style>
   :root{
@@ -309,18 +312,27 @@
     focus = focus===b.dataset.id ? null : b.dataset.id; paint();
   });
 
+  let firstLoad = true;
   async function load(){
     try {
-      const r = await fetch('/api/lounge', {cache:'no-store'});
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || 'Could not load');
-      data = j;
+      let res;
+      if (firstLoad && window.__lounge){ res = await window.__lounge; }
+      else { const r = await fetch('/api/lounge', {cache:'no-store'}); res = {ok:r.ok, j:await r.json()}; }
+      firstLoad = false;
+      if (!res.ok) throw new Error(res.j.error || 'Could not load');
+      data = res.j;
+      try { localStorage.setItem('gcl-cache', JSON.stringify(data)); } catch(e){}
       $('note').classList.remove('show');
     } catch(e){
+      firstLoad = false;
       $('note').textContent = e.message && /not connected/.test(e.message) ? 'The Lounge is almost ready: its database still needs connecting.' : 'Could not load the Lounge right now. Check your connection and refresh.';
       $('note').classList.add('show');
       if (!data.weekStart){ const w = fallbackWeek(); data.weekStart = w[0]; data.weekEnd = w[1]; }
     }
+    render();
+  }
+  // draws everything from the data we have (cached or fresh)
+  function render(){
     const mineP = data.people.find(p=>p.id===me.id);
     if (mineP && !$('name').value) $('name').value = mineP.name;
     else if (!$('name').value && me.name) $('name').value = me.name;
@@ -435,7 +447,14 @@
 
   const onScroll = ()=> document.body.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  fillTz(); load();
+  fillTz();
+  (function firstPaint(){
+    const w = fallbackWeek();
+    let c = null; try { c = JSON.parse(localStorage.getItem('gcl-cache')); } catch(e){}
+    data = (c && c.weekStart===w[0] && Array.isArray(c.people)) ? c : { weekStart:w[0], weekEnd:w[1], people:[] };
+    render();
+  })();
+  load();
   setInterval(()=>{ if (!editing) load(); }, 60000);
 })();
 </script>
