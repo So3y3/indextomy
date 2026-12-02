@@ -59,6 +59,15 @@
   .btn{display:inline-grid; place-items:center; height:46px; padding:0 20px; border-radius:999px; border:1.5px solid var(--ink); background:var(--ink); color:#fff; font-weight:600; cursor:pointer; white-space:nowrap; transition:transform .2s ease;}
   .btn:hover{transform:translateY(-1px);}
   #editBtn{margin-left:auto;}
+  .btn.blue{background:#0038FF; border-color:#0038FF;}
+  @media (max-width:420px){ #editBtn{padding:0 15px; font-size:.92rem;} .tzrow{gap:8px;} }
+  .editbar{display:none; position:-webkit-sticky; position:sticky; bottom:12px; z-index:70; margin-top:16px; background:rgba(255,255,255,.94); border:1.5px solid rgba(20,20,20,.08); border-radius:22px; box-shadow:0 12px 34px rgba(20,20,20,.16); padding:12px 12px 12px 16px; align-items:center; justify-content:space-between; gap:10px;}
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .editbar{background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3);} }
+  body.edit .editbar{display:flex;}
+  body.edit .dock.edit-msg{display:none;}
+  .editbar p{font-size:.86rem; line-height:1.35;}
+  .editbar p small{display:block; color:var(--soft); font-size:.76rem;}
+  .editbar .btn{height:42px; padding:0 16px;}
   .tzrow{margin-top:10px; flex-wrap:nowrap;}
   .tzbox{display:grid; font-size:.74rem; color:var(--soft); line-height:1.3; min-width:0;}
   .tzbox .tzsel{font-size:.9rem; justify-self:start; padding:2px 0;}
@@ -103,8 +112,8 @@
   .legend span{display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
   .legend i{width:14px; height:14px; border-radius:4px; display:inline-block;}
 
-  .dock{position:fixed; left:50%; transform:translateX(-50%); bottom:max(14px,env(safe-area-inset-bottom)); z-index:60; width:calc(100% - 24px); max-width:640px;
-    background:rgba(255,255,255,.86); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
+  .dock{position:fixed; left:12px; right:12px; margin:0 auto; bottom:14px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:1000; max-width:640px;
+    background:rgba(255,255,255,.94);
     border:1.5px solid rgba(20,20,20,.08); border-radius:22px; box-shadow:0 12px 34px rgba(20,20,20,.16); padding:12px 12px 12px 16px; display:none;}
   .dock.show{display:block;}
   .dock-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
@@ -163,6 +172,11 @@
 
   <div class="grid" id="grid" aria-label="Weekly availability grid"></div>
   <div class="legend" id="legend"></div>
+  <div class="editbar" id="editbar">
+    <p>Tap the times you are free<small id="editHint">Tap to pick, or hold and slide to fill several</small></p>
+    <div class="row" style="flex-wrap:nowrap"><button class="btn ghost" id="cancel" type="button">Cancel</button><button class="btn pop" id="save" type="button">Save</button></div>
+  </div>
+  <p class="err" id="derr" style="text-align:center"></p>
   <p class="foot">Private page for Lounge members. The grid clears every Sunday at 8:00 UK time, ready for the week ahead.</p>
   <p class="foot" style="margin-top:8px">Only your first name, the times you pick and your UTC offset are saved, and they're deleted a week after each reset. Want yours removed sooner? Email <a href="mailto:hello@coachkris.co.uk" style="text-decoration:underline">hello@coachkris.co.uk</a>. <a href="/legal#privacy" style="text-decoration:underline">Privacy policy</a></p>
 </main>
@@ -339,7 +353,7 @@
     if (mineP && !$('name').value) $('name').value = mineP.name;
     else if (!$('name').value && me.name) $('name').value = me.name;
     $('meTitle').textContent = mineP ? 'Your times are in' : 'Add your times';
-    $('editBtn').textContent = mineP ? 'Change my times' : 'Mark my times';
+    setEditBtn();
     const s = data.weekStart, e2 = data.weekEnd - 1;
     $('weekLbl').textContent = 'Week of ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(s)) + ' to ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(e2));
     const resetWhen = resetText(data.weekEnd);
@@ -362,27 +376,33 @@
   // ---- edit mode ----
   function setErr(t){ $('err').textContent = t || ''; }
   $('name').addEventListener('input', ()=>setErr(''));
+  function setEditBtn(){
+    const b = $('editBtn'), hasTimes = !!data.people.find(p=>p.id===me.id);
+    if (editing){ b.textContent = 'Save my times'; b.classList.remove('blue'); b.classList.add('pop'); return; }
+    b.textContent = hasTimes ? 'Edit my availability' : 'Mark my times';
+    b.classList.toggle('blue', hasTimes); b.classList.toggle('pop', !hasTimes);
+  }
   $('editBtn').addEventListener('click', ()=>{
+    if (editing) return save();
     const n = $('name').value.trim();
-    if (!n){ setErr('Add your first name first.'); $('name').focus(); return; }
+    if (!n){ setErr('Add your first name first.'); $('name').scrollIntoView({block:'center'}); $('name').focus(); return; }
     editing = true; picked = null; focus = null;
     const mineP = data.people.find(p=>p.id===me.id);
     mine = new Set(mineP ? mineP.slots : []);
     document.body.classList.add('edit');
-    dockEdit(); paint();
+    $('dock').classList.remove('show');
+    $('derr').textContent = '';
+    $('editHint').textContent = matchMedia('(hover: none)').matches ? 'Tap to pick, or hold and slide to fill several' : 'Click, or click and drag to fill several';
+    setEditBtn(); paint();
     const target = $('h8') || $('grid'); target.scrollIntoView({behavior:'smooth', block:'center'});
   });
-  function dockEdit(){
-    const d = $('dock');
-    const touch = matchMedia('(hover: none)').matches;
-    d.innerHTML = '<div class="dock-row"><p>Tap the times you are free<small>'+(touch?'Hold, then slide to fill several':'Click and drag to fill several')+'</small></p><div class="row" style="flex-wrap:nowrap"><button class="btn ghost" id="cancel" type="button">Cancel</button><button class="btn pop" id="save" type="button">Save</button></div></div><p class="err" id="derr"></p>';
-    d.classList.add('show');
-    $('cancel').onclick = stopEdit;
-    $('save').onclick = save;
-  }
-  function stopEdit(){ editing = false; document.body.classList.remove('edit'); $('dock').classList.remove('show'); paint(); }
+  $('cancel').addEventListener('click', ()=>stopEdit());
+  $('save').addEventListener('click', ()=>save());
+  function stopEdit(){ editing = false; document.body.classList.remove('edit'); $('derr').textContent = ''; setEditBtn(); paint(); }
+  let saving = false;
   async function save(){
-    const btn = $('save'); btn.textContent = 'Saving'; btn.disabled = true;
+    if (saving) return; saving = true;
+    const btns = [$('save'), $('editBtn')]; btns.forEach(b=>{ b.textContent = 'Saving'; b.disabled = true; });
     try {
       const r = await fetch('/api/lounge', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'save', id:me.id, token:me.token, name:$('name').value.trim(), tz:offsetLabel(tz), slots:[...mine]})});
       const j = await r.json();
@@ -390,10 +410,12 @@
       me.id = j.id; me.name = $('name').value.trim(); store.set(me);
       editing = false; document.body.classList.remove('edit');
       const d = $('dock'); d.innerHTML = '<div class="dock-row"><p>Saved. Thank you, '+esc(me.name)+'!<small>Come back any time this week to change them.</small></p><button class="x" type="button" aria-label="Close" id="dx">&times;</button></div>';
+      d.classList.add('show');
       $('dx').onclick = ()=>d.classList.remove('show');
       setTimeout(()=>d.classList.remove('show'), 4000);
       await load();
-    } catch(e){ $('derr').textContent = e.message; btn.textContent = 'Save'; btn.disabled = false; }
+    } catch(e){ $('derr').textContent = e.message; }
+    finally { saving = false; btns.forEach(b=>b.disabled = false); $('save').textContent = 'Save'; setEditBtn(); }
   }
 
   // ---- painting: mouse drags, touch holds then slides, taps toggle ----
