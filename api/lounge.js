@@ -6,7 +6,7 @@
 //
 // Slots are whole half-hours since 1970 in UTC (ms / 1800000), so every
 // coach's browser can show them in its own time zone.
-// The week runs from Monday 00:00 UK time and clears itself after that.
+// The week runs from Sunday 08:00 UK time and clears itself after that.
 //
 // Storage: Upstash Redis, added in Vercel -> Storage -> Upstash (free plan).
 // Vercel sets KV_REST_API_URL + KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL
@@ -65,17 +65,18 @@ function zonedToUtc(y, m, d, h, mi, tz) {
   return t;
 }
 
-// Monday 00:00 UK time of the current week
+// The week starts Sunday 08:00 UK time, so coaches can fill in the coming week on Sunday
+const RESET_HOUR = 8;
 function currentWeek(now = Date.now()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'
   }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
-  const dow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday);
-  const mid = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - dow));
-  const start = zonedToUtc(mid.getUTCFullYear(), mid.getUTCMonth() + 1, mid.getUTCDate(), 0, 0, 'Europe/London');
-  const nx = new Date(Date.UTC(mid.getUTCFullYear(), mid.getUTCMonth(), mid.getUTCDate() + 7));
-  const end = zonedToUtc(nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate(), 0, 0, 'Europe/London');
-  return { start, end, key: 'lounge:' + mid.toISOString().slice(0, 10) };
+  const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  let sun = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - dow));
+  const at = (d) => zonedToUtc(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), RESET_HOUR, 0, 'Europe/London');
+  if (at(sun) > now) sun = new Date(sun.getTime() - 7 * 86400000);
+  const nx = new Date(sun.getTime() + 7 * 86400000);
+  return { start: at(sun), end: at(nx), key: 'lounge:' + sun.toISOString().slice(0, 10) };
 }
 
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
