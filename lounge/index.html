@@ -380,7 +380,7 @@
     const b = $('editBtn'), hasTimes = !!data.people.find(p=>p.id===me.id);
     if (editing){ b.textContent = 'Save my times'; b.classList.remove('blue'); b.classList.add('pop'); return; }
     b.textContent = hasTimes ? 'Edit my availability' : 'Mark my times';
-    b.classList.toggle('blue', hasTimes); b.classList.toggle('pop', !hasTimes);
+    b.classList.remove('blue'); b.classList.add('pop');
   }
   $('editBtn').addEventListener('click', ()=>{
     if (editing) return save();
