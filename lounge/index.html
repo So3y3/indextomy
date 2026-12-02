@@ -48,6 +48,7 @@
   .field:focus{border-color:var(--ink);}
   .btn{display:inline-grid; place-items:center; height:46px; padding:0 20px; border-radius:999px; border:1.5px solid var(--ink); background:var(--ink); color:#fff; font-weight:600; cursor:pointer; white-space:nowrap; transition:transform .2s ease;}
   .btn:hover{transform:translateY(-1px);}
+  #editBtn{margin-left:auto;}
   .btn.pop{background:var(--pop); border-color:var(--pop);}
   .btn.ghost{background:transparent; color:var(--ink);}
   .meta{font-size:.84rem; color:var(--soft); margin-top:10px;}
@@ -192,20 +193,31 @@
   const fmtTime = (t)=> new Intl.DateTimeFormat(undefined,{timeZone:tz, hour:'numeric', minute:'2-digit'}).format(new Date(t));
   const fmtDay = (t)=> new Intl.DateTimeFormat(undefined,{timeZone:tz, weekday:'short', day:'numeric', month:'short'}).format(new Date(t));
   const city = (zone)=> String(zone||'').split('/').pop().replace(/_/g,' ');
-  function zoneLabel(zone){
+  // UTC offset label for a zone right now, e.g. "UTC+1" or "UTC+5:30" (no city names, for privacy)
+  function offsetLabel(zone){
     try {
-      const n = new Intl.DateTimeFormat('en-GB',{timeZone:zone, timeZoneName:'short'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName');
-      return city(zone) + (n ? ' (' + n.value + ')' : '');
-    } catch(e){ return zone; }
+      const now = Date.now(), p = parts(now, zone);
+      const mins = Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second) - Math.floor(now/1000)*1000) / 60000);
+      if (!mins) return 'UTC';
+      const a = Math.abs(mins), h = Math.floor(a/60), m = a%60;
+      return 'UTC' + (mins<0?'-':'+') + h + (m ? ':' + String(m).padStart(2,'0') : '');
+    } catch(e){ return 'UTC'; }
   }
+  const offMins = (l)=>{ const m = /^UTC(?:([+-])(\d{1,2})(?::(\d{2}))?)?$/.exec(l||''); return !m || !m[1] ? 0 : (m[1]==='-'?-1:1)*(+m[2]*60 + +(m[3]||0)); };
+  const shownTz = (z)=> /^UTC/.test(z||'') ? z : offsetLabel(z);
 
   // ---- time zone picker ----
   function fillTz(){
     let list = [];
     try { list = Intl.supportedValuesOf('timeZone'); } catch(e){}
-    if (!list.length) list = ['Europe/London','Europe/Dublin','Europe/Madrid','Europe/Paris','Europe/Berlin','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Asia/Dubai','Asia/Singapore','Australia/Sydney','Pacific/Auckland','UTC'];
-    if (!list.includes(tz)) list.unshift(tz);
-    $('tz').innerHTML = list.map(z=>'<option value="'+z+'"'+(z===tz?' selected':'')+'>'+zoneLabel(z)+(z===deviceTz?' · this device':'')+'</option>').join('');
+    if (!list.length) list = ['Pacific/Honolulu','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','Atlantic/Azores','Europe/London','Europe/Madrid','Europe/Athens','Europe/Moscow','Asia/Dubai','Asia/Karachi','Asia/Kolkata','Asia/Dhaka','Asia/Bangkok','Asia/Singapore','Asia/Tokyo','Australia/Adelaide','Australia/Sydney','Pacific/Auckland','UTC'];
+    // one option per UTC offset, labelled by offset only
+    const seen = {};
+    list.forEach(z=>{ const l = offsetLabel(z); if (!seen[l]) seen[l] = z; });
+    const devL = offsetLabel(deviceTz); seen[devL] = deviceTz;
+    const curL = offsetLabel(tz); if (!seen[curL] || tz===deviceTz) seen[curL] = tz;
+    const opts = Object.keys(seen).sort((a,b)=>offMins(a)-offMins(b));
+    $('tz').innerHTML = opts.map(l=>'<option value="'+seen[l]+'"'+(l===curL?' selected':'')+'>'+l+(l===devL?' · this device':'')+'</option>').join('');
   }
   $('tz').addEventListener('change', e=>{ tz = e.target.value; me.tz = tz; store.set(me); build(); });
 
@@ -252,7 +264,7 @@
   function counts(){
     const m = {};
     data.people.forEach(p=>{ if (editing && p.id===me.id) return; p.slots.forEach(s=>{ (m[s]=m[s]||[]).push(p); }); });
-    if (editing) mine.forEach(s=>{ (m[s]=m[s]||[]).push({id:me.id||'me', name:$('name').value.trim()||'You', tz}); });
+    if (editing) mine.forEach(s=>{ (m[s]=m[s]||[]).push({id:me.id||'me', name:$('name').value.trim()||'You', tz:offsetLabel(tz)}); });
     return m;
   }
   function paint(){
@@ -286,7 +298,7 @@
     const top = ranges.slice(0,3);
     $('best').innerHTML = top.length ? top.map(r=>'<div class="best-i"><div><b>'+fmtDay(r.start*HH)+'</b><br>'+fmtTime(r.start*HH)+' to '+fmtTime(r.end*HH)+'</div><span>'+r.n+' free<br>'+esc(r.names.join(', '))+'</span></div>').join('')
       : '<p class="meta" style="margin-top:4px">When two or more people overlap, the best times show up here.</p>';
-    $('people').innerHTML = data.people.map(p=>'<button type="button" class="chip'+(focus===p.id?' on':'')+(p.id===me.id?' me':'')+'" data-id="'+p.id+'">'+esc(p.name)+(p.id===me.id?' (you)':'')+' <small>'+esc(city(p.tz))+'</small></button>').join('');
+    $('people').innerHTML = data.people.map(p=>'<button type="button" class="chip'+(focus===p.id?' on':'')+(p.id===me.id?' me':'')+'" data-id="'+p.id+'">'+esc(p.name)+(p.id===me.id?' (you)':'')+' <small>'+esc(shownTz(p.tz))+'</small></button>').join('');
   }
   const esc = (s)=> String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -348,7 +360,7 @@
   async function save(){
     const btn = $('save'); btn.textContent = 'Saving'; btn.disabled = true;
     try {
-      const r = await fetch('/api/lounge', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'save', id:me.id, token:me.token, name:$('name').value.trim(), tz, slots:[...mine]})});
+      const r = await fetch('/api/lounge', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'save', id:me.id, token:me.token, name:$('name').value.trim(), tz:offsetLabel(tz), slots:[...mine]})});
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Could not save');
       me.id = j.id; me.name = $('name').value.trim(); store.set(me);

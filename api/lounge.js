@@ -80,7 +80,8 @@ function currentWeek(now = Date.now()) {
 
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 const cleanName = (s) => String(s || '').replace(/[<>\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
-const validTz = (tz) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return String(tz).slice(0, 64); } catch (e) { return 'UTC'; } };
+// Only a UTC offset label is stored (e.g. "UTC+1"), never a city, for privacy
+const validTz = (tz) => { const s = String(tz || '').trim(); return /^UTC([+-]\d{1,2}(:\d{2})?)?$/.test(s) ? s : 'UTC'; };
 
 async function load(key) {
   const flat = (await redis(['HGETALL', key])) || [];
@@ -95,7 +96,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const all = await load(wk.key);
       const people = Object.entries(all)
-        .map(([id, p]) => ({ id, name: p.name, tz: p.tz, slots: p.slots || [], at: p.at || 0 }))
+        .map(([id, p]) => ({ id, name: p.name, tz: validTz(p.tz), slots: p.slots || [], at: p.at || 0 }))
         .sort((a, b) => a.at - b.at)
         .map(({ at, ...p }) => p);
       return send(res, 200, { weekStart: wk.start, weekEnd: wk.end, people });
