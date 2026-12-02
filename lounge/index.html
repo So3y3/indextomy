@@ -136,7 +136,7 @@
   <section class="hero">
     <span class="kicker" id="weekLbl">This week</span>
     <h1 class="disp">When are you <span class="hl">free</span> this week?</h1>
-    <p class="lede">Mark the times you could meet. Everyone sees them in their own time zone, so nobody has to do time zone maths.</p>
+    <p class="lede">Mark the times you could meet. Everyone sees them in their own time zone, so nobody has to do time zone maths. <span id="ledeReset"></span></p>
   </section>
 
   <div class="note" id="note"></div>
@@ -330,8 +330,15 @@
     $('editBtn').textContent = mineP ? 'Change my times' : 'Mark my times';
     const s = data.weekStart, e2 = data.weekEnd - 1;
     $('weekLbl').textContent = 'Week of ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(s)) + ' to ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(e2));
-    $('resetLbl').innerHTML = 'This grid clears on <b>' + new Intl.DateTimeFormat(undefined,{timeZone:tz, weekday:'long', day:'numeric', month:'short'}).format(new Date(data.weekEnd)) + ' at ' + fmtTime(data.weekEnd) + '</b> your time';
+    const resetWhen = resetText(data.weekEnd);
+    $('resetLbl').innerHTML = 'This grid clears on <b>' + resetWhen + '</b> your time';
+    $('ledeReset').textContent = 'This grid clears on ' + resetWhen + ' your time.';
     build();
+  }
+  // e.g. "Sunday 6 Dec at 9:00"
+  function resetText(t){
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz, weekday:'long', day:'numeric', month:'short', hour:'numeric', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));
+    return p.weekday + ' ' + p.day + ' ' + p.month + ' at ' + (+p.hour) + ':' + p.minute;
   }
   function fallbackWeek(){
     const now = Date.now(), p = parts(now,'Europe/London'); const dow = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
