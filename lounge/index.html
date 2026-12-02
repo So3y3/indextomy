@@ -180,7 +180,9 @@
   let me = store.get();
   if (!me.token) { me.token = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)) + '-' + Date.now().toString(36); store.set(me); }
   const deviceTz = (()=>{ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch(e){ return 'UTC'; } })();
-  let tz = me.tz || deviceTz;
+  // Always start in the device's own time zone. A manual pick (e.g. while travelling) only lasts for this visit.
+  if (me.tz){ delete me.tz; store.set(me); }
+  let tz = (()=>{ try { return sessionStorage.getItem('gcl-tz') || deviceTz; } catch(e){ return deviceTz; } })();
 
   let data = { weekStart:0, weekEnd:0, people:[] };
   let editing = false, mine = new Set(), focus = null, picked = null;
@@ -224,7 +226,7 @@
     const opts = Object.keys(seen).sort((a,b)=>offMins(a)-offMins(b));
     $('tz').innerHTML = opts.map(l=>'<option value="'+seen[l]+'"'+(l===curL?' selected':'')+'>'+l+(l===devL?' · this device':'')+'</option>').join('');
   }
-  $('tz').addEventListener('change', e=>{ tz = e.target.value; me.tz = tz; store.set(me); build(); });
+  $('tz').addEventListener('change', e=>{ tz = e.target.value; try { tz===deviceTz ? sessionStorage.removeItem('gcl-tz') : sessionStorage.setItem('gcl-tz', tz); } catch(x){} render(); });
 
   // ---- columns and cells ----
   let cols = [];
