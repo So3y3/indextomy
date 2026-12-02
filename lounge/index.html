@@ -47,6 +47,7 @@
   h1{font-size:clamp(2rem,8vw,3.2rem);}
   h1 .hl{background:var(--pop); color:#fff; padding:0 .16em .04em; border-radius:.3em .22em .3em .22em; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
   .lede{color:var(--soft); max-width:560px;}
+  .lede b{color:var(--ink); font-weight:600;}
 
   .panel{background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:16px; margin-bottom:14px;}
   .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
@@ -332,7 +333,7 @@
     $('weekLbl').textContent = 'Week of ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(s)) + ' to ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(e2));
     const resetWhen = resetText(data.weekEnd);
     $('resetLbl').innerHTML = 'This grid clears on <b>' + resetWhen + '</b> your time';
-    $('ledeReset').textContent = 'This grid clears on ' + resetWhen + ' your time.';
+    $('ledeReset').innerHTML = 'This grid clears on <b>' + resetWhen + '</b> your time.';
     build();
   }
   // e.g. "Sunday 6 Dec at 9:00"
