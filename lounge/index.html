@@ -32,8 +32,14 @@
     border:1.5px solid rgba(20,20,20,.08); border-radius:999px; box-shadow:0 10px 30px rgba(20,20,20,.10);}
   .bar-in{padding:9px 10px 9px 22px; display:flex; justify-content:space-between; align-items:center; gap:10px;}
   .wordmark{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.12rem; white-space:nowrap;}
+  .t-full,.t-short{display:inline-block; overflow:hidden; white-space:nowrap; transition:max-width .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease;}
+  .t-full{max-width:220px; opacity:1;}
+  .t-short{max-width:0; opacity:0; letter-spacing:.06em;}
+  body.scrolled .t-full{max-width:0; opacity:0;}
+  body.scrolled .t-short{max-width:48px; opacity:1;}
+  @media (prefers-reduced-motion: reduce){ .t-full,.t-short{transition:opacity .2s ease;} }
   .wordmark b{color:var(--pop); font-weight:inherit;}
-  .bar-tag{display:inline-grid; place-items:center; height:32px; padding:0 14px; border-radius:999px; background:var(--ink); color:#fff; font-size:.78rem; font-weight:600; white-space:nowrap;}
+  .bar-tag{display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 14px; border-radius:999px; background:var(--ink); color:#fff; font-size:.78rem; font-weight:600; white-space:nowrap;}
 
   main{max-width:1040px; margin:0 auto; padding:96px 16px 140px;}
   .hero{display:grid; gap:14px; margin-bottom:22px;}
@@ -48,6 +54,12 @@
   .field:focus{border-color:var(--ink);}
   .btn{display:inline-grid; place-items:center; height:46px; padding:0 20px; border-radius:999px; border:1.5px solid var(--ink); background:var(--ink); color:#fff; font-weight:600; cursor:pointer; white-space:nowrap; transition:transform .2s ease;}
   .btn:hover{transform:translateY(-1px);}
+  #editBtn{margin-left:auto;}
+  .tzrow{margin-top:10px; flex-wrap:nowrap;}
+  .tzbox{display:grid; font-size:.74rem; color:var(--soft); line-height:1.3; min-width:0;}
+  .tzbox .tzsel{font-size:.9rem; justify-self:start; padding:2px 0;}
+  .reset{font-size:clamp(.66rem,3.15vw,.8rem); color:var(--soft); margin-top:10px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .reset b{color:var(--ink); font-weight:600;}
   .btn.pop{background:var(--pop); border-color:var(--pop);}
   .btn.ghost{background:transparent; color:var(--ink);}
   .meta{font-size:.84rem; color:var(--soft); margin-top:10px;}
@@ -68,10 +80,8 @@
   .best-i span{color:var(--pop-deep); font-size:.8rem; text-align:right;}
   .h2{font-size:1.25rem; margin-bottom:2px;}
 
-  .jump{display:flex; gap:6px; margin:4px 0 10px; flex-wrap:wrap;}
-  .jump button{height:30px; padding:0 12px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); font-size:.78rem; font-weight:600; cursor:pointer;}
 
-  .grid{display:grid; grid-template-columns:42px repeat(7,minmax(0,1fr)); column-gap:3px; user-select:none; -webkit-user-select:none;}
+  .grid{display:grid; margin-top:24px; grid-template-columns:42px repeat(7,minmax(0,1fr)); column-gap:3px; user-select:none; -webkit-user-select:none;}
   .dh{position:sticky; top:70px; z-index:5; background:var(--paper); box-shadow:0 -18px 0 var(--paper); text-align:center; padding:6px 0; font-size:.72rem; color:var(--soft); line-height:1.15;}
   .dh b{display:block; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1rem; color:var(--ink);}
   .dh.today b{color:var(--pop);}
@@ -119,7 +129,7 @@
 <body>
 <div class="bar"><div class="bar-in">
   <a href="/" class="wordmark">coach kris<b>.</b></a>
-  <span class="bar-tag">Global Coaching Lounge</span>
+  <span class="bar-tag" aria-label="Global Coaching Lounge"><span class="t-full">Global Coaching Lounge</span><span class="t-short" aria-hidden="true">GCL</span></span>
 </div></div>
 
 <main id="app">
@@ -134,13 +144,13 @@
   <div class="top2">
     <section class="panel" id="mePanel">
       <h2 class="disp h2" id="meTitle">Add your times</h2>
-      <div class="row" style="margin-top:10px">
-        <input class="field" id="name" maxlength="40" placeholder="Your first name" autocomplete="given-name">
+      <input class="field" id="name" maxlength="40" placeholder="Your first name" autocomplete="given-name" style="width:100%; margin-top:10px">
+      <p class="err" id="err" role="alert"></p>
+      <div class="row tzrow">
+        <label class="tzbox" for="tz">Times shown in<select class="tzsel" id="tz"></select></label>
         <button class="btn pop" id="editBtn" type="button">Mark my times</button>
       </div>
-      <p class="err" id="err" role="alert"></p>
-      <p class="meta">Times shown in <select class="tzsel" id="tz" aria-label="Your time zone"></select></p>
-      <p class="meta" id="resetLbl"></p>
+      <p class="reset" id="resetLbl"></p>
     </section>
 
     <section class="panel">
@@ -150,15 +160,10 @@
     </section>
   </div>
 
-  <div class="jump" id="jump">
-    <button type="button" data-h="0">Night</button>
-    <button type="button" data-h="6">Morning</button>
-    <button type="button" data-h="12">Afternoon</button>
-    <button type="button" data-h="18">Evening</button>
-  </div>
   <div class="grid" id="grid" aria-label="Weekly availability grid"></div>
   <div class="legend" id="legend"></div>
-  <p class="foot">Private page for Lounge members. The grid clears every Monday at 00:00 UK time.</p>
+  <p class="foot">Private page for Lounge members. The grid clears every Sunday at 8:00 UK time, ready for the week ahead.</p>
+  <p class="foot" style="margin-top:8px">Only your first name, the times you pick and your UTC offset are saved, and they're deleted a week after each reset. Want yours removed sooner? Email <a href="mailto:hello@coachkris.co.uk" style="text-decoration:underline">hello@coachkris.co.uk</a>. <a href="/legal#privacy" style="text-decoration:underline">Privacy policy</a></p>
 </main>
 
 <div class="dock" id="dock"></div>
@@ -192,20 +197,31 @@
   const fmtTime = (t)=> new Intl.DateTimeFormat(undefined,{timeZone:tz, hour:'numeric', minute:'2-digit'}).format(new Date(t));
   const fmtDay = (t)=> new Intl.DateTimeFormat(undefined,{timeZone:tz, weekday:'short', day:'numeric', month:'short'}).format(new Date(t));
   const city = (zone)=> String(zone||'').split('/').pop().replace(/_/g,' ');
-  function zoneLabel(zone){
+  // UTC offset label for a zone right now, e.g. "UTC+1" or "UTC+5:30" (no city names, for privacy)
+  function offsetLabel(zone){
     try {
-      const n = new Intl.DateTimeFormat('en-GB',{timeZone:zone, timeZoneName:'short'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName');
-      return city(zone) + (n ? ' (' + n.value + ')' : '');
-    } catch(e){ return zone; }
+      const now = Date.now(), p = parts(now, zone);
+      const mins = Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second) - Math.floor(now/1000)*1000) / 60000);
+      if (!mins) return 'UTC';
+      const a = Math.abs(mins), h = Math.floor(a/60), m = a%60;
+      return 'UTC' + (mins<0?'-':'+') + h + (m ? ':' + String(m).padStart(2,'0') : '');
+    } catch(e){ return 'UTC'; }
   }
+  const offMins = (l)=>{ const m = /^UTC(?:([+-])(\d{1,2})(?::(\d{2}))?)?$/.exec(l||''); return !m || !m[1] ? 0 : (m[1]==='-'?-1:1)*(+m[2]*60 + +(m[3]||0)); };
+  const shownTz = (z)=> /^UTC/.test(z||'') ? z : offsetLabel(z);
 
   // ---- time zone picker ----
   function fillTz(){
     let list = [];
     try { list = Intl.supportedValuesOf('timeZone'); } catch(e){}
-    if (!list.length) list = ['Europe/London','Europe/Dublin','Europe/Madrid','Europe/Paris','Europe/Berlin','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Asia/Dubai','Asia/Singapore','Australia/Sydney','Pacific/Auckland','UTC'];
-    if (!list.includes(tz)) list.unshift(tz);
-    $('tz').innerHTML = list.map(z=>'<option value="'+z+'"'+(z===tz?' selected':'')+'>'+zoneLabel(z)+(z===deviceTz?' · this device':'')+'</option>').join('');
+    if (!list.length) list = ['Pacific/Honolulu','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','Atlantic/Azores','Europe/London','Europe/Madrid','Europe/Athens','Europe/Moscow','Asia/Dubai','Asia/Karachi','Asia/Kolkata','Asia/Dhaka','Asia/Bangkok','Asia/Singapore','Asia/Tokyo','Australia/Adelaide','Australia/Sydney','Pacific/Auckland','UTC'];
+    // one option per UTC offset, labelled by offset only
+    const seen = {};
+    list.forEach(z=>{ const l = offsetLabel(z); if (!seen[l]) seen[l] = z; });
+    const devL = offsetLabel(deviceTz); seen[devL] = deviceTz;
+    const curL = offsetLabel(tz); if (!seen[curL] || tz===deviceTz) seen[curL] = tz;
+    const opts = Object.keys(seen).sort((a,b)=>offMins(a)-offMins(b));
+    $('tz').innerHTML = opts.map(l=>'<option value="'+seen[l]+'"'+(l===curL?' selected':'')+'>'+l+(l===devL?' · this device':'')+'</option>').join('');
   }
   $('tz').addEventListener('change', e=>{ tz = e.target.value; me.tz = tz; store.set(me); build(); });
 
@@ -252,7 +268,7 @@
   function counts(){
     const m = {};
     data.people.forEach(p=>{ if (editing && p.id===me.id) return; p.slots.forEach(s=>{ (m[s]=m[s]||[]).push(p); }); });
-    if (editing) mine.forEach(s=>{ (m[s]=m[s]||[]).push({id:me.id||'me', name:$('name').value.trim()||'You', tz}); });
+    if (editing) mine.forEach(s=>{ (m[s]=m[s]||[]).push({id:me.id||'me', name:$('name').value.trim()||'You', tz:offsetLabel(tz)}); });
     return m;
   }
   function paint(){
@@ -286,7 +302,7 @@
     const top = ranges.slice(0,3);
     $('best').innerHTML = top.length ? top.map(r=>'<div class="best-i"><div><b>'+fmtDay(r.start*HH)+'</b><br>'+fmtTime(r.start*HH)+' to '+fmtTime(r.end*HH)+'</div><span>'+r.n+' free<br>'+esc(r.names.join(', '))+'</span></div>').join('')
       : '<p class="meta" style="margin-top:4px">When two or more people overlap, the best times show up here.</p>';
-    $('people').innerHTML = data.people.map(p=>'<button type="button" class="chip'+(focus===p.id?' on':'')+(p.id===me.id?' me':'')+'" data-id="'+p.id+'">'+esc(p.name)+(p.id===me.id?' (you)':'')+' <small>'+esc(city(p.tz))+'</small></button>').join('');
+    $('people').innerHTML = data.people.map(p=>'<button type="button" class="chip'+(focus===p.id?' on':'')+(p.id===me.id?' me':'')+'" data-id="'+p.id+'">'+esc(p.name)+(p.id===me.id?' (you)':'')+' <small>'+esc(shownTz(p.tz))+'</small></button>').join('');
   }
   const esc = (s)=> String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -314,13 +330,15 @@
     $('editBtn').textContent = mineP ? 'Change my times' : 'Mark my times';
     const s = data.weekStart, e2 = data.weekEnd - 1;
     $('weekLbl').textContent = 'Week of ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(s)) + ' to ' + new Intl.DateTimeFormat(undefined,{day:'numeric', month:'short', timeZone:'Europe/London'}).format(new Date(e2));
-    $('resetLbl').innerHTML = 'Clears <b>' + fmtDay(data.weekEnd) + ', ' + fmtTime(data.weekEnd) + '</b> your time (Monday 00:00 UK).';
+    $('resetLbl').innerHTML = 'This grid clears on <b>' + new Intl.DateTimeFormat(undefined,{timeZone:tz, weekday:'long', day:'numeric', month:'short'}).format(new Date(data.weekEnd)) + ' at ' + fmtTime(data.weekEnd) + '</b> your time';
     build();
   }
   function fallbackWeek(){
-    const p = parts(Date.now(),'Europe/London'); const dow = DAYS.indexOf(p.weekday);
-    const d = new Date(Date.UTC(+p.year,+p.month-1,+p.day-dow)); const n = new Date(d.getTime()+7*86400000);
-    return [zonedToUtc(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),0,0,'Europe/London'), zonedToUtc(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate(),0,0,'Europe/London')];
+    const now = Date.now(), p = parts(now,'Europe/London'); const dow = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+    let d = new Date(Date.UTC(+p.year,+p.month-1,+p.day-dow));
+    const at = (x)=> zonedToUtc(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate(),8,0,'Europe/London');
+    if (at(d) > now) d = new Date(d.getTime()-7*86400000);
+    return [at(d), at(new Date(d.getTime()+7*86400000))];
   }
 
   // ---- edit mode ----
@@ -348,7 +366,7 @@
   async function save(){
     const btn = $('save'); btn.textContent = 'Saving'; btn.disabled = true;
     try {
-      const r = await fetch('/api/lounge', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'save', id:me.id, token:me.token, name:$('name').value.trim(), tz, slots:[...mine]})});
+      const r = await fetch('/api/lounge', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'save', id:me.id, token:me.token, name:$('name').value.trim(), tz:offsetLabel(tz), slots:[...mine]})});
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Could not save');
       me.id = j.id; me.name = $('name').value.trim(); store.set(me);
@@ -408,10 +426,11 @@
     $('dx').onclick = ()=>{ d.classList.remove('show'); picked = null; paint(); };
   }
 
-  $('jump').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; const el = $('h'+b.dataset.h) || $('grid'); const y = el.getBoundingClientRect().top + scrollY - 130; scrollTo({top:y, behavior:'smooth'}); });
 
   $('legend').innerHTML = '<span>Fewer <i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> More people free</span><span><i style="background:var(--ink)"></i> Your times while editing</span>';
 
+  const onScroll = ()=> document.body.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
   fillTz(); load();
   setInterval(()=>{ if (!editing) load(); }, 60000);
 })();

@@ -6,7 +6,7 @@
 //
 // Slots are whole half-hours since 1970 in UTC (ms / 1800000), so every
 // coach's browser can show them in its own time zone.
-// The week runs from Monday 00:00 UK time and clears itself after that.
+// The week runs from Sunday 08:00 UK time and clears itself after that.
 //
 // Storage: Upstash Redis, added in Vercel -> Storage -> Upstash (free plan).
 // Vercel sets KV_REST_API_URL + KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL
@@ -65,22 +65,24 @@ function zonedToUtc(y, m, d, h, mi, tz) {
   return t;
 }
 
-// Monday 00:00 UK time of the current week
+// The week starts Sunday 08:00 UK time, so coaches can fill in the coming week on Sunday
+const RESET_HOUR = 8;
 function currentWeek(now = Date.now()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'
   }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
-  const dow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday);
-  const mid = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - dow));
-  const start = zonedToUtc(mid.getUTCFullYear(), mid.getUTCMonth() + 1, mid.getUTCDate(), 0, 0, 'Europe/London');
-  const nx = new Date(Date.UTC(mid.getUTCFullYear(), mid.getUTCMonth(), mid.getUTCDate() + 7));
-  const end = zonedToUtc(nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate(), 0, 0, 'Europe/London');
-  return { start, end, key: 'lounge:' + mid.toISOString().slice(0, 10) };
+  const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  let sun = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - dow));
+  const at = (d) => zonedToUtc(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), RESET_HOUR, 0, 'Europe/London');
+  if (at(sun) > now) sun = new Date(sun.getTime() - 7 * 86400000);
+  const nx = new Date(sun.getTime() + 7 * 86400000);
+  return { start: at(sun), end: at(nx), key: 'lounge:' + sun.toISOString().slice(0, 10) };
 }
 
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 const cleanName = (s) => String(s || '').replace(/[<>\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
-const validTz = (tz) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return String(tz).slice(0, 64); } catch (e) { return 'UTC'; } };
+// Only a UTC offset label is stored (e.g. "UTC+1"), never a city, for privacy
+const validTz = (tz) => { const s = String(tz || '').trim(); return /^UTC([+-]\d{1,2}(:\d{2})?)?$/.test(s) ? s : 'UTC'; };
 
 async function load(key) {
   const flat = (await redis(['HGETALL', key])) || [];
@@ -95,7 +97,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const all = await load(wk.key);
       const people = Object.entries(all)
-        .map(([id, p]) => ({ id, name: p.name, tz: p.tz, slots: p.slots || [], at: p.at || 0 }))
+        .map(([id, p]) => ({ id, name: p.name, tz: validTz(p.tz), slots: p.slots || [], at: p.at || 0 }))
         .sort((a, b) => a.at - b.at)
         .map(({ at, ...p }) => p);
       return send(res, 200, { weekStart: wk.start, weekEnd: wk.end, people });
