@@ -136,6 +136,10 @@
       "destination": "https://hub.weesites.co.uk/b/:token"
     },
     {
+      "source": "/j/:token",
+      "destination": "https://hub.weesites.co.uk/j/:token"
+    },
+    {
       "source": "/session-link",
       "destination": "https://hub.weesites.co.uk/session-link"
     },
