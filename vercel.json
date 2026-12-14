@@ -119,9 +119,38 @@
       "source": "/alignment-upgrade.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/book/kris",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/book/:slug",
+      "destination": "https://hub.weesites.co.uk/book/:slug"
+    },
+    {
+      "source": "/b/:token",
+      "destination": "https://hub.weesites.co.uk/b/:token"
+    },
+    {
+      "source": "/session-link",
+      "destination": "https://hub.weesites.co.uk/session-link"
+    },
+    {
+      "source": "/s/:path*",
+      "destination": "https://hub.weesites.co.uk/s/:path*"
+    },
+    {
+      "source": "/api/book/:path*",
+      "destination": "https://hub.weesites.co.uk/api/book/:path*"
+    },
+    {
+      "source": "/api/booking/:path*",
+      "destination": "https://hub.weesites.co.uk/api/booking/:path*"
+    },
     {
       "source": "/linksta",
       "destination": "/linksta.html"
