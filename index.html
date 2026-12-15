@@ -409,6 +409,8 @@
   .lead-form textarea{border-radius:18px; resize:vertical; min-height:76px;}
   .lead-form input:focus, .lead-form textarea:focus{border-color:var(--pop); box-shadow:0 0 0 3px rgba(255,77,0,.15);}
   .lead-form input::placeholder, .lead-form textarea::placeholder{color:#B4AFA4;}
+  .keep-posted{display:flex; align-items:flex-start; gap:9px; font-size:.88rem; color:#5B554B; cursor:pointer; line-height:1.4; text-align:left;}
+  .keep-posted input[type=checkbox]{width:18px; height:18px; margin:1px 0 0; flex:none; accent-color:var(--pop); cursor:pointer; padding:0; box-shadow:none;}
   .lead-form .hp{position:absolute; left:-4000px; width:1px; height:1px; opacity:0;}
   .lead-form .btn{justify-content:center; display:flex; font-weight:600;}
   .lead-success{
@@ -680,6 +682,7 @@
         <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="subject" value="Voice You Feed workbook signup (home page)">
         <input type="hidden" name="access_key" value="bf4af9a0-b43a-4bf9-97fc-889109234018">
+        <label class="keep-posted"><input type="checkbox" name="keep_posted" value="yes"> <span>Send me the occasional note from coach kris. Unsubscribe any time.</span></label>
         <p class="vyf-err" id="vyfErr"></p>
         <button class="btn btn-primary" type="submit" id="vyfBtn">Give me access <span class="dot">&rarr;</span></button>
       </form>
@@ -729,6 +732,7 @@
         <input type="email" id="leadEmail" name="email" placeholder="Your email" autocomplete="email" required>
         <textarea id="leadMsg" name="message" rows="3" placeholder="Tell me what's up" required></textarea>
         <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="keep-posted"><input type="checkbox" name="keep_posted" value="yes"> <span>Send me the occasional note from coach kris. Unsubscribe any time.</span></label>
         <button type="submit" class="btn btn-primary" id="leadBtn">Book a session <span class="dot">&rarr;</span></button>
       </form>
       <div id="leadSuccess" class="lead-success">Got it. I'll come back to you within a day.</div>
@@ -818,6 +822,15 @@
 })();
 </script>
 <script>
+/* "keep me posted": only when ticked, name and email also go to the Wee Sites hub mailing list (it only accepts this from coachkris.co.uk) */
+function ckKeepPosted(form, name, email, source){
+  var box = form.querySelector('[name="keep_posted"]');
+  if(!box || !box.checked || !email) return;
+  fetch('https://hub.weesites.co.uk/api/list/join', { method:'POST', headers:{'content-type':'text/plain'},
+    body: JSON.stringify({ name:name, email:email, consent:true, consentText:'Send me the occasional note from coach kris.', source:source }) }).catch(function(){});
+}
+</script>
+<script>
 (function(){
   var form = document.getElementById('newLeadForm');
   var openedAt = Date.now();
@@ -836,9 +849,10 @@
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body: JSON.stringify({access_key:'bf4af9a0-b43a-4bf9-97fc-889109234018', name:name, email:email, message:message,
-        subject:'New session enquiry from the home page (' + name + ')', replyto:email})
+        subject:'New session enquiry from the home page (' + name + ')', replyto:email, keep_posted: form.querySelector('[name="keep_posted"]').checked ? 'yes' : 'no'})
     }).then(function(r){
       if (!r.ok) throw new Error('err');
+      ckKeepPosted(form, name, email, 'session enquiry');
       document.getElementById('leadSuccess').classList.add('show');
       form.style.display='none';
     }).catch(function(){
@@ -881,7 +895,7 @@
     btn.disabled = true;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }
-    }).then(function(r){ if(r.ok){ unlock(); } else { throw new Error('bad status'); } })
+    }).then(function(r){ if(r.ok){ ckKeepPosted(form, first, email, 'workbook'); unlock(); } else { throw new Error('bad status'); } })
       .catch(function(){ btn.disabled = false; err.textContent = "That didn't go through. Try again in a moment."; err.classList.add('show'); });
   });
 })();
