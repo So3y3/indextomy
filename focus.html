@@ -4,13 +4,13 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>coach kris. | My focus</title>
-  <meta name="description" content="Coaching for people who keep circling the same problem. Life, longevity and business coaching across the UK and Ireland. £50 an hour, no packages." />
-  <meta name="robots" content="noindex, nofollow" />
+  <title>My focus | Life, longevity and business coaching | coach kris.</title>
+  <meta name="description" content="Three lanes, one direction: life coaching to break the loop, longevity coaching built on evidence, and business coaching that finds clients. Online, £50 an hour." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.coachkris.co.uk/focus.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="coach kris. | My focus" />
-  <meta property="og:description" content="Coaching for people who keep circling the same problem. £50 an hour, no packages." />
+  <meta property="og:title" content="My focus | Life, longevity and business coaching | coach kris." />
+  <meta property="og:description" content="Three lanes, one direction: life coaching to break the loop, longevity coaching built on evidence, and business coaching that finds clients. Online, £50 an hour." />
   <meta property="og:url" content="https://www.coachkris.co.uk/focus.html" />
   <meta property="og:image" content="https://www.coachkris.co.uk/og/og_hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,10 +26,11 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "coach kris.",
-    "description": "Certified life, longevity and business coaching by phone or video across the UK and Ireland.",
+    "description": "Certified life, longevity and business coaching online by video, worldwide.",
     "url": "https://www.coachkris.co.uk",
     "image": "https://www.coachkris.co.uk/kristian.jpg",
     "priceRange": "£50",
+    "areaServed": ["London", "United Kingdom", "Northern Ireland", "Scotland", "Ireland", "Spain", "Portugal", "New Zealand", "South Africa"],
     "founder": {
       "@type": "Person",
       "name": "Kristian Sokol",
@@ -42,6 +43,7 @@
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e12bbda074842acab401e851dbc5ee7"}'></script><!-- End Cloudflare Web Analytics -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+body{margin:0}
 body{margin:0}
 :root{ --paper: #F7F6F2; --ink: #141414; --orange: #FF6B00; --deep: #CC5500; --peach: #FFEBD6; --blue: #0038FF; --muted: #6E6A63; --line: #EAE7E0; --pad: clamp(18px, 4.5vw, 56px); --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Instrument Sans', system-ui, sans-serif; }
 html{ overflow-x: clip; }
@@ -174,6 +176,95 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vd .deep.biz .points li::before{ background: #dfe6ff; box-shadow: inset 0 0 0 7px var(--blue); }
 .vd .deep.biz .said::before{ color: var(--blue); }
 @media (max-width: 880px){.vd .deep .grid{ grid-template-columns: minmax(0, 1fr); }}
+.bar-dots{
+    display:none; position:relative; width:34px; height:34px; flex:none; cursor:pointer;
+    background:transparent; border:none; border-radius:10px; padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+.bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
+.bar-dots span:nth-child(1){left:14px; top:6px;}
+.bar-dots span:nth-child(2){left:6px; top:20px;}
+.bar-dots span:nth-child(3){left:22px; top:20px;}
+.bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
+.bar-dots:active{transform:scale(.9);}
+@media(max-width:820px){.vd .bar-dots{display:block;}}
+@media(max-width:820px){.bar-dots span:nth-child(3){background:#FF6B00;}
+.bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
+.bar-menu{
+    position:absolute; top:calc(100% + 10px); right:var(--pad, 16px); z-index:60; width:min(290px, calc(100vw - 28px));
+    background:#141414; color:#F7F6F2;
+    border-radius:26px; padding:14px 12px 12px;
+    box-shadow:0 22px 50px rgba(20,20,20,.35);
+    display:none; flex-direction:column; gap:2px; overflow:hidden;
+  }
+.bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
+.bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
+@keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+@keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);} }
+.bar-menu a{
+    position:relative; display:flex; align-items:baseline; gap:12px;
+    padding:11px 12px; border-radius:14px; color:#F7F6F2;
+    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.35rem; line-height:1.1; letter-spacing:-.005em;
+    transition:background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+.bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
+.bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
+.bar-menu.open a:nth-child(1){animation-delay:.04s;}
+.bar-menu.open a:nth-child(2){animation-delay:.09s;}
+.bar-menu.open a:nth-child(3){animation-delay:.14s;}
+.bar-menu.open a:nth-child(4){animation-delay:.19s;}
+.bar-menu.open a:nth-child(5){animation-delay:.25s;}
+.bar-menu.open a:nth-child(6){animation-delay:.3s;}
+.bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
+.bar-menu .bm-cta{
+    margin-top:8px; justify-content:center; background:#FF6B00; color:#fff; font-size:1rem; padding:14px 16px; border-radius:999px;
+    box-shadow:0 4px 0 rgba(0,0,0,.3);
+  }
+.bar-menu .bm-cta::before{display:none;}
+.bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
+@media (prefers-reduced-motion: reduce){.bar-menu.open, .bar-menu.open a{animation:none;}
+.bar-dots span{transition:none;}}
+.bar-menu a{text-decoration:none;}
+.bar-menu a[aria-current]{color:#FF6B00;}
+.bar-dots:focus-visible{outline:3px solid #0038FF; outline-offset:3px;}
+.nav .bar .bar-dots{margin-left:-6px;}
+@media (max-width: 700px){.vd{display:none!important}}
+.ck-faq{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);background:#fff;border-top:1px solid #EAE7E0}
+.ck-faq .in{max-width:900px;margin:0 auto}
+.ck-faq .lbl{font:600 14px/1 'Instrument Sans',system-ui,sans-serif;color:#CC5500;margin:0 0 12px}
+.ck-faq h2{font:800 clamp(34px,4.6vw,60px)/1.08 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 clamp(24px,4vw,40px)!important;color:#141414}
+.ck-faq details{border-top:1px solid #EAE7E0}
+.ck-faq details:last-child{border-bottom:1px solid #EAE7E0}
+.ck-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 0;font:700 clamp(18px,1.8vw,22px)/1.3 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;color:#141414}
+.ck-faq summary::-webkit-details-marker{display:none}
+.ck-faq summary:hover{color:#CC5500}
+.ck-faq summary:focus-visible{outline:3px solid #0038FF;outline-offset:3px;border-radius:8px}
+.ck-faq .pl{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#FFEBD6;transition:rotate .25s ease,background-color .2s ease}
+.ck-faq .pl::before,.ck-faq .pl::after{content:"";position:absolute;left:8px;top:14px;width:14px;height:2px;border-radius:2px;background:#CC5500}
+.ck-faq .pl::after{rotate:90deg}
+.ck-faq details[open] .pl{rotate:45deg;background:#FF6B00}
+.ck-faq details[open] .pl::before,.ck-faq details[open] .pl::after{background:#fff}
+.ck-faq details p{margin:0;padding:0 46px 22px 0;font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:#3a3835;max-width:62ch}
+@media (prefers-reduced-motion: reduce){.ck-faq .pl{transition:none}}
+body{margin:0}
+body{margin:0}
+:root{ --paper: #F7F6F2; --ink: #141414; --orange: #FF6B00; --deep: #CC5500; --peach: #FFEBD6; --blue: #0038FF; --muted: #6E6A63; --line: #EAE7E0; --pad: clamp(18px, 4.5vw, 56px); --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Instrument Sans', system-ui, sans-serif; }
+html{ overflow-x: clip; }
+body{ overflow-x: clip; }
+html{ scroll-behavior: smooth; }
+body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+@keyframes spin{ from { rotate: -360deg; } }
+@keyframes draw{ from { stroke-dashoffset: 1; } }
+@keyframes breakrun{ 0% { stroke-dashoffset: .12; } 80%, 100% { stroke-dashoffset: -1; } }
+@keyframes breakout{ 0%, 36% { stroke-dashoffset: 1; opacity: 1; } 71%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes breakend{ 0%, 70% { opacity: 0; } 74%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes beat{ to { stroke-dashoffset: -1; } }
+@keyframes breathe{ 0%, 100% { scale: 1; opacity: .7; } 50% { scale: 1.5; opacity: 1; } }
+@keyframes grow{ 0% { scale: 1 0; } 30%, 90% { scale: 1 1; } 100% { scale: 1 0; } }
+@keyframes climb{ 0%, 30% { stroke-dashoffset: 1; opacity: 1; } 65%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes peak{ 0%, 62% { opacity: 0; } 68%, 90% { opacity: 1; } 100% { opacity: 0; } }
 .vp *{ box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 .vp a{ color: inherit; }
 .vp img{ display: block; max-width: 100%; height: auto; }
@@ -263,15 +354,15 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 @media (prefers-reduced-motion: reduce){.vp .pulse .beat{ stroke-dasharray: none; }}
 .vp .growth{ display: block; width: 100%; max-width: 520px; height: auto; margin-top: 40px; overflow: visible; }
 .vp .growth .track{ stroke: #DAD5CB; }
-.vp .growth .bar{ fill: #dfe6ff; transform-box: fill-box; transform-origin: bottom; animation: grow 6s ease-out infinite; }
+.vp .growth .bar{ fill: #dfe6ff; transform-box: fill-box; transform-origin: bottom; animation: grow 11s ease-out infinite; }
 .vp .growth .bar:nth-of-type(2){ animation-delay: .1s; }
 .vp .growth .bar:nth-of-type(3){ animation-delay: .2s; }
 .vp .growth .bar:nth-of-type(4){ animation-delay: .3s; }
 .vp .growth .bar:nth-of-type(5){ animation-delay: .4s; }
 .vp .growth .bar:nth-of-type(6){ animation-delay: .5s; }
 .vp .growth .bar:nth-of-type(7){ animation-delay: .6s; }
-.vp .growth .climb{ stroke: var(--blue); stroke-dasharray: 1; stroke-dashoffset: 0; animation: climb 6s ease-in-out infinite; }
-.vp .growth .end{ fill: var(--blue); animation: peak 6s linear infinite; }
+.vp .growth .climb{ stroke: var(--blue); stroke-dasharray: 1; stroke-dashoffset: 0; animation: climb 11s ease-in-out infinite; }
+.vp .growth .end{ fill: var(--blue); animation: peak 11s linear infinite; }
 .vp .lane .tags span{ transition: border-color .25s ease, translate .25s ease; }
 .vp .lane:hover .tags span{ border-color: var(--c); }
 .vp .lane:hover .tags span:nth-child(2){ translate: 0 -3px; }
@@ -279,8 +370,8 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vp .lane:active{ translate: 0 -2px; }
 @media (max-width: 880px){.vp .lanes{ grid-template-columns: minmax(0, 1fr); }
 .vp .lane{ min-height: 0; position: sticky; top: 86px; box-shadow: 0 -10px 30px rgba(20,20,20,.08); }
-.vp .lane:nth-child(2){ top: 162px; }
-.vp .lane:nth-child(3){ top: 238px; }
+.vp .lane:nth-child(2){ top: 186px; }
+.vp .lane:nth-child(3){ top: 286px; }
 .vp .lane:hover, .vp .lane:focus-visible, .vp .lane:active{ translate: none; }}
 .vp .deep{ padding-block: clamp(80px, 11vw, 150px); }
 .vp .deep .grid{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -310,66 +401,106 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vp .chips .tag{ padding: 0 12px; font-size: 13px; }}
 @media (max-width: 620px){.vp .phero{ padding-block: 24px 40px; }
 .vp .phero h1{ margin-top: 12px; }
-.vp .lanes{ margin-top: 28px; }}
-  .bar-dots{
+.vp .lanes{ margin-top: 28px; }
+.vp .deep{ padding-block: 56px; }
+.vp .deep .grid{ gap: 24px; }
+.vp .said{ margin-top: 24px; }
+.vp .last{ padding-block: 48px; }
+.vp .last p{ margin: 12px 0 22px; }
+.vp .ck-faq{ padding-block: 48px; }
+.vp footer.pf{ margin-top: 24px; }}
+.bar-dots{
     display:none; position:relative; width:34px; height:34px; flex:none; cursor:pointer;
     background:transparent; border:none; border-radius:10px; padding:0;
     -webkit-tap-highlight-color:transparent;
   }
-  .bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
-  .bar-dots span:nth-child(1){left:14px; top:6px;}
-  .bar-dots span:nth-child(2){left:6px; top:20px;}
-  .bar-dots span:nth-child(3){left:22px; top:20px;}
-  .bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
-  .bar-dots:active{transform:scale(.9);}
-  .vp .bar-dots{display:block;} @media(max-width:820px){.vd .bar-dots{display:block;}}
-  @media(max-width:820px){.bar-dots span:nth-child(3){background:#FF6B00;} .bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
-  .bar-menu{
+.bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
+.bar-dots span:nth-child(1){left:14px; top:6px;}
+.bar-dots span:nth-child(2){left:6px; top:20px;}
+.bar-dots span:nth-child(3){left:22px; top:20px;}
+.bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
+.bar-dots:active{transform:scale(.9);}
+.vp .bar-dots{display:block;}
+@media(max-width:820px){.bar-dots span:nth-child(3){background:#FF6B00;}
+.bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
+.bar-menu{
     position:absolute; top:calc(100% + 10px); right:var(--pad, 16px); z-index:60; width:min(290px, calc(100vw - 28px));
     background:#141414; color:#F7F6F2;
     border-radius:26px; padding:14px 12px 12px;
     box-shadow:0 22px 50px rgba(20,20,20,.35);
     display:none; flex-direction:column; gap:2px; overflow:hidden;
   }
-  .bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
-  .bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
-  @keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
-  @keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
-  .bar-menu a{
+.bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
+.bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
+@keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+@keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);} }
+.bar-menu a{
     position:relative; display:flex; align-items:baseline; gap:12px;
     padding:11px 12px; border-radius:14px; color:#F7F6F2;
     font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.35rem; line-height:1.1; letter-spacing:-.005em;
     transition:background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
   }
-  .bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
-  .bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
-  .bar-menu.open a:nth-child(1){animation-delay:.04s;}
-  .bar-menu.open a:nth-child(2){animation-delay:.09s;}
-  .bar-menu.open a:nth-child(3){animation-delay:.14s;}
-  .bar-menu.open a:nth-child(4){animation-delay:.19s;}
-  .bar-menu.open a:nth-child(5){animation-delay:.25s;}
-  .bar-menu.open a:nth-child(6){animation-delay:.3s;}
-  .bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
-  .bar-menu .bm-cta{
+.bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
+.bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
+.bar-menu.open a:nth-child(1){animation-delay:.04s;}
+.bar-menu.open a:nth-child(2){animation-delay:.09s;}
+.bar-menu.open a:nth-child(3){animation-delay:.14s;}
+.bar-menu.open a:nth-child(4){animation-delay:.19s;}
+.bar-menu.open a:nth-child(5){animation-delay:.25s;}
+.bar-menu.open a:nth-child(6){animation-delay:.3s;}
+.bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
+.bar-menu .bm-cta{
     margin-top:8px; justify-content:center; background:#FF6B00; color:#fff; font-size:1rem; padding:14px 16px; border-radius:999px;
     box-shadow:0 4px 0 rgba(0,0,0,.3);
   }
-  .bar-menu .bm-cta::before{display:none;}
-  .bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
-  @media (prefers-reduced-motion: reduce){ .bar-menu.open, .bar-menu.open a{animation:none;} .bar-dots span{transition:none;} }
-  .bar-menu a{text-decoration:none;}
-  .bar-menu a[aria-current]{color:#FF6B00;}
-  .bar-dots:focus-visible{outline:3px solid #0038FF; outline-offset:3px;}
-  .vp [style*="position: sticky"] .bar-menu{right:16px;}
-  .nav .bar .bar-dots{margin-left:-6px;}
-  .vp [style*="position: sticky"] .bar-dots{margin-left:-4px;}
-
-
-@media (max-width: 700px){.vd{display:none!important}}
+.bar-menu .bm-cta::before{display:none;}
+.bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
+@media (prefers-reduced-motion: reduce){.bar-menu.open, .bar-menu.open a{animation:none;}
+.bar-dots span{transition:none;}}
+.bar-menu a{text-decoration:none;}
+.bar-menu a[aria-current]{color:#FF6B00;}
+.bar-dots:focus-visible{outline:3px solid #0038FF; outline-offset:3px;}
+.vp [style*="position: sticky"] .bar-menu{right:16px;}
+.nav .bar .bar-dots{margin-left:-6px;}
+.vp [style*="position: sticky"] .bar-dots{margin-left:-4px;}
 @media (min-width: 701px){.vp{display:none!important}}
-
+.ck-faq{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);background:#fff;border-top:1px solid #EAE7E0}
+.ck-faq .in{max-width:900px;margin:0 auto}
+.ck-faq .lbl{font:600 14px/1 'Instrument Sans',system-ui,sans-serif;color:#CC5500;margin:0 0 12px}
+.ck-faq h2{font:800 clamp(34px,4.6vw,60px)/1.08 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 clamp(24px,4vw,40px)!important;color:#141414}
+.ck-faq details{border-top:1px solid #EAE7E0}
+.ck-faq details:last-child{border-bottom:1px solid #EAE7E0}
+.ck-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 0;font:700 clamp(18px,1.8vw,22px)/1.3 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;color:#141414}
+.ck-faq summary::-webkit-details-marker{display:none}
+.ck-faq summary:hover{color:#CC5500}
+.ck-faq summary:focus-visible{outline:3px solid #0038FF;outline-offset:3px;border-radius:8px}
+.ck-faq .pl{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#FFEBD6;transition:rotate .25s ease,background-color .2s ease}
+.ck-faq .pl::before,.ck-faq .pl::after{content:"";position:absolute;left:8px;top:14px;width:14px;height:2px;border-radius:2px;background:#CC5500}
+.ck-faq .pl::after{rotate:90deg}
+.ck-faq details[open] .pl{rotate:45deg;background:#FF6B00}
+.ck-faq details[open] .pl::before,.ck-faq details[open] .pl::after{background:#fff}
+.ck-faq details p{margin:0;padding:0 46px 22px 0;font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:#3a3835;max-width:62ch}
+@media (prefers-reduced-motion: reduce){.ck-faq .pl{transition:none}}
+/* phone footer */
+.vp footer.pf{ margin: 48px 12px 12px; padding: 36px 22px 22px; background: var(--ink); color: #F7F6F2; border-radius: 32px; font-size: 15px; border: 0; text-align: left; }
+.vp footer.pf a{ margin: 0; }
+.vp .pf-logo{ display: inline-block; font: 800 34px/1 var(--display); letter-spacing: -.04em; color: #fff; text-decoration: none; }
+.vp .pf-logo b{ color: var(--orange); }
+.vp .pf-line{ margin: 14px 0 0 !important; color: rgba(247,246,242,.68); line-height: 1.5; max-width: 30ch; }
+.vp .pf-cta{ display: flex; justify-content: center; align-items: center; height: 54px; margin-top: 28px !important; border-radius: 999px; background: var(--orange); color: #141414; font-weight: 700; font-size: 16px; text-decoration: none; transition: background-color .2s ease, transform .2s ease; }
+.vp .pf-cta:active{ transform: scale(.98); }
+.vp .pf-nav{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
+.vp .pf-nav a{ display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; background: rgba(255,255,255,.07); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
+.vp .pf-nav a:active, .vp .pf-nav a[aria-current]{ background: rgba(255,255,255,.14); }
+.vp .pf-nav a[aria-current]::after{ content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-left: auto; }
+.vp .pf-acc{ margin-top: 28px; padding: 18px 14px; border-radius: 20px; background: #fff; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; }
+.vp .pf-acc img{ height: 28px; width: auto; }
+.vp .pf-acc p{ flex-basis: 100%; margin: 0 0 4px !important; text-align: center; color: var(--muted); font-size: 13px; }
+.vp .pf-base{ display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(247,246,242,.55); }
+.vp .pf-base a{ color: #fff; font-weight: 600; text-decoration: none; }
+.vp footer.pf a:focus-visible{ outline: 2px solid var(--orange); outline-offset: 3px; }
 </style>
 <script type="application/ld+json">
 {
@@ -390,6 +521,14 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Longevity coaching is about your healthspan: sleep, strength, food, stress and energy, measured properly and adjusted as we go. Evidence over biohacking theatre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where are your coaching clients based?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sessions are online, by video, so you can join from anywhere. Most of my clients are in London and across the UK, Northern Ireland, Scotland, Ireland, Spain, Portugal, New Zealand and South Africa."
    }
   },
   {
@@ -483,7 +622,7 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 
 <section class="last"><div class="wrap"><h2>Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn" href="/">Let's have a chat</a></div></section>
 </main>
-<section class="ck-faq" aria-labelledby="faq-h"><div class="in"><p class="lbl">FAQ</p><h2 id="faq-h">Questions people ask.</h2><details><summary>What is life coaching?<i class="pl" aria-hidden="true"></i></summary><p>Life coaching helps you break the loops that keep you stuck: the beliefs, habits and patterns that bring you back to the same wall. We notice the pattern, test the story behind it and turn it into movement.</p></details><details><summary>What is longevity coaching?<i class="pl" aria-hidden="true"></i></summary><p>Longevity coaching is about your healthspan: sleep, strength, food, stress and energy, measured properly and adjusted as we go. Evidence over biohacking theatre.</p></details><details><summary>What is business coaching?<i class="pl" aria-hidden="true"></i></summary><p>Business coaching is strategy that finds clients. For solopreneurs, creatives and coaches stuck at a plateau, we sharpen the strategy, fix the focus and get you in front of the people who need you.</p></details><details><summary>Can I work on more than one area at once?<i class="pl" aria-hidden="true"></i></summary><p>Yes. Life, longevity and business often overlap, and we start with whichever one matters most to you right now.</p></details><details><summary>How much does coaching cost?<i class="pl" aria-hidden="true"></i></summary><p>£50 an hour, online by video. No packages, no lock-in, and your first discovery session is free.</p></details></div></section>
+<section class="ck-faq" aria-labelledby="faq-h"><div class="in"><p class="lbl">FAQ</p><h2 id="faq-h">Questions people ask.</h2><details><summary>What is life coaching?<i class="pl" aria-hidden="true"></i></summary><p>Life coaching helps you break the loops that keep you stuck: the beliefs, habits and patterns that bring you back to the same wall. We notice the pattern, test the story behind it and turn it into movement.</p></details><details><summary>What is longevity coaching?<i class="pl" aria-hidden="true"></i></summary><p>Longevity coaching is about your healthspan: sleep, strength, food, stress and energy, measured properly and adjusted as we go. Evidence over biohacking theatre.</p></details><details><summary>Where are your coaching clients based?<i class="pl" aria-hidden="true"></i></summary><p>Sessions are online, by video, so you can join from anywhere. Most of my clients are in London and across the UK, Northern Ireland, Scotland, Ireland, Spain, Portugal, New Zealand and South Africa.</p></details><details><summary>What is business coaching?<i class="pl" aria-hidden="true"></i></summary><p>Business coaching is strategy that finds clients. For solopreneurs, creatives and coaches stuck at a plateau, we sharpen the strategy, fix the focus and get you in front of the people who need you.</p></details><details><summary>Can I work on more than one area at once?<i class="pl" aria-hidden="true"></i></summary><p>Yes. Life, longevity and business often overlap, and we start with whichever one matters most to you right now.</p></details><details><summary>How much does coaching cost?<i class="pl" aria-hidden="true"></i></summary><p>£50 an hour, online by video. No packages, no lock-in, and your first discovery session is free.</p></details></div></section>
 <footer><div class="wrap"><div class="row"><a class="logo" href="/">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></span></div><div class="row"><span>Life · Longevity · Business coaching, online by video, worldwide.</span><span>© coach kris. 2026</span></div></div></footer>
 
 
@@ -532,8 +671,8 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 
 <section class="last"><div class="wrap"><h2>Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn" href="/">Let's have a chat</a></div></section>
 </main>
-<section class="ck-faq" aria-labelledby="p-faq-h"><div class="in"><p class="lbl">FAQ</p><h2 id="p-faq-h">Questions people ask.</h2><details><summary>What is life coaching?<i class="pl" aria-hidden="true"></i></summary><p>Life coaching helps you break the loops that keep you stuck: the beliefs, habits and patterns that bring you back to the same wall. We notice the pattern, test the story behind it and turn it into movement.</p></details><details><summary>What is longevity coaching?<i class="pl" aria-hidden="true"></i></summary><p>Longevity coaching is about your healthspan: sleep, strength, food, stress and energy, measured properly and adjusted as we go. Evidence over biohacking theatre.</p></details><details><summary>What is business coaching?<i class="pl" aria-hidden="true"></i></summary><p>Business coaching is strategy that finds clients. For solopreneurs, creatives and coaches stuck at a plateau, we sharpen the strategy, fix the focus and get you in front of the people who need you.</p></details><details><summary>Can I work on more than one area at once?<i class="pl" aria-hidden="true"></i></summary><p>Yes. Life, longevity and business often overlap, and we start with whichever one matters most to you right now.</p></details><details><summary>How much does coaching cost?<i class="pl" aria-hidden="true"></i></summary><p>£50 an hour, online by video. No packages, no lock-in, and your first discovery session is free.</p></details></div></section>
-<footer><div class="wrap"><div class="row"><a class="logo" href="/">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></span></div><div class="row"><span>Life · Longevity · Business coaching, online by video, worldwide.</span><span>© coach kris. 2026</span></div></div></footer>
+<section class="ck-faq" aria-labelledby="p-faq-h"><div class="in"><p class="lbl">FAQ</p><h2 id="p-faq-h">Questions people ask.</h2><details><summary>What is life coaching?<i class="pl" aria-hidden="true"></i></summary><p>Life coaching helps you break the loops that keep you stuck: the beliefs, habits and patterns that bring you back to the same wall. We notice the pattern, test the story behind it and turn it into movement.</p></details><details><summary>What is longevity coaching?<i class="pl" aria-hidden="true"></i></summary><p>Longevity coaching is about your healthspan: sleep, strength, food, stress and energy, measured properly and adjusted as we go. Evidence over biohacking theatre.</p></details><details><summary>Where are your coaching clients based?<i class="pl" aria-hidden="true"></i></summary><p>Sessions are online, by video, so you can join from anywhere. Most of my clients are in London and across the UK, Northern Ireland, Scotland, Ireland, Spain, Portugal, New Zealand and South Africa.</p></details><details><summary>What is business coaching?<i class="pl" aria-hidden="true"></i></summary><p>Business coaching is strategy that finds clients. For solopreneurs, creatives and coaches stuck at a plateau, we sharpen the strategy, fix the focus and get you in front of the people who need you.</p></details><details><summary>Can I work on more than one area at once?<i class="pl" aria-hidden="true"></i></summary><p>Yes. Life, longevity and business often overlap, and we start with whichever one matters most to you right now.</p></details><details><summary>How much does coaching cost?<i class="pl" aria-hidden="true"></i></summary><p>£50 an hour, online by video. No packages, no lock-in, and your first discovery session is free.</p></details></div></section>
+<footer class="pf"><a class="pf-logo" href="/">coach kris<b>.</b></a><p class="pf-line">Life, longevity and business coaching. Online by video, worldwide.</p><a class="pf-cta" href="/#book">Book a chat</a><nav class="pf-nav" aria-label="Footer"><a href="/about.html">About me</a><a href="/focus.html" aria-current="page">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></nav><div class="pf-acc"><p>Accredited by</p><img src="/accreditations/cpd.png" alt="CPD accredited" width="50" height="47" loading="lazy"><img src="/accreditations/nccap.png" alt="NCCAP accredited" width="49" height="47" loading="lazy"><img src="/accreditations/cma.png" alt="CMA accredited" width="110" height="47" loading="lazy"><img src="/accreditations/iphm.png" alt="IPHM accredited" width="91" height="47" loading="lazy"><img src="/accreditations/icahp.png" alt="ICAHP accredited" width="70" height="47" loading="lazy"></div><div class="pf-base"><span>© coach kris. 2026</span><a href="#">Back to top</a></div></footer>
 
 
 
