@@ -44,6 +44,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+body{margin:0}
 :root{ --paper: #F7F6F2; --ink: #141414; --orange: #FF6B00; --deep: #CC5500; --peach: #FFEBD6; --blue: #0038FF; --muted: #6E6A63; --line: #EAE7E0; --pad: clamp(18px, 4.5vw, 56px); --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Instrument Sans', system-ui, sans-serif; }
 html{ overflow-x: clip; }
 body{ overflow-x: clip; }
@@ -200,6 +201,106 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vd .wee .btn:hover{ background: var(--orange); color: #fff; }
 .vd .wee .flat{ font: 800 22px/1.2 var(--display); margin-top: 18px; }
 @media (max-width: 880px){.vd .wee .card{ grid-template-columns: minmax(0, 1fr); }}
+.bar-dots{
+    display:none; position:relative; width:34px; height:34px; flex:none; cursor:pointer;
+    background:transparent; border:none; border-radius:10px; padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+.bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
+.bar-dots span:nth-child(1){left:14px; top:6px;}
+.bar-dots span:nth-child(2){left:6px; top:20px;}
+.bar-dots span:nth-child(3){left:22px; top:20px;}
+.bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
+.bar-dots:active{transform:scale(.9);}
+@media(max-width:820px){.vd .bar-dots{display:block;}}
+@media(max-width:820px){.bar-dots span:nth-child(3){background:#FF6B00;}
+.bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
+.bar-menu{
+    position:absolute; top:calc(100% + 10px); right:var(--pad, 16px); z-index:60; width:min(290px, calc(100vw - 28px));
+    background:#141414; color:#F7F6F2;
+    border-radius:26px; padding:14px 12px 12px;
+    box-shadow:0 22px 50px rgba(20,20,20,.35);
+    display:none; flex-direction:column; gap:2px; overflow:hidden;
+  }
+.bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
+.bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
+@keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+@keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);} }
+.bar-menu a{
+    position:relative; display:flex; align-items:baseline; gap:12px;
+    padding:11px 12px; border-radius:14px; color:#F7F6F2;
+    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.35rem; line-height:1.1; letter-spacing:-.005em;
+    transition:background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+.bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
+.bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
+.bar-menu.open a:nth-child(1){animation-delay:.04s;}
+.bar-menu.open a:nth-child(2){animation-delay:.09s;}
+.bar-menu.open a:nth-child(3){animation-delay:.14s;}
+.bar-menu.open a:nth-child(4){animation-delay:.19s;}
+.bar-menu.open a:nth-child(5){animation-delay:.25s;}
+.bar-menu.open a:nth-child(6){animation-delay:.3s;}
+.bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
+.bar-menu .bm-cta{
+    margin-top:8px; justify-content:center; background:#FF6B00; color:#fff; font-size:1rem; padding:14px 16px; border-radius:999px;
+    box-shadow:0 4px 0 rgba(0,0,0,.3);
+  }
+.bar-menu .bm-cta::before{display:none;}
+.bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
+@media (prefers-reduced-motion: reduce){.bar-menu.open, .bar-menu.open a{animation:none;}
+.bar-dots span{transition:none;}}
+.bar-menu a{text-decoration:none;}
+.bar-menu a[aria-current]{color:#FF6B00;}
+.bar-dots:focus-visible{outline:3px solid #0038FF; outline-offset:3px;}
+.nav .bar .bar-dots{margin-left:-6px;}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.form-ok{padding:22px;border-radius:20px;background:#FFEBD6;color:#141414;font-weight:600}
+.form-ok b{display:block;font:800 22px/1.2 'Bricolage Grotesque',system-ui,sans-serif;margin-bottom:6px}
+.form-err{color:#B42318;font-size:14px;font-weight:600;margin-top:8px}
+.vyf .form-ok, .unlock .form-ok{background:rgba(255,255,255,.08);color:#fff}
+.form-ok .btn{margin-top:14px}
+@media (max-width: 700px){.vd{display:none!important}}
+.ck-faq{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);background:#fff;border-top:1px solid #EAE7E0}
+.ck-faq .in{max-width:900px;margin:0 auto}
+.ck-faq .lbl{font:600 14px/1 'Instrument Sans',system-ui,sans-serif;color:#CC5500;margin:0 0 12px}
+.ck-faq h2{font:800 clamp(34px,4.6vw,60px)/1.08 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 clamp(24px,4vw,40px)!important;color:#141414}
+.ck-faq details{border-top:1px solid #EAE7E0}
+.ck-faq details:last-child{border-bottom:1px solid #EAE7E0}
+.ck-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 0;font:700 clamp(18px,1.8vw,22px)/1.3 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;color:#141414}
+.ck-faq summary::-webkit-details-marker{display:none}
+.ck-faq summary:hover{color:#CC5500}
+.ck-faq summary:focus-visible{outline:3px solid #0038FF;outline-offset:3px;border-radius:8px}
+.ck-faq .pl{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#FFEBD6;transition:rotate .25s ease,background-color .2s ease}
+.ck-faq .pl::before,.ck-faq .pl::after{content:"";position:absolute;left:8px;top:14px;width:14px;height:2px;border-radius:2px;background:#CC5500}
+.ck-faq .pl::after{rotate:90deg}
+.ck-faq details[open] .pl{rotate:45deg;background:#FF6B00}
+.ck-faq details[open] .pl::before,.ck-faq details[open] .pl::after{background:#fff}
+.ck-faq details p{margin:0;padding:0 46px 22px 0;font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:#3a3835;max-width:62ch}
+@media (prefers-reduced-motion: reduce){.ck-faq .pl{transition:none}}
+/* toolkit lock */
+.tool .k b, .book > span, .tool .open{ display: inline-flex; align-items: center; gap: 6px; }
+.lk{ width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lf, .ll{ font-style: normal; }
+.ll{ display: none; }
+html.ck-locked .lf{ display: none; }
+html.ck-locked .ll{ display: inline-flex; align-items: center; gap: 6px; }
+html.ck-locked .tool .k b{ color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; }
+html.ck-locked .tool p, html.ck-locked .book p{ filter: blur(4px); user-select: none; }
+html.ck-locked .tool, html.ck-locked .book{ cursor: pointer; }
+html.ck-locked .tool:hover, html.ck-locked .book:hover{ translate: none; }
+html.ck-locked .tool .open, html.ck-locked .book > span{ color: var(--ink); }
+body{margin:0}
+body{margin:0}
+:root{ --paper: #F7F6F2; --ink: #141414; --orange: #FF6B00; --deep: #CC5500; --peach: #FFEBD6; --blue: #0038FF; --muted: #6E6A63; --line: #EAE7E0; --pad: clamp(18px, 4.5vw, 56px); --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Instrument Sans', system-ui, sans-serif; }
+html{ overflow-x: clip; }
+body{ overflow-x: clip; }
+html{ scroll-behavior: smooth; }
+body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+@keyframes turn{ to { rotate: 360deg; } }
+@keyframes breathe{ 0%, 100% { scale: 1; opacity: .6; } 50% { scale: 1.5; opacity: 1; } }
+@keyframes fillring{ from { stroke-dashoffset: 72; } }
 .vp *{ box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 .vp a{ color: inherit; }
 .vp img{ display: block; max-width: 100%; height: auto; }
@@ -367,73 +468,86 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 @media (max-width: 620px){.vp .phero{ padding-block: 24px 40px; }
 .vp .phero h1{ margin-top: 12px; }
 .vp .box{ display: none; }}
-  .bar-dots{
+.bar-dots{
     display:none; position:relative; width:34px; height:34px; flex:none; cursor:pointer;
     background:transparent; border:none; border-radius:10px; padding:0;
     -webkit-tap-highlight-color:transparent;
   }
-  .bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
-  .bar-dots span:nth-child(1){left:14px; top:6px;}
-  .bar-dots span:nth-child(2){left:6px; top:20px;}
-  .bar-dots span:nth-child(3){left:22px; top:20px;}
-  .bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
-  .bar-dots:active{transform:scale(.9);}
-  .vp .bar-dots{display:block;} @media(max-width:820px){.vd .bar-dots{display:block;}}
-  @media(max-width:820px){.bar-dots span:nth-child(3){background:#FF6B00;} .bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
-  .bar-menu{
+.bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
+.bar-dots span:nth-child(1){left:14px; top:6px;}
+.bar-dots span:nth-child(2){left:6px; top:20px;}
+.bar-dots span:nth-child(3){left:22px; top:20px;}
+.bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
+.bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
+.bar-dots:active{transform:scale(.9);}
+.vp .bar-dots{display:block;}
+@media(max-width:820px){.bar-dots span:nth-child(3){background:#FF6B00;}
+.bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
+.bar-menu{
     position:absolute; top:calc(100% + 10px); right:var(--pad, 16px); z-index:60; width:min(290px, calc(100vw - 28px));
     background:#141414; color:#F7F6F2;
     border-radius:26px; padding:14px 12px 12px;
     box-shadow:0 22px 50px rgba(20,20,20,.35);
     display:none; flex-direction:column; gap:2px; overflow:hidden;
   }
-  .bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
-  .bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
-  @keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
-  @keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
-  .bar-menu a{
+.bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
+.bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
+@keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+@keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);} }
+.bar-menu a{
     position:relative; display:flex; align-items:baseline; gap:12px;
     padding:11px 12px; border-radius:14px; color:#F7F6F2;
     font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.35rem; line-height:1.1; letter-spacing:-.005em;
     transition:background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
   }
-  .bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
-  .bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
-  .bar-menu.open a:nth-child(1){animation-delay:.04s;}
-  .bar-menu.open a:nth-child(2){animation-delay:.09s;}
-  .bar-menu.open a:nth-child(3){animation-delay:.14s;}
-  .bar-menu.open a:nth-child(4){animation-delay:.19s;}
-  .bar-menu.open a:nth-child(5){animation-delay:.25s;}
-  .bar-menu.open a:nth-child(6){animation-delay:.3s;}
-  .bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
-  .bar-menu .bm-cta{
+.bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
+.bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
+.bar-menu.open a:nth-child(1){animation-delay:.04s;}
+.bar-menu.open a:nth-child(2){animation-delay:.09s;}
+.bar-menu.open a:nth-child(3){animation-delay:.14s;}
+.bar-menu.open a:nth-child(4){animation-delay:.19s;}
+.bar-menu.open a:nth-child(5){animation-delay:.25s;}
+.bar-menu.open a:nth-child(6){animation-delay:.3s;}
+.bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
+.bar-menu .bm-cta{
     margin-top:8px; justify-content:center; background:#FF6B00; color:#fff; font-size:1rem; padding:14px 16px; border-radius:999px;
     box-shadow:0 4px 0 rgba(0,0,0,.3);
   }
-  .bar-menu .bm-cta::before{display:none;}
-  .bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
-  @media (prefers-reduced-motion: reduce){ .bar-menu.open, .bar-menu.open a{animation:none;} .bar-dots span{transition:none;} }
-  .bar-menu a{text-decoration:none;}
-  .bar-menu a[aria-current]{color:#FF6B00;}
-  .bar-dots:focus-visible{outline:3px solid #0038FF; outline-offset:3px;}
-  .vp [style*="position: sticky"] .bar-menu{right:16px;}
-  .nav .bar .bar-dots{margin-left:-6px;}
-  .vp [style*="position: sticky"] .bar-dots{margin-left:-4px;}
-
-
+.bar-menu .bm-cta::before{display:none;}
+.bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
+@media (prefers-reduced-motion: reduce){.bar-menu.open, .bar-menu.open a{animation:none;}
+.bar-dots span{transition:none;}}
+.bar-menu a{text-decoration:none;}
+.bar-menu a[aria-current]{color:#FF6B00;}
+.bar-dots:focus-visible{outline:3px solid #0038FF; outline-offset:3px;}
+.vp [style*="position: sticky"] .bar-menu{right:16px;}
+.nav .bar .bar-dots{margin-left:-6px;}
+.vp [style*="position: sticky"] .bar-dots{margin-left:-4px;}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .form-ok{padding:22px;border-radius:20px;background:#FFEBD6;color:#141414;font-weight:600}
 .form-ok b{display:block;font:800 22px/1.2 'Bricolage Grotesque',system-ui,sans-serif;margin-bottom:6px}
 .form-err{color:#B42318;font-size:14px;font-weight:600;margin-top:8px}
 .vyf .form-ok, .unlock .form-ok{background:rgba(255,255,255,.08);color:#fff}
 .form-ok .btn{margin-top:14px}
-
-@media (max-width: 700px){.vd{display:none!important}}
 @media (min-width: 701px){.vp{display:none!important}}
-
-
+.ck-faq{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);background:#fff;border-top:1px solid #EAE7E0}
+.ck-faq .in{max-width:900px;margin:0 auto}
+.ck-faq .lbl{font:600 14px/1 'Instrument Sans',system-ui,sans-serif;color:#CC5500;margin:0 0 12px}
+.ck-faq h2{font:800 clamp(34px,4.6vw,60px)/1.08 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 clamp(24px,4vw,40px)!important;color:#141414}
+.ck-faq details{border-top:1px solid #EAE7E0}
+.ck-faq details:last-child{border-bottom:1px solid #EAE7E0}
+.ck-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 0;font:700 clamp(18px,1.8vw,22px)/1.3 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;color:#141414}
+.ck-faq summary::-webkit-details-marker{display:none}
+.ck-faq summary:hover{color:#CC5500}
+.ck-faq summary:focus-visible{outline:3px solid #0038FF;outline-offset:3px;border-radius:8px}
+.ck-faq .pl{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#FFEBD6;transition:rotate .25s ease,background-color .2s ease}
+.ck-faq .pl::before,.ck-faq .pl::after{content:"";position:absolute;left:8px;top:14px;width:14px;height:2px;border-radius:2px;background:#CC5500}
+.ck-faq .pl::after{rotate:90deg}
+.ck-faq details[open] .pl{rotate:45deg;background:#FF6B00}
+.ck-faq details[open] .pl::before,.ck-faq details[open] .pl::after{background:#fff}
+.ck-faq details p{margin:0;padding:0 46px 22px 0;font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:#3a3835;max-width:62ch}
+@media (prefers-reduced-motion: reduce){.ck-faq .pl{transition:none}}
 /* phone footer */
 .vp footer.pf{ margin: 48px 12px 12px; padding: 36px 22px 22px; background: var(--ink); color: #F7F6F2; border-radius: 32px; font-size: 15px; border: 0; text-align: left; }
 .vp footer.pf a{ margin: 0; }
@@ -452,7 +566,6 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vp .pf-base{ display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(247,246,242,.55); }
 .vp .pf-base a{ color: #fff; font-weight: 600; text-decoration: none; }
 .vp footer.pf a:focus-visible{ outline: 2px solid var(--orange); outline-offset: 3px; }
-
 /* toolkit lock */
 .tool .k b, .book > span, .tool .open{ display: inline-flex; align-items: center; gap: 6px; }
 .lk{ width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -604,7 +717,7 @@ html.ck-locked .tool .open, html.ck-locked .book > span{ color: var(--ink); }
 <div class="vp" style="width: 100%; font-family: 'Instrument Sans', system-ui, sans-serif; color: #141414; background: #F7F6F2">
 
 
-<div class="nav"><div class="bar"><a class="logo" href="/">coach kris<b>.</b></a><nav aria-label="Main"><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html" aria-current="page">For coaches</a><a href="/blog.html">Blog</a></nav><a class="btn" href="/">Let's chat</a><button class="bar-dots" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="bar-menu"><a href="/" data-n="01">Home</a><a href="/about.html" data-n="02">About me</a><a href="/focus.html" data-n="03">My focus</a><a href="/coaches.html" data-n="04" aria-current="page">For coaches</a><a href="/blog.html" data-n="05">Blog</a><a href="/#book" class="bm-cta">Book a session</a></div></div>
+<div class="nav"><div class="bar"><a class="logo" href="/">coach kris<b>.</b></a><nav aria-label="Main"><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html" aria-current="page">For coaches</a><a href="/blog.html">Blog</a></nav><button class="bar-dots" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="bar-menu"><a href="/" data-n="01">Home</a><a href="/about.html" data-n="02">About me</a><a href="/focus.html" data-n="03">My focus</a><a href="/coaches.html" data-n="04" aria-current="page">For coaches</a><a href="/blog.html" data-n="05">Blog</a><a href="/#book" class="bm-cta">Book a session</a></div></div>
 
 <main>
 <section class="phero"><div class="wrap">
@@ -628,7 +741,7 @@ html.ck-locked .tool .open, html.ck-locked .book > span{ color: var(--ink); }
 <section class="tools"><div class="wrap">
   <div class="head"><div><p class="label">The toolkit</p><h2>Take them. They're yours.</h2></div>
     <div class="filters" role="group" aria-label="Show tools for"><button type="button" aria-pressed="true" data-f="all">All 9</button><button type="button" aria-pressed="false" data-f="Life">Life</button><button type="button" aria-pressed="false" data-f="Longevity">Longevity</button><button type="button" aria-pressed="false" data-f="Business">Business</button></div></div>
-  <div class="grid9" id="p-grid"><details class="tool" name="tools" data-k="Life" open=""><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Weekly planner</h3></summary><p>Routines, activities, daily metrics and a weekly reflection on one editable A4 sheet. Structure that survives the week between sessions.</p><a class="open" href="/coaches-toolkit.html#tk-planner"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Wheel of Life</h3></summary><p>The classic. Eight areas, one honest snapshot. My go-to first-session move: see the whole picture before touching any of it.</p><a class="open" href="/coaches-toolkit.html#tk-wheel-life"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Business"><summary><div class="k"><span>Business</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Wheel of Business</h3></summary><p>Same honest wheel, pointed at the business. Find the weak spoke, start there, stop guessing.</p><a class="open" href="/coaches-toolkit.html#tk-wheel-business"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Limiting Belief Rewrite</h3></summary><p>Catch the story, test it, rewrite it. A belief repeated long enough starts calling itself your identity.</p><a class="open" href="/coaches-toolkit.html#tk-belief"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Longevity"><summary><div class="k"><span>Longevity</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>BMI calculator</h3></summary><p>Quick health snapshot, metric or imperial. Numbers a client understands without the lecture that usually comes with them.</p><a class="open" href="/coaches-toolkit.html#tk-bmi"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Longevity"><summary><div class="k"><span>Longevity</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Sleep &amp; Recovery Score</h3></summary><p>Score sleep, recovery and habits honestly. Longevity coaching starts here more often than anywhere else.</p><a class="open" href="/coaches-toolkit.html#tk-sleep"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Business"><summary><div class="k"><span>Business</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Idea Blitz</h3></summary><p>Stuck between two options? Storm five moves for one goal, then keep the honest ones. Nothing you write is a promise.</p><a class="open" href="/coaches-toolkit.html#tk-blitz"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Goal Interrogation</h3></summary><p>21 questions your goal has to survive before you commit a minute to it. Bring a goal you keep dodging.</p><a class="open" href="/coaches-toolkit.html#tk-goal"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Business"><summary><div class="k"><span>Business</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Action Sheet</h3></summary><p>Turn a good session into dated, doable steps. If it needs more than three hours, it is a project: write the first step.</p><a class="open" href="/coaches-toolkit.html#tk-action"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details></div>
+  <div class="grid9" id="p-grid"><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Weekly planner</h3></summary><p>Routines, activities, daily metrics and a weekly reflection on one editable A4 sheet. Structure that survives the week between sessions.</p><a class="open" href="/coaches-toolkit.html#tk-planner"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Wheel of Life</h3></summary><p>The classic. Eight areas, one honest snapshot. My go-to first-session move: see the whole picture before touching any of it.</p><a class="open" href="/coaches-toolkit.html#tk-wheel-life"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Business"><summary><div class="k"><span>Business</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Wheel of Business</h3></summary><p>Same honest wheel, pointed at the business. Find the weak spoke, start there, stop guessing.</p><a class="open" href="/coaches-toolkit.html#tk-wheel-business"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Limiting Belief Rewrite</h3></summary><p>Catch the story, test it, rewrite it. A belief repeated long enough starts calling itself your identity.</p><a class="open" href="/coaches-toolkit.html#tk-belief"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Longevity"><summary><div class="k"><span>Longevity</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>BMI calculator</h3></summary><p>Quick health snapshot, metric or imperial. Numbers a client understands without the lecture that usually comes with them.</p><a class="open" href="/coaches-toolkit.html#tk-bmi"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Longevity"><summary><div class="k"><span>Longevity</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Sleep &amp; Recovery Score</h3></summary><p>Score sleep, recovery and habits honestly. Longevity coaching starts here more often than anywhere else.</p><a class="open" href="/coaches-toolkit.html#tk-sleep"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Business"><summary><div class="k"><span>Business</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Idea Blitz</h3></summary><p>Stuck between two options? Storm five moves for one goal, then keep the honest ones. Nothing you write is a promise.</p><a class="open" href="/coaches-toolkit.html#tk-blitz"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Life"><summary><div class="k"><span>Life</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Goal Interrogation</h3></summary><p>21 questions your goal has to survive before you commit a minute to it. Bring a goal you keep dodging.</p><a class="open" href="/coaches-toolkit.html#tk-goal"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details><details class="tool" name="tools" data-k="Business"><summary><div class="k"><span>Business</span><b><i class="lf">Free</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</i></b></div><h3>Action Sheet</h3></summary><p>Turn a good session into dated, doable steps. If it needs more than three hours, it is a project: write the first step.</p><a class="open" href="/coaches-toolkit.html#tk-action"><i class="lf">Open the tool</i><i class="ll"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Sign up above to open</i></a></details></div>
 </div></section>
 
 <section class="print"><div class="wrap">
