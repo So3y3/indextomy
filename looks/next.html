@@ -18,10 +18,10 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); 
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
-h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04em; line-height: .98; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; text-wrap: balance; }
 .label { font: 600 15px/1.2 var(--body); color: var(--deep); display: flex; align-items: center; gap: 10px; }
 .label::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--orange); }
-.swoosh { display: inline-block; background: var(--orange); color: #fff; padding: .02em .2em .1em; border-radius: .18em; rotate: -2.5deg; }
+.swoosh { display: inline-block; background: var(--orange); color: #fff; padding: .04em .22em .12em; border-radius: .18em; rotate: -2deg; line-height: 1.1; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 60px; padding: 0 32px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 10px 30px rgba(255,107,0,.28); transition: translate .18s ease, background-color .18s ease, box-shadow .18s ease; }
 .btn:hover { background: var(--deep); translate: 0 -2px; box-shadow: 0 14px 34px rgba(204,85,0,.3); }
 .btn:active { translate: 0 1px; }
@@ -52,7 +52,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(20px, 4vw, 56px); align-items: center; min-height: min(860px, calc(100svh - 74px)); padding-block: 28px 40px; }
 .hero h1 { font-size: clamp(46px, 6.2vw, 94px); margin-top: 22px; }
 .hero h1 .swoosh { white-space: nowrap; }
-.hero h1 .swoosh { margin-top: .1em; }
+.hero h1 .swoosh { margin-top: .16em; }
 .hero .lede { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); max-width: 30em; color: #3a3835; }
 .hero .lede u { text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .hero .cta { margin-top: 32px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
@@ -92,8 +92,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 <style>
 .hear { background: var(--ink); color: #fff; padding-block: clamp(80px, 12vw, 160px); }
 .hear .label { color: var(--orange); }
-.hear .q { font: 800 clamp(38px, 5.8vw, 84px)/1.02 var(--display); letter-spacing: -.04em; margin-top: 24px; max-width: 17ch; }
-.hear .q mark { background: var(--orange); color: var(--ink); padding: 0 .12em; border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hear .q { font: 800 clamp(36px, 5.2vw, 76px)/1.22 var(--display); letter-spacing: -.03em; margin-top: 24px; max-width: 17ch; }
+.hear .q mark { background: var(--orange); color: var(--ink); padding: 0 .1em .02em; border-radius: .12em; line-height: 1.22; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .hear .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.18); }
 .hear .cols p { color: rgba(255,255,255,.72); font-size: 18px; }
 .hear .cols p:last-child { color: #fff; font-weight: 600; border-left: 3px solid var(--orange); padding-left: 20px; }
@@ -111,9 +111,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 56px; }
 .step { background: #fff; border: 1px solid var(--line); border-radius: 32px; padding: clamp(24px, 3vw, 36px); position: relative; overflow: hidden; transition: translate .25s ease, box-shadow .25s ease; }
 .step:hover { translate: 0 -6px; box-shadow: 0 24px 50px rgba(20,20,20,.08); }
-.step .big { font: 800 clamp(110px, 12vw, 170px)/.8 var(--display); color: var(--orange); letter-spacing: -.06em; }
+.step .big { font: 800 clamp(96px, 11vw, 150px)/.9 var(--display); color: var(--orange); letter-spacing: -.06em; }
 .step:nth-child(2) .big { color: var(--ink); } .step:nth-child(3) .big { color: var(--blue); }
-.step h3 { font-size: 30px; margin: 22px 0 6px; }
+.step h3 { font-size: 30px; line-height: 1.1; margin: 22px 0 8px; }
 .step .k { font-weight: 700; margin-bottom: 8px; }
 .step p { color: var(--muted); }
 @media (max-width: 880px) { .steps { grid-template-columns: minmax(0, 1fr); } }
@@ -133,8 +133,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 .promise::after { content: ""; position: absolute; width: 60vw; aspect-ratio: 1; border-radius: 50%; right: -18vw; top: -20vw; background: rgba(255,235,214,.12); }
 .promise .wrap { position: relative; z-index: 1; }
 .promise .label { color: #fff; } .promise .label::before { background: #fff; }
-.promise p.big { font: 800 clamp(40px, 6.4vw, 96px)/1.02 var(--display); letter-spacing: -.045em; margin-top: 24px; max-width: 18ch; }
-.promise p.big span { background: #fff; color: var(--orange); padding: 0 .14em; border-radius: .14em; }
+.promise p.big { font: 800 clamp(36px, 5.6vw, 84px)/1.2 var(--display); letter-spacing: -.03em; margin-top: 24px; max-width: 18ch; }
+.promise p.big span { background: #fff; color: var(--orange); padding: 0 .12em .02em; border-radius: .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 </style>
 <section class="promise"><div class="wrap"><p class="label">My promise</p><p class="big rise">When fear gets loud and comfort gets persuasive, I'll make sure your goals get <span>louder.</span></p></div></section>
 
@@ -149,7 +149,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 .moments { border-top: 1px solid var(--line); }
 .moments > div { padding: 28px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; }
 .moments span { width: 48px; height: 48px; border-radius: 50%; background: var(--peach); color: var(--deep); display: grid; place-items: center; font: 800 20px/1 var(--display); }
-.moments h3 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 8px; }
+.moments h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; margin-bottom: 8px; }
 .moments p { color: var(--muted); }
 .proud .more { display: inline-flex; margin-top: 28px; font-weight: 700; color: var(--deep); }
 @media (max-width: 880px) { .proud .grid { grid-template-columns: minmax(0, 1fr); } }
@@ -187,8 +187,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 <style>
 .book { padding-block: clamp(80px, 11vw, 150px); }
 .book .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-.price { font: 800 clamp(110px, 15vw, 210px)/.82 var(--display); letter-spacing: -.06em; color: var(--orange); margin: 18px 0 12px; }
-.price small { font-size: .2em; color: var(--ink); letter-spacing: -.02em; }
+.price { font: 800 clamp(96px, 13vw, 190px)/.95 var(--display); letter-spacing: -.06em; color: var(--orange); margin: 18px 0 12px; }
+.price small { font-size: .2em; line-height: 1; color: var(--ink); letter-spacing: -.02em; vertical-align: baseline; }
 .book .intro p { color: var(--muted); max-width: 28em; }
 .next { list-style: none; margin-top: 36px; border-top: 1px solid var(--line); }
 .next li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -230,7 +230,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 .vyf small { display: block; margin-top: 12px; color: rgba(255,255,255,.5); font-size: 13px; }
 @media (max-width: 760px) { .vyf .card { grid-template-columns: minmax(0, 1fr); } }
 .last { padding-block: clamp(60px, 9vw, 120px); text-align: center; }
-.last h2 { font-size: clamp(54px, 8vw, 124px); text-wrap: balance; }
+.last h2 { font-size: clamp(48px, 7.4vw, 116px); line-height: 1.18; }
 .last h2 span { color: var(--orange); }
 .last p { font: 700 clamp(18px, 2vw, 24px)/1.3 var(--display); margin: 18px 0 32px; }
 footer { border-top: 1px solid var(--line); padding: 32px 0 110px; font-size: 14px; color: var(--muted); }
