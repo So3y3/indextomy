@@ -387,13 +387,13 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vp .btn.dark{background:var(--ink)}
 .vp a:focus-visible, .vp summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.vp .marq{animation:none!important}
-.vp .marq .dup{display:none}
+
 .vp .tick>div{animation:none!important}
 .vp .stk{animation:none!important}}
-.vp .swipe{overflow-x:auto;padding:4px 20px 20px;scrollbar-width:none;touch-action:pan-x pan-y}
+.vp .swipe{overflow-x:auto;padding:4px 20px 20px;scrollbar-width:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain}
 .vp .swipe::-webkit-scrollbar{display:none}
-.vp .marq{display:flex;width:max-content;animation:ages 48s linear infinite}
-.vp .marq>article{flex:0 0 auto;width:min(335px,86vw);margin-right:12px}
+.vp .marq{display:flex;width:max-content}
+.vp .marq>article{flex:0 0 auto;width:min(335px,86vw);margin-right:12px;scroll-snap-align:start}
 .vp .swipe:hover .marq, .vp .swipe:active .marq, .vp .swipe:focus-within .marq{animation-play-state:paused}
 .vp details summary{list-style:none;cursor:pointer}
 .vp details summary::-webkit-details-marker{display:none}
@@ -700,6 +700,21 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
     <p style="margin-top: 14px; font: 600 14px/1 var(--body); color: #6E6A63">Swipe through the three ages</p>
   </div>
   <div class="swipe" style="margin-top: 20px" ontouchstart=""><div class="marq">
+    <article class="dup" aria-hidden="true" style="background: #fff; border: 1px solid #EAE7E0; border-radius: 28px; padding: 22px; display: block">
+      <span style="float: right; margin: 0 0 6px 14px; font: 800 120px/.85 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px #FF6B00">8</span>
+      <h3 style="font-size: 26px">Eight</h3>
+      <p style="margin-top: 10px; font-size: 16px; color: #3a3835">I lost my sister in a road accident. She went out for just one more ride around town, and I waited for her to come back. Minutes turned into hours, until a stranger on a bicycle told me to call my parents quickly, because a red four-wheeler had crashed. For years after, waiting brought real anxiety. I couldn't go out in the evening, or even say "just one more" to my parents. I quickly realised I had to be the child who distracted my parents and helped them process what had happened, by pushing their boundaries and drawing them out of their dark places. It was no job for someone so young, but my happiness needed me to fight for that freedom.</p>
+    </article>
+    <article class="dup" aria-hidden="true" style="background: #141414; color: #fff; border-radius: 28px; padding: 22px; display: block">
+      <span style="float: right; margin: 0 0 6px 14px; font: 800 120px/.85 var(--display); letter-spacing: -.06em; color: #FF6B00">15</span>
+      <h3 style="font-size: 26px">Fifteen</h3>
+      <p style="margin-top: 10px; font-size: 16px; color: rgba(255,255,255,.8)">I broke my back in two places. Then came months stuck in a hospital bed, unable to move, and having to accept help from others with everything from eating to washing. Learning to walk again was "a lot of fun": after months in that place, three steps felt like a marathon. Never mind the year that followed, with my body held in a corset and unable to sit. I stood at the back in classes, in restaurants, even at the cinema. It makes me really appreciate every step nowadays.</p>
+    </article>
+    <article class="dup" aria-hidden="true" style="background: #FF6B00; color: #fff; border-radius: 28px; padding: 22px; display: block">
+      <span style="float: right; margin: 0 0 6px 14px; font: 800 120px/.85 var(--display); letter-spacing: -.06em; color: #fff">20</span>
+      <h3 style="font-size: 26px">Twenty</h3>
+      <p style="margin-top: 10px; font-size: 16px">Quicker than I could have imagined, I lost both of my parents within about a year. In the middle of a full COVID lockdown I returned to Slovakia, where I was born, to look after my father's fun farm: 160 animals of all sizes and no food prepared for them. We lost some, because I didn't know what I was doing. While my dad was dying, I was fighting in court to become guardian to my 13-year-old brother, with months of no income. It was one of the hardest winters of my life. Selling everything and moving back to Northern Ireland with my brother felt like heaven. I never thought I'd be raising a teenager so young. But there I was.</p>
+    </article>
     <article style="background: #fff; border: 1px solid #EAE7E0; border-radius: 28px; padding: 22px; display: block">
       <span style="float: right; margin: 0 0 6px 14px; font: 800 120px/.85 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px #FF6B00">8</span>
       <h3 style="font-size: 26px">Eight</h3>
@@ -730,6 +745,7 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
       <h3 style="font-size: 26px">Twenty</h3>
       <p style="margin-top: 10px; font-size: 16px">Quicker than I could have imagined, I lost both of my parents within about a year. In the middle of a full COVID lockdown I returned to Slovakia, where I was born, to look after my father's fun farm: 160 animals of all sizes and no food prepared for them. We lost some, because I didn't know what I was doing. While my dad was dying, I was fighting in court to become guardian to my 13-year-old brother, with months of no income. It was one of the hardest winters of my life. Selling everything and moving back to Northern Ireland with my brother felt like heaven. I never thought I'd be raising a teenager so young. But there I was.</p>
     </article>
+  
     </div>
   </div>
   <p class="pad" style="font: 800 24px/1.25 var(--display); letter-spacing: -.02em; margin-top: 12px">Those years taught me I could survive almost anything. <span style="color: #CC5500">What they also taught me was that we don't have to face things alone.</span></p>
@@ -877,5 +893,18 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 })();
 </script>
 
+<script>
+/* Three ages: swipe either way, loops 20 back to 8 */
+(function(){
+  document.querySelectorAll('.vp .swipe').forEach(function(el){
+    function setW(){ var c=el.querySelectorAll('.marq > article'); if(c.length<9||!c[3].offsetWidth) return 0; return c[6].offsetLeft-c[3].offsetLeft; }
+    function jump(to){ el.style.scrollSnapType='none'; el.scrollLeft=to; requestAnimationFrame(function(){ el.style.scrollSnapType=''; }); }
+    function start(){ var w=setW(); if(w) jump(w); }
+    var t; el.addEventListener('scroll', function(){ clearTimeout(t); t=setTimeout(function(){ var w=setW(); if(!w) return;
+      if(el.scrollLeft < w*0.5) jump(el.scrollLeft+w); else if(el.scrollLeft >= w*1.5) jump(el.scrollLeft-w); }, 140); }, {passive:true});
+    start(); window.addEventListener('load', start); window.addEventListener('resize', start);
+  });
+})();
+</script>
 </body>
 </html>
