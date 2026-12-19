@@ -19,381 +19,213 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Fredoka:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Fredoka:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
-
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="e3a3b8f7-3dc7-42db-86e7-c93776b620da"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e12bbda074842acab401e851dbc5ee7"}'></script><!-- End Cloudflare Web Analytics -->
 
   <style>
-  :root{
-    --paper:#F7F6F2;
-    --card:#FFFFFF;
-    --ink:#141414;
-    --pop:#FF6B00;
-    --pop-soft:#FFEBD6;
-    --pop-deep:#CC5500;
-    --blue:#0038FF;
-    --blue-soft:#E8EDFF;
-    --soft:#6E6A63;
-    --line:#EAE7E0;
-    --night:#141414;
-    --night-2:#1E1E1E;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    font-family:'Instrument Sans',system-ui,sans-serif; color:var(--ink);
-    background:var(--paper); min-height:100vh; line-height:1.5;
-    padding:max(18px, env(safe-area-inset-top)) 0 max(28px, env(safe-area-inset-bottom));
-  }
-  a{color:inherit; text-decoration:none;}
-  button,input,textarea{font-family:inherit;}
-  .disp{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.01em;}
+:root { --paper: #F7F6F2; --ink: #141414; --orange: #FF6B00; --deep: #CC5500; --peach: #FFEBD6; --blue: #0038FF; --muted: #6E6A63; --line: #EAE7E0; --pad: clamp(18px, 4.5vw, 56px); --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Instrument Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.4vw, 96px); }
+h2 { font-size: clamp(36px, 5vw, 72px); }
+.label { font: 600 15px/1.2 var(--body); color: var(--deep); display: flex; align-items: center; gap: 10px; }
+.swoosh { display: inline-block; background: var(--orange); color: #fff; padding: .04em .22em .12em; border-radius: .18em; rotate: -2deg; line-height: 1.16; white-space: nowrap; margin-top: .14em; }
+@media (max-width: 700px) { .swoosh { white-space: normal; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; padding: 0 30px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 6px 16px rgba(20,20,20,.12); transition: translate .18s ease, background-color .18s ease; }
+.btn:hover { background: var(--deep); translate: 0 -2px; }
+.btn:active { translate: 0 1px; }
+.btn--ink { background: var(--ink); box-shadow: none; }
+.btn--ink:hover { background: #2a2a2a; }
+.btn--line { background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
+.btn--line:hover { background: var(--ink); color: #fff; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.tag { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 600 14px/1 var(--body); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-  /* the phone-style column */
-  .phone{
-    max-width:460px; margin:0 auto; background:var(--night); color:#F7F6F2;
-    border-radius:34px; padding:16px 14px 20px; position:relative;
-    box-shadow:0 30px 70px rgba(20,20,20,.22);
-  }
-  @media(max-width:500px){
-    body{padding-top:0; padding-bottom:0; background:var(--night);}
-    .phone{border-radius:0 0 30px 30px; box-shadow:none; padding-top:max(16px, env(safe-area-inset-top));}
-  }
+.logo { font: 800 21px/1 var(--display); letter-spacing: -.04em; text-decoration: none; }
+.logo b { color: var(--orange); }
 
-  /* hero block (as the reference: name + title left, photo right) */
-  .hero{
-    background:var(--hero-bg); color:var(--ink); border-radius:24px; padding:14px 14px 16px 18px;
-    display:grid; grid-template-columns:1fr 112px; grid-template-areas:"mark photo" "name photo" "role photo"; column-gap:14px; align-items:end;
-    position:relative; overflow:hidden;
-  }
-  :root{--hero-bg:#FFEBD6;}
-  .mark{grid-area:mark; align-self:start; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:.8rem; color:var(--ink); opacity:.85; margin-bottom:8px;}
-  .mark b{color:var(--pop);}
-  .hero h1{grid-area:name; font-size:1.55rem; line-height:1.05; margin-bottom:7px;}
-  .hero .role{grid-area:role; font-size:.8rem; line-height:1.4; color:#4a4a58; max-width:24ch; align-self:start;}
-  .hero .photo{grid-area:photo; align-self:stretch; width:112px; height:100%; min-height:128px; border-radius:18px; object-fit:cover; object-position:50% 18%; display:block; box-shadow:0 8px 20px rgba(20,20,20,.16);}
+body { background: var(--paper); }
+.page { max-width: 520px; margin: 0 auto; padding: 22px 16px 110px; display: grid; gap: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 0; }
+.top a.full { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--deep); }
 
-  /* wide pill rows */
-  .row{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    background:#fff; color:var(--ink); border-radius:20px; padding:12px 12px 12px 18px; margin-top:10px;
-    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
-  }
-  .row:hover{transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,.35);}
-  .row .t{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.02rem; line-height:1.15;}
-  .row .s{display:block; font-family:'Instrument Sans',sans-serif; font-weight:500; font-size:.74rem; color:var(--soft); margin-top:2px;}
-  .pill{
-    display:inline-flex; align-items:center; gap:7px; background:var(--ink); color:#fff; border-radius:999px;
-    font-size:.78rem; font-weight:600; padding:8px 14px; white-space:nowrap; transition:background .2s;
-  }
-  .row:hover .pill{background:var(--pop);}
-  .row.free{position:relative; overflow:visible;}
-  .free-stk{
-    position:absolute; right:-8px; top:-10px; z-index:2;
-    background:var(--pop); color:#fff; font-family:'Bricolage Grotesque',sans-serif; font-weight:800;
-    font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 11px; border-radius:8px;
-    transform:rotate(6deg); box-shadow:0 5px 12px rgba(0,0,0,.3);
-  }
-  .pill svg{width:14px; height:14px;}
+/* who */
+.me { text-align: center; padding: 8px 0 6px; }
+.ball { width: 168px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; overflow: hidden; position: relative; background: radial-gradient(circle at 35% 28%, #FF9A4D, var(--orange) 52%, var(--deep)); box-shadow: 0 18px 40px rgba(20,20,20,.14); }
+.ball img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 80%; }
+.me h1 { font-size: 34px; margin-top: 16px; }
+.me p { color: var(--muted); margin-top: 4px; }
+.me .badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.me .badges span { height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); display: inline-flex; align-items: center; font: 600 13px/1 var(--body); }
 
-  .sec{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.05rem; margin:22px 4px 10px; display:flex; align-items:center; gap:9px;}
-  .sec::before{content:""; width:20px; height:3px; border-radius:2px; background:var(--pop);}
-  .sec.blue::before{background:#6F8BFF;}
+/* link cards */
+.card { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 24px; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: translate .2s ease, border-color .2s ease; }
+.card:hover { translate: 0 -3px; border-color: var(--orange); }
+.card .t { flex: 1; }
+.card b { display: block; font: 800 20px/1.2 var(--display); letter-spacing: -.02em; }
+.card small { color: var(--muted); font-size: 14px; }
+.card .go { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px/40px var(--body); }
+.card.book { background: var(--orange); border-color: var(--orange); color: #fff; padding: 22px; }
+.card.book b { font-size: 26px; }
+.card.book small { color: rgba(255,255,255,.88); }
+.card.book .go { background: #fff; color: var(--ink); }
+.card.vyf { background: var(--ink); border-color: var(--ink); color: #fff; }
+.card.vyf small { color: rgba(255,255,255,.7); }
+.card.vyf img { width: 58px; border-radius: 6px; rotate: -4deg; }
+.card.vyf .go { background: var(--orange); color: #fff; }
+.card .free { display: inline-block; font: 800 11px/1 var(--body); padding: 5px 8px; border-radius: 999px; background: var(--orange); color: #fff; margin-bottom: 6px; }
+h2 { font-size: 22px; margin: 18px 4px 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 150px; padding: 18px; border-radius: 24px; text-decoration: none; transition: translate .2s ease; }
+.tile:hover { translate: 0 -3px; }
+.tile small { font-weight: 700; font-size: 12px; opacity: .8; }
+.tile b { display: block; font: 800 20px/1.18 var(--display); letter-spacing: -.02em; margin-top: 6px; }
+.tile span { font-size: 13px; }
+.tile.a { background: var(--peach); }
+.tile.b { background: #fff; border: 1px solid var(--line); }
 
-  /* fresh drops: two-up tiles */
-  .drops{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .tile{
-    border-radius:22px; padding:12px; display:flex; flex-direction:column; gap:10px; min-height:196px;
-    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; color:var(--ink);
-  }
-  .tile:hover{transform:translateY(-4px) rotate(-.6deg); box-shadow:0 14px 30px rgba(0,0,0,.4);}
-  .tile.o{background:var(--pop);}
-  .tile.b{background:#3D63FF; color:#fff;}
-  .shot{
-    background:#fff; border-radius:12px; padding:10px 10px 9px; color:var(--ink); box-shadow:0 8px 18px rgba(0,0,0,.22);
-    transform:rotate(-1.6deg); flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:8px;
-  }
-  .tile.b .shot{transform:rotate(1.4deg);}
-  .shot .k{font-size:.56rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pop-deep);}
-  .tile.b .shot .k{color:var(--blue);}
-  .shot .h{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:.98rem; line-height:1.08;}
-  .shot svg{display:block; width:100%; height:46px;}
-  .tile .cap{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:.86rem; line-height:1.15;}
-  .tile .cap small{display:block; font-family:'Instrument Sans',sans-serif; font-weight:500; font-size:.7rem; opacity:.82; margin-top:2px;}
+/* say hi */
+.hi { padding: 20px; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+.hi b { font: 800 22px/1.2 var(--display); letter-spacing: -.02em; }
+.hi p { color: var(--muted); margin: 2px 0 14px; font-size: 15px; }
+.hi textarea, .hi input { width: 100%; font: inherit; font-size: 16px; border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+.hi .btn { width: 100%; height: 52px; }
+.hi small { display: block; text-align: center; color: var(--muted); margin-top: 10px; font-size: 13px; }
 
-  /* mini form */
-  .mini{background:#fff; color:var(--ink); border-radius:24px; padding:16px 16px 14px;}
-  .mini .mh{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.2rem; line-height:1.1;}
-  .mini .mh span{background:var(--pop); color:#fff; padding:0 8px; border-radius:8px; display:inline-block; transform:rotate(-1.4deg);}
-  .mini .ms{font-size:.8rem; color:var(--soft); margin:6px 0 12px;}
-  .mini form{display:grid; gap:8px;}
-  .mini input[type=text], .mini input[type=email], .mini textarea{
-    width:100%; font-size:16px; padding:11px 14px; border:1.5px solid var(--line); border-radius:14px; background:#FBFAF7; color:var(--ink);
-    outline:none; transition:border-color .2s, box-shadow .2s;
-  }
-  .mini textarea{resize:none; min-height:74px;}
-  .mini input:focus, .mini textarea:focus{border-color:var(--pop); box-shadow:0 0 0 3px rgba(255,107,0,.15);}
-  .mini .err{border-color:#d33 !important;}
-  .mini .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
-  .send{
-    display:flex; align-items:center; justify-content:center; gap:8px; background:var(--pop); color:#fff; border:none; border-radius:999px;
-    font-size:.92rem; font-weight:600; padding:13px 20px; cursor:pointer; box-shadow:0 8px 20px rgba(255,77,0,.28);
-    transition:transform .2s, box-shadow .2s, background .2s;
-  }
-  .send:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(255,77,0,.38);}
-  .send[disabled]{opacity:.65; cursor:default; transform:none;}
-  .ok{display:none; text-align:left; padding:6px 2px 4px;}
-  .ok b{font-family:'Bricolage Grotesque',sans-serif; font-size:1.2rem; display:block; margin-bottom:4px;}
-  .ok span{font-size:.86rem; color:var(--soft);}
-  .mini .fine{font-size:.7rem; color:var(--soft); margin-top:10px; text-align:right;}
-  .mini .fine a{color:var(--pop-deep); font-weight:600;}
+/* tools list */
+.list { border-radius: 24px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; text-decoration: none; }
+.list a + a { border-top: 1px solid var(--line); }
+.list a:hover { background: var(--peach); }
+.list b { font-weight: 700; }
+.list span { color: var(--muted); font-size: 14px; text-align: right; }
+.list a.all { background: var(--ink); color: #fff; }
+.list a.all span { color: var(--orange); font-weight: 700; }
 
-  /* tools list: compact 2-col pills */
-  .tools{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  .tool{
-    background:var(--night-2); border:1.5px solid rgba(255,255,255,.08); border-radius:18px; padding:12px 13px;
-    display:flex; flex-direction:column; gap:3px; min-height:70px; justify-content:center;
-    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, background .25s;
-  }
-  .tool:hover{transform:translateY(-3px); border-color:var(--pop); background:#262626;}
-  .tool .n{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:.92rem; line-height:1.1;}
-  .tool .d{font-size:.7rem; color:#B5B1A8; line-height:1.3;}
-  .tool.wide{grid-column:1 / -1; background:var(--blue); border-color:transparent; flex-direction:row; align-items:center; justify-content:space-between; min-height:0;}
-  .tool.wide:hover{background:#1F4BFF; border-color:transparent;}
-  .tool.wide .d{color:#DCE3FF;}
+.wee { display: block; padding: 22px; border-radius: 24px; background: var(--blue); color: #fff; text-decoration: none; }
+.wee small { font-weight: 700; opacity: .8; font-size: 13px; }
+.wee b { display: block; font: 800 28px/1.1 var(--display); letter-spacing: -.03em; margin: 4px 0 8px; }
+.wee p { opacity: .9; font-size: 15px; }
+.wee .code { background: #fff; color: var(--blue); font-weight: 800; padding: 1px 6px; border-radius: 5px; }
+.wee .go { display: inline-block; margin-top: 14px; font-weight: 700; }
 
-  /* blog row */
-  .post{
-    display:flex; align-items:center; gap:12px; background:var(--night-2); border:1.5px solid rgba(255,255,255,.08); border-radius:18px; padding:12px 14px; margin-top:8px;
-    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s;
-  }
-  .post:hover{transform:translateY(-3px); border-color:var(--pop);}
-  .post .pd{font-size:.64rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--pop);}
-  .post .pt{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:.95rem; line-height:1.15;}
-  .post .go{margin-left:auto; flex:none; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center; transition:background .2s, color .2s;}
-  .post:hover .go{background:var(--pop); color:#fff;}
-  .post .go svg{width:14px; height:14px;}
-
-  /* Wee Sites: orange box (For coaches style) with the wee sites look inside */
-  .ws{
-    display:flex; flex-direction:column; gap:10px; margin-top:10px; padding:12px;
-    background:var(--pop); border-radius:22px; color:#fff;
-    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-  }
-  .ws:hover{transform:translateY(-4px) rotate(-.6deg); box-shadow:0 14px 30px rgba(0,0,0,.4);}
-  .ws-shot{
-    background:#FFF9EC; color:#18214A; border-radius:12px; padding:14px 14px 13px;
-    transform:rotate(-1.6deg); box-shadow:0 8px 18px rgba(0,0,0,.22); flex:1;
-    display:flex; flex-direction:column; gap:8px;
-  }
-  .ws-k{font-size:.56rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pop-deep);}
-  .ws-logo{display:flex; align-items:center; gap:8px; font-family:'Fredoka','Instrument Sans',sans-serif; font-weight:700; font-size:1.25rem; color:#18214A;}
-  .ws-logo i{width:.78em; height:.78em; background:#FF9D7E; border-radius:50%; display:inline-block; flex:none;}
-  .ws-h{font-family:'Fredoka','Instrument Sans',sans-serif; font-weight:700; font-size:1.05rem; line-height:1.15; color:#18214A;}
-  .ws-p{font-family:'Instrument Sans',sans-serif; font-size:.8rem; line-height:1.5; color:#3b4366;}
-  .ws-p b{background:#F7FF72; color:#18214A; padding:0 5px; border-radius:6px; white-space:nowrap;}
-  .ws-cap{display:flex; justify-content:flex-end; padding:0 4px 2px;}
-  .ws-btn{
-    display:inline-flex; align-items:center; gap:7px; background:#fff; color:#18214A;
-    font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:.78rem; line-height:1;
-    padding:10px 16px; border-radius:999px; transition:background .2s, color .2s;
-  }
-  .ws:hover .ws-btn{background:#18214A; color:#fff;}
-
-  /* socials */
-  .socials{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
-  .soc{
-    flex:1 1 calc(50% - 8px); display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--night-2);
-    border:1.5px solid rgba(255,255,255,.08); border-radius:16px; padding:11px 14px; font-weight:600; font-size:.84rem;
-    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s;
-  }
-  .soc:hover{transform:translateY(-3px); border-color:var(--pop);}
-  .soc svg{width:14px; height:14px; opacity:.7;}
-
-  .foot{text-align:center; font-size:.7rem; color:#8D897F; margin:22px 0 4px;}
-  .foot b{color:#F7F6F2; font-family:'Bricolage Grotesque',sans-serif; font-size:.9rem;}
-  .foot b i{color:var(--pop); font-style:normal;}
-  .foot a{color:#B5B1A8; text-decoration:underline; text-underline-offset:2px;}
-  .foot a:hover{color:var(--pop);}
-
-  a:focus-visible, button:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
-  @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
-  </style>
+.find { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.find a { height: 54px; border-radius: 18px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; text-decoration: none; }
+.find a:hover { border-color: var(--ink); }
+.find a:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
+.foot a { color: var(--muted); }
+.hi .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.hi .err { border-color: #c22; }
+.hi .ok { display: none; }
+.hi #miniErr { color: #c22; text-align: center; margin-top: 10px; font-size: 14px; }
+.posts { display: grid; gap: 10px; }
+.card .d { display: block; font: 600 13px/1.3 var(--body); color: var(--deep); margin-bottom: 4px; }
+</style>
 </head>
 <body>
+<main class="page">
+  <div class="top"><a class="logo" href="/">coach kris<b>.</b></a><a class="full" href="/">Full website</a></div>
 
-<main class="phone">
-
-  <header class="hero">
-    <div class="mark">coach kris<b>.</b></div>
-    <img class="photo" src="/kristian.jpg" alt="Kristian Sokol, certified coach" width="112" height="128">
-    <h1 class="disp">Kristian Sokol</h1>
-    <p class="role">Certified life, longevity and business coach.</p>
-  </header>
-
-  <a class="row" href="/#book">
-    <span class="t">Book a session<span class="s">Your first discovery call is free</span></span>
-    <span class="pill">Schedule
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-    </span>
-  </a>
-
-  <a class="row free" href="https://www.coachkris.co.uk/#workbook" rel="noopener">
-    <span class="free-stk">Free</span>
-    <span class="t">Free workbook<span class="s">The Voice You Feed, 22 pages</span></span>
-    <span class="pill">Grab it
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5"/><path d="M4 19h16"/></svg>
-    </span>
-  </a>
-
-  <h2 class="sec">Fresh drops</h2>
-  <div class="drops">
-    <a class="tile o" href="/coaches.html">
-      <div class="shot">
-        <span class="k">Free toolkit</span>
-        <span class="h">Wheels, scores and planners</span>
-        <svg viewBox="0 0 120 46" aria-hidden="true"><g fill="none" stroke="#FF6B00" stroke-width="3" stroke-linecap="round"><path d="M6 36 L26 22 L46 30 L68 10 L90 24 L114 8"/></g><g fill="#141414"><circle cx="26" cy="22" r="3"/><circle cx="68" cy="10" r="3"/><circle cx="114" cy="8" r="3"/></g></svg>
-      </div>
-      <div class="cap">For coaches<small>Nine tools. One quick signup.</small></div>
-    </a>
-    <a class="tile b" href="/about.html">
-      <div class="shot">
-        <span class="k">The story</span>
-        <span class="h">Yachts, Ireland, ADHD, coaching</span>
-        <svg viewBox="0 0 120 46" aria-hidden="true"><g fill="none" stroke="#0038FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"><path d="M60 2 L60 44"/></g><g fill="#141414"><circle cx="60" cy="8" r="4"/></g><g fill="#0038FF"><rect x="14" y="18" width="38" height="9" rx="4.5"/><rect x="68" y="30" width="38" height="9" rx="4.5"/></g></svg>
-      </div>
-      <div class="cap">About me<small>How I got here, honestly.</small></div>
-    </a>
-  </div>
-
-  <h2 class="sec" id="msg">Say hi</h2>
-  <section class="mini">
-    <div id="miniWrap">
-      <p class="mh">Got a question? <span>Ask me.</span></p>
-      <p class="ms">Two lines is plenty. I reply within a day.</p>
-      <form id="miniForm" novalidate>
-        <input type="text" id="mName" name="name" placeholder="Your name" autocomplete="name" required>
-        <input type="email" id="mEmail" name="email" placeholder="Your email" autocomplete="email" required>
-        <textarea id="mMsg" name="message" placeholder="What's on your mind?" required></textarea>
-        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="send" id="mBtn">Send it <span aria-hidden="true">&rarr;</span></button>
-      </form>
-      <p class="fine">Private, never shared. <a href="/legal.html">Privacy bit</a>.</p>
-    </div>
-    <div class="ok" id="miniOk" role="status"><b>Got it. Thank you.</b><span>I'll come back to you within a day.</span></div>
+  <section class="me">
+    <div class="ball"><img src="/kris-cut.webp" alt="Kristian Sokol, certified coach" width="900" height="1200"></div>
+    <h1>Kristian Sokol</h1>
+    <p>Certified life, longevity and business coach.</p>
+    <div class="badges"><span>Certified coach</span><span>Longevity top 17</span><span>ADHD-aware</span></div>
   </section>
 
-  <h2 class="sec blue">Free tools</h2>
-  <div class="tools">
-    <a class="tool" href="/coaches.html"><span class="n">Wheel of Life</span><span class="d">Where life actually sits</span></a>
-    <a class="tool" href="/coaches.html"><span class="n">Wheel of Business</span><span class="d">Where the business stalls</span></a>
-    <a class="tool" href="/coaches.html"><span class="n">Belief Rewrite</span><span class="d">Flip a stuck story</span></a>
-    <a class="tool" href="/coaches.html"><span class="n">Weekly Planner</span><span class="d">One A4 sheet</span></a>
-    <a class="tool wide" href="/coaches.html"><span><span class="n">All nine tools and PDFs</span><br><span class="d">Free, one quick signup</span></span><span class="pill">Open</span></a>
+  <a class="card book" href="/#book"><div class="t"><b>Book a session</b><small>Your first discovery call is free</small></div><span class="go">Schedule</span></a>
+  <a class="card vyf" href="/#workbook"><img src="/vyf/vyf-cover-new.jpg" alt="" width="360" height="509"><div class="t"><span class="free">Free</span><b>Free workbook</b><small>The Voice You Feed, 22 pages</small></div><span class="go">Grab it</span></a>
+
+  <h2>Fresh drops</h2>
+  <div class="pair">
+    <a class="tile a" href="/coaches.html"><div><small>Free toolkit</small><b>For coaches</b></div><span>Nine tools. One quick signup.</span></a>
+    <a class="tile b" href="/about.html"><div><small>The story</small><b>About me</b></div><span>How I got here, honestly.</span></a>
   </div>
 
-  <h2 class="sec" id="blog">From the blog</h2>
-  <div id="posts">
-    <a class="post" href="/blog.html">
-      <span><span class="pd">Read the blog</span><br><span class="pt">Honest takes on habits, ADHD and change</span></span>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
+  <h2>Say hi</h2>
+  <section class="hi" id="msg"><div id="miniWrap"><b>Got a question? Ask me.</b><p>Two lines is plenty. I reply within a day.</p>
+    <form id="miniForm" novalidate>
+      <input type="text" id="mName" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+      <input type="email" id="mEmail" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
+      <textarea id="mMsg" name="message" rows="3" placeholder="What's on your mind?" required aria-label="Your message"></textarea>
+      <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="mBtn">Send it</button>
+    </form><small>Private, never shared. <a href="/legal.html">Privacy bit</a>.</small></div>
+    <div class="ok" id="miniOk" role="status"><b>Got it. Thank you.</b><p>I'll come back to you within a day.</p></div></section>
+
+  <h2>Free tools</h2>
+  <div class="list">
+    <a href="/coaches.html"><b>Wheel of Life</b><span>Where life actually sits</span></a>
+    <a href="/coaches.html"><b>Wheel of Business</b><span>Where the business stalls</span></a>
+    <a href="/coaches.html"><b>Belief Rewrite</b><span>Flip a stuck story</span></a>
+    <a href="/coaches.html"><b>Weekly Planner</b><span>One A4 sheet</span></a>
+    <a class="all" href="/coaches.html"><b>All nine tools and PDFs</b><span>Open</span></a>
   </div>
 
-  <a class="ws" href="https://www.weesites.co.uk" rel="noopener">
-    <div class="ws-shot">
-      <span class="ws-k">My other thing</span>
-      <span class="ws-logo"><i aria-hidden="true"></i>wee sites</span>
-      <p class="ws-h">Need a web that works?</p>
-      <p class="ws-p">Custom-coded sites for &pound;199, no monthly fees. Say <b>coach101</b> for 2 free coaching sessions.</p>
-    </div>
-    <div class="ws-cap"><span class="ws-btn">weesites.co.uk <span aria-hidden="true">&rarr;</span></span></div>
-  </a>
+  <h2>From the blog</h2>
+  <div id="posts" class="posts"><a class="card" href="/blog.html"><div class="t"><b>Read the blog</b><small>Honest takes on habits, ADHD and change</small></div><span class="go">Read</span></a></div>
 
-  <h2 class="sec">Find me</h2>
-  <div class="socials">
-    <a class="soc" href="https://www.instagram.com/kristian.sokol/" rel="noopener">Instagram
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    <a class="soc" href="https://app.coach.me/CoachKris" rel="noopener">Coach.me
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    <a class="soc" href="https://coachcompare.com/coach/16039-kristian-sokol" rel="noopener">CoachCompare
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    <a class="soc" href="/">Full website
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-  </div>
+  <a class="wee" href="https://www.weesites.co.uk"><small>My other thing</small><b>wee sites</b><p>Need a web that works? Custom-coded sites for £199, no monthly fees. Say <span class="code">coach101</span> for 2 free coaching sessions.</p><span class="go">weesites.co.uk</span></a>
 
-  <p class="foot"><b>coach kris<i>.</i></b><br>Life &middot; Longevity &middot; Business coaching<br><a href="/legal.html">Legal and privacy</a></p>
+  <h2>Find me</h2>
+  <div class="find"><a href="https://www.instagram.com/kristian.sokol/">Instagram</a><a href="https://app.coach.me/CoachKris">Coach.me</a><a href="https://coachcompare.com/coach/16039-kristian-sokol">CoachCompare</a><a href="/">Full website</a></div>
+
+  <p class="foot">coach kris. Life · Longevity · Business coaching<br><a href="/legal.html">Legal and privacy</a></p>
 </main>
-
 <script>
 (function(){
-  var ENDPOINT = 'https://api.web3forms.com/submit';
-  var form = document.getElementById('miniForm');
-  var wrap = document.getElementById('miniWrap');
-  var ok = document.getElementById('miniOk');
-  var btn = document.getElementById('mBtn');
+  var form = document.getElementById('miniForm'), wrap = document.getElementById('miniWrap'), ok = document.getElementById('miniOk'), btn = document.getElementById('mBtn');
   var started = Date.now();
-
   function bad(el, on){ el.classList.toggle('err', !!on); }
-
+  function show(){ wrap.style.display = 'none'; ok.style.display = 'block'; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var n = document.getElementById('mName'), m = document.getElementById('mEmail'), t = document.getElementById('mMsg');
-    var good = true;
-    bad(n, !n.value.trim()); if(!n.value.trim()) good = false;
     var em = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim());
-    bad(m, !em); if(!em) good = false;
-    bad(t, !t.value.trim()); if(!t.value.trim()) good = false;
-    if(!good) return;
-
-    // bot guards: honeypot filled or sent in under 3 seconds = fake success, nothing sent
-    var hp = form.querySelector('[name=botcheck]').value;
-    if(hp || (Date.now() - started) < 3000){ show(); return; }
-
-    btn.disabled = true; btn.firstChild.nodeValue = 'Sending... ';
+    bad(n, !n.value.trim()); bad(m, !em); bad(t, !t.value.trim());
+    if(!n.value.trim() || !em || !t.value.trim()) return;
+    if(form.querySelector('[name=botcheck]').value || (Date.now() - started) < 3000){ show(); return; }
+    btn.disabled = true; btn.textContent = 'Sending...';
     var fd = new FormData();
-    fd.append('name', n.value.trim());
-    fd.append('email', m.value.trim());
-    fd.append('message', t.value.trim());
+    fd.append('name', n.value.trim()); fd.append('email', m.value.trim()); fd.append('message', t.value.trim());
     fd.append('subject', 'Quick message from the links page (coachkris.co.uk/linksta)');
     fd.append('access_key', 'bf4af9a0-b43a-4bf9-97fc-889109234018');
-
-    fetch(ENDPOINT, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+    fetch('https://api.web3forms.com/submit', {method:'POST', body:fd, headers:{'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw new Error('bad'); show(); })
       .catch(function(){
-        btn.disabled = false; btn.firstChild.nodeValue = 'Send it ';
+        btn.disabled = false; btn.textContent = 'Send it';
         var note = document.getElementById('miniErr');
-        if(!note){ note = document.createElement('p'); note.id = 'miniErr'; note.className = 'fine'; note.style.color = '#c22'; form.appendChild(note); }
+        if(!note){ note = document.createElement('p'); note.id = 'miniErr'; form.appendChild(note); }
         note.textContent = 'That did not go through. Try again, or message me on Instagram.';
       });
   });
-
-  function show(){ wrap.style.display = 'none'; ok.style.display = 'block'; }
-
-  // latest blog posts (graceful: the static row above stays if anything fails)
   fetch('/posts.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){
-    var list = Array.isArray(d) ? d : (d.posts || []);
-    list = list.filter(function(p){ return p.title && (p.status === undefined || p.status === 'published' || p.status === 'live'); }).slice(0, 3);
+    var list = (Array.isArray(d) ? d : (d.posts || [])).filter(function(p){ return p.title && (p.status === undefined || p.status === 'published' || p.status === 'live'); }).slice(0, 3);
     if(!list.length) return;
-    var box = document.getElementById('posts');
-    box.innerHTML = '';
+    var box = document.getElementById('posts'); box.innerHTML = '';
+    function card(href, small, title, go){
+      var a = document.createElement('a'); a.className = 'card'; a.href = href;
+      var t = document.createElement('div'); t.className = 't';
+      var s = document.createElement('span'); s.className = 'd'; s.textContent = small;
+      var b = document.createElement('b'); b.textContent = title;
+      var g = document.createElement('span'); g.className = 'go'; g.textContent = go;
+      t.appendChild(s); t.appendChild(b); a.appendChild(t); a.appendChild(g); box.appendChild(a);
+    }
     list.forEach(function(p){
-      var slug = (p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-      var a = document.createElement('a'); a.className = 'post'; a.href = '/articles/' + slug + '.html';
-      var wrapSpan = document.createElement('span');
-      var d1 = document.createElement('span'); d1.className = 'pd';
+      var slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       var dt = p.date ? new Date(p.date) : null;
-      d1.textContent = dt && !isNaN(dt) ? dt.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : 'Blog';
-      var d2 = document.createElement('span'); d2.className = 'pt'; d2.textContent = p.title;
-      wrapSpan.appendChild(d1); wrapSpan.appendChild(document.createElement('br')); wrapSpan.appendChild(d2);
-      var go = document.createElement('span'); go.className = 'go'; go.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-      a.appendChild(wrapSpan); a.appendChild(go); box.appendChild(a);
+      card('/articles/' + slug + '.html', dt && !isNaN(dt) ? dt.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : 'Blog', p.title, 'Read');
     });
-    var more = document.createElement('a'); more.className = 'post'; more.href = '/blog.html';
-    more.innerHTML = '<span><span class="pd">All posts</span><br><span class="pt">Read the blog</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
-    box.appendChild(more);
+    card('/blog.html', 'All posts', 'Read the blog', 'Open');
   }).catch(function(){});
 })();
 </script>
