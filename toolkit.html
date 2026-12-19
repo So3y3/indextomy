@@ -1,1099 +1,581 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>coach kris. | The toolkit</title>
-  <meta name="description" content="Coaching for people who keep circling the same problem. Life, longevity and business coaching across the UK and Ireland. £45 an hour, no packages." />
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="canonical" href="https://www.coachkris.co.uk/toolkit.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="coach kris. | For coaches" />
-  <meta property="og:description" content="Coaching for people who keep circling the same problem. £45 an hour, no packages." />
-  <meta property="og:url" content="https://www.coachkris.co.uk/toolkit.html" />
-  <meta property="og:image" content="https://www.coachkris.co.uk/og/og_hero.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon-32.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "coach kris.",
-    "description": "Certified life, longevity and business coaching by phone or video across the UK and Ireland.",
-    "url": "https://www.coachkris.co.uk",
-    "image": "https://www.coachkris.co.uk/kristian.jpg",
-    "priceRange": "£45",
-    "founder": {
-      "@type": "Person",
-      "name": "Kristian Sokol",
-      "jobTitle": "Certified Life, Longevity & Business Coach",
-      "sameAs": ["https://www.instagram.com/kristian.sokol/"]
-    }
-  }
-  </script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="e3a3b8f7-3dc7-42db-86e7-c93776b620da"></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e12bbda074842acab401e851dbc5ee7"}'></script><!-- End Cloudflare Web Analytics -->
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Toolkit | Kristian Sokol</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/x-icon" href="favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --paper:#F7F6F2;
-    --card:#FFFFFF;
-    --ink:#141414;
-    --pop:#FF6B00;
-    --pop-soft:#FFEBD6;
-    --pop-deep:#CC5500;
-  --blue:#0038FF;
-    --soft:#6E6A63;
-    --line:#EAE7E0;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Instrument Sans',sans-serif; background:var(--paper); color:var(--ink);
-    font-size:16px; line-height:1.65; overflow-x:hidden;
-    padding-bottom:0;
-  }
-  img{max-width:100%; display:block;}
-  a{color:inherit; text-decoration:none;}
-  .disp{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.005em; line-height:1.15;}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .hl{
-    background:linear-gradient(100deg, rgba(255,77,0,0) 1.5%, var(--pop) 3%, var(--pop) 97%, rgba(255,77,0,0) 98.5%);
-    color:#fff; padding:.02em .16em .06em; border-radius:.3em .22em .3em .22em;
-    box-decoration-break:clone; -webkit-box-decoration-break:clone;
-  }
+:root {
+  --parchment: #F5F1EA;
+  --deep-forest: #1C2823;
+  --warm-gold: #C69E48;
+  --slate-mist: #7A8A85;
+  --sand: #EBE6DA;
+  --sea-glass: #C1CEC9;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-brand: 'Bebas Neue', sans-serif;
+}
 
-  /* floating pill nav */
-  .bar{
-    position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:50;
-    width:calc(100% - 28px); max-width:1040px;
-    background:rgba(255,255,255,.62);
-    backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
-    border:1.5px solid rgba(20,20,20,.08);
-    border-radius:999px;
-    box-shadow:0 10px 30px rgba(20,20,20,.10);
-  }
-  .bar-in{
-    padding:10px 22px 10px 26px;
-    display:flex; justify-content:space-between; align-items:center;
-  }
-   .wordmark b{color:var(--pop); font-weight:inherit;}
-  .wordmark{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.15rem;}
-  .bar-links{display:flex; gap:18px; font-size:.85rem; font-weight:600; align-items:center;}
-  .bar-links a:hover{color:var(--pop-deep);}
-  .bar-cta{
-    background:var(--ink); color:#fff; font-weight:600; font-size:.85rem;
-    padding:10px 18px; border-radius:999px; transition:transform .25s ease;
-  }
-  .bar-cta:hover{transform:translateY(-2px);}
-  /* toolkit */
-  .tool-h{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(1.5rem,5.5vw,1.9rem); line-height:1.15; margin:0 0 20px;}
-  .tool-box{
-    display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:center;
-    border:1.5px dashed rgba(204,85,0,.55); border-radius:24px; padding:24px 22px;
-    background:var(--pop-soft);
-  }
-  .tool-mock{
-    background:#fff; border:1.5px solid rgba(20,20,20,.15); border-radius:14px;
-    padding:12px; transform:rotate(-2.5deg); box-shadow:0 8px 18px rgba(20,20,20,.14);
-  }
-  .mock-title{height:9px; width:68%; background:var(--pop); border-radius:4px; margin-bottom:11px;}
-  .mock-grid{display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:13px; gap:6px;}
-  .mock-grid i{display:block; border-bottom:1.5px solid rgba(20,20,20,.22); border-radius:2px;}
-  .tool-chip{
-    display:inline-block; background:var(--pop); color:#fff; font-size:.68rem; font-weight:700;
-    letter-spacing:.12em; padding:5px 11px; border-radius:999px; transform:rotate(-2deg); margin-bottom:10px;
-  }
-  .tool-info h3{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.3rem; margin:0 0 6px;}
-  .tool-info p{font-size:.95rem; line-height:1.6; margin:0 0 18px;}
-  .tool-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
-  .tool-actions .btn{margin-top:0;}
-  @media(max-width:759px){.bar-links{display:none;}}
-  /* MOBILE MENU v2: triangle dots, no circle; dark numbered sheet */
-  .bar-dots{
-    display:none; position:relative; width:34px; height:34px; flex:none; cursor:pointer;
-    background:transparent; border:none; border-radius:10px; padding:0;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .bar-dots span{position:absolute; width:6px; height:6px; border-radius:50%; background:#141414; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .3s ease, height .3s ease, border-radius .3s ease;}
-  .bar-dots span:nth-child(1){left:14px; top:6px;}
-  .bar-dots span:nth-child(2){left:6px; top:20px;}
-  .bar-dots span:nth-child(3){left:22px; top:20px;}
-  .bar-dots[aria-expanded="true"] span:nth-child(1){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(3){width:20px; height:3px; border-radius:2px; left:7px; top:15px; transform:rotate(-45deg);}
-  .bar-dots[aria-expanded="true"] span:nth-child(2){transform:scale(0);}
-  .bar-dots:active{transform:scale(.9);}
-  @media(max-width:759px){.bar-dots{display:block;}}
-  @media(max-width:759px){.bar-dots span:nth-child(3){background:#FF6B00;} .bar-dots[aria-expanded="true"] span:nth-child(3){background:#141414;}}
-  .bar-menu{
-    position:absolute; top:calc(100% + 10px); right:0; width:min(290px, calc(100vw - 28px));
-    background:#141414; color:#F7F6F2;
-    border-radius:26px; padding:14px 12px 12px;
-    box-shadow:0 22px 50px rgba(20,20,20,.35);
-    display:none; flex-direction:column; gap:2px; overflow:hidden;
-  }
-  .bar-menu::before{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(255,107,0,.28), rgba(255,107,0,0) 68%); pointer-events:none;}
-  .bar-menu.open{display:flex; animation:barMenuIn .28s cubic-bezier(.2,.8,.2,1);}
-  @keyframes barMenuIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
-  @keyframes barItemIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
-  .bar-menu a{
-    position:relative; display:flex; align-items:baseline; gap:12px;
-    padding:11px 12px; border-radius:14px; color:#F7F6F2;
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.35rem; line-height:1.1; letter-spacing:-.005em;
-    transition:background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
-  }
-  .bar-menu a::before{content:attr(data-n); font-family:'Instrument Sans',system-ui,sans-serif; font-weight:700; font-size:.62rem; letter-spacing:.12em; color:#FF6B00; min-width:18px;}
-  .bar-menu.open a{animation:barItemIn .35s cubic-bezier(.2,.8,.2,1) both;}
-  .bar-menu.open a:nth-child(1){animation-delay:.04s;}
-  .bar-menu.open a:nth-child(2){animation-delay:.09s;}
-  .bar-menu.open a:nth-child(3){animation-delay:.14s;}
-  .bar-menu.open a:nth-child(4){animation-delay:.19s;}
-  .bar-menu.open a:nth-child(5){animation-delay:.25s;}
-  .bar-menu.open a:nth-child(6){animation-delay:.3s;}
-  .bar-menu a:hover, .bar-menu a:active{background:rgba(255,255,255,.08); color:#fff; transform:translateX(4px);}
-  .bar-menu .bm-cta{
-    margin-top:8px; justify-content:center; background:#FF6B00; color:#fff; font-size:1rem; padding:14px 16px; border-radius:999px;
-    box-shadow:0 4px 0 rgba(0,0,0,.3);
-  }
-  .bar-menu .bm-cta::before{display:none;}
-  .bar-menu .bm-cta:hover, .bar-menu .bm-cta:active{background:#FF8330; color:#fff; transform:translateY(-2px);}
-  @media (prefers-reduced-motion: reduce){ .bar-menu.open, .bar-menu.open a{animation:none;} .bar-dots span{transition:none;} }
+html { scroll-behavior: smooth; }
 
-  /* hero */
-.hero-grid{
-    max-width:1080px; margin:0 auto; padding:76px 18px 12px;
-  }
-    @media(max-width:759px){
-    .tool-box{grid-template-columns:1fr; padding:20px 18px;}
-    .tool-mock{max-width:220px;}
-    .tool-actions .btn{width:100%;}
-  }
-@media(max-width:759px){
-    .hero-grid .photo-card{margin:22px 0 10px;}
-    .hero-grid .photo-card img{height:300px;}
-    .hero-grid .chips{flex-wrap:nowrap; gap:6px;}
-    .hero-grid .chip{font-size:.7rem; padding:8px 11px; letter-spacing:0;}
-  }
+body {
+  font-family: var(--font-body);
+  background-color: var(--parchment);
+  color: var(--deep-forest);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
 
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb { background: var(--sea-glass); border-radius: 3px; }
 
-  /* worksheet widgets (idea blitz, goal interrogation, action sheet) */
-  .ws{margin:6px 0 4px;}
-  .ws-note{background:var(--pop-soft); border:1.5px solid rgba(255,107,0,.3); border-radius:14px; padding:12px 14px; font-size:.88rem; line-height:1.5; margin:0 0 14px; color:var(--ink);}
-  .ws-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
-  .ws-goal{margin-bottom:14px;}
-  .ws-field label{display:block; font-size:.78rem; font-weight:600; color:var(--soft); margin-bottom:5px;}
-  .ws-field input, .ws-field textarea{
-    width:100%; padding:11px 13px; border:1.5px solid var(--line); border-radius:12px;
-    font-family:inherit; font-size:.95rem; background:var(--paper); color:var(--ink);
-  }
-  .ws-field textarea{resize:vertical; min-height:56px;}
-  .ws-field input:focus, .ws-field textarea:focus{outline:none; border-color:#0038FF;}
-  .ws-row{border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:12px 13px; margin-bottom:10px; display:grid; gap:8px;}
-  .ws-row .ws-prompt{font-size:.8rem; font-weight:700; color:var(--pop-deep);}
-  .ws-row.extra .ws-prompt{color:#0038FF;}
-  .ws-row input.ws-idea{width:100%; padding:10px 12px; border:1.5px dashed var(--line); border-radius:10px; font-family:inherit; font-size:.92rem; background:var(--paper); color:var(--ink);}
-  .ws-row input.ws-idea:focus{outline:none; border-color:#0038FF;}
-  .ws-pick{display:inline-flex; align-items:center; gap:7px; font-size:.78rem; font-weight:600; color:var(--soft); cursor:pointer;}
-  .ws-pick input{width:16px; height:16px; accent-color:#0038FF; cursor:pointer;}
-  .ws-add{
-    background:#fff; border:1.5px dashed rgba(0,56,255,.45); color:#0038FF; font-family:inherit;
-    font-weight:600; font-size:.8rem; padding:9px 15px; border-radius:999px; cursor:pointer; margin:2px 0 8px;
-  }
-  .ws-add:hover{background:#E8EDFE;}
-  .ws-count{font-size:.8rem; font-weight:600; color:var(--soft); margin:0 0 8px;}
-  .ws-group{margin-bottom:6px;}
-  .ws-group h4{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1rem; margin:12px 0 8px;}
-  .ws-q{display:grid; grid-template-columns:26px 1fr; gap:10px; margin-bottom:8px;}
-  .ws-qnum{
-    width:24px; height:24px; border-radius:999px; background:var(--pop); color:#fff;
-    display:inline-flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; margin-top:4px;
-  }
-  .ws-ar{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .ws-ar2{display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end;}
-  .ws-pick-act{padding-bottom:11px;}
-  @media(max-width:759px){
-    .ws-grid, .ws-ar{grid-template-columns:1fr;}
-    .ws-ar2{grid-template-columns:1fr;}
-    .ws-pick-act{padding-bottom:0;}
-  }
+/* ─── NAVIGATION ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 2rem;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(245, 241, 234, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(28,40,35,0.08);
+}
+.nav-brand {
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: var(--deep-forest);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slate-mist);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--deep-forest); }
+.nav-cta {
+  background: var(--warm-gold) !important;
+  color: white !important;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.85 !important; }
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--deep-forest);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
 
+/* ─── FOOTER ─── */
+footer {
+  background: rgba(235,230,218,0.5);
+  border-top: 1px solid var(--sea-glass);
+  padding: 4rem 2rem 2rem;
+}
+.footer-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand-name {
+  font-family: var(--font-brand);
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--deep-forest);
+  margin-bottom: 0.5rem;
+}
+.footer-tagline {
+  font-size: 0.825rem;
+  color: var(--slate-mist);
+  line-height: 1.6;
+}
+.footer-col h4 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--deep-forest);
+  margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul a {
+  font-size: 0.875rem;
+  color: var(--slate-mist);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--deep-forest); }
+.footer-col p {
+  font-size: 0.875rem;
+  color: var(--slate-mist);
+  line-height: 1.7;
+}
+.footer-col .footer-icon { color: var(--warm-gold); margin-right: 0.4rem; }
+.footer-bottom {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sea-glass);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-bottom p {
+  font-size: 0.775rem;
+  color: var(--slate-mist);
+}
 
-  /* printable PDF workbooks shelf */
-  .pdf-shelf{margin-top:34px; padding-top:28px; border-top:1.5px dashed rgba(0,56,255,.3);}
-  .pdf-title{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(1.4rem,5vw,1.8rem); line-height:1.15; margin:0 0 8px;}
-  .pdf-lead{color:var(--soft); font-size:.95rem; max-width:56ch; margin:0 0 18px;}
-  .pdf-grid{display:grid; grid-template-columns:1fr; gap:14px;}
-  .pdf-card{
-    display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:center;
-    background:#fff; border:1.5px solid rgba(0,56,255,.22); border-radius:20px; padding:14px 16px 14px 14px;
-    text-decoration:none; color:inherit; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease;
-  }
-  .pdf-card:hover{transform:translateY(-4px) rotate(-.4deg); box-shadow:0 12px 26px rgba(20,20,20,.12); border-color:rgba(0,56,255,.5);}
-  .pdf-thumb{display:block; border-radius:10px; overflow:hidden; border:1.5px solid var(--line); box-shadow:0 6px 14px rgba(20,20,20,.1); transform:rotate(-2deg); transition:transform .3s cubic-bezier(.2,.8,.2,1);}
-  .pdf-card:hover .pdf-thumb{transform:rotate(0deg) scale(1.04);}
-  .pdf-thumb img{width:100%; height:auto; display:block;}
-  .pdf-meta{display:grid; gap:4px;}
-  .pdf-tag{font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pop-deep);}
-  .pdf-h{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.08rem; line-height:1.15;}
-  .pdf-d{color:var(--soft); font-size:.86rem; line-height:1.5;}
-  .pdf-dl{font-weight:700; font-size:.82rem; color:#0038FF; margin-top:4px;}
-  @media(min-width:760px){
-    .pdf-grid{grid-template-columns:1fr 1fr;}
-    .pdf-card:last-child{grid-column:1 / -1;}
-  }
+@media (max-width: 768px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(245,241,234,0.97); backdrop-filter: blur(12px); padding: 1.5rem 2rem; border-bottom: 1px solid var(--sea-glass); gap: 1.25rem; }
+  .nav-links.open { display: flex; }
+  .nav-hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  nav { padding: 0 1.25rem; }
+}
 
-  /* toolkit signup gate */
-  .tk-gate{display:none;}
-  .tk-gate.on{display:block;}
-  .tk-gate-card{
-    position:relative; z-index:2;
-    background:rgba(255,255,255,.62); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
-    border:1.5px solid rgba(20,20,20,.08); border-radius:24px; padding:30px 28px 24px;
-    max-width:560px; margin:0 auto 6px; text-align:center; box-shadow:0 18px 44px rgba(20,20,20,.14);
-  }
-  .tk-gate-card .d-tag{color:var(--pop-deep); display:block; margin-bottom:14px;}
-  .tk-gate-h{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(1.5rem,5vw,2rem); line-height:1.15; margin:0 0 10px;}
-  .tk-gate-sub{color:var(--soft); font-size:.95rem; margin:0 0 20px;}
-  #tkForm{display:grid; gap:10px; text-align:left;}
-  .tk-fields{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .tk-fields input[type=email]{grid-column:1 / -1;}
-  .tk-fields input{
-    width:100%; padding:13px 15px; border:1.5px solid var(--line); border-radius:14px;
-    background:var(--paper); font:inherit; font-size:.95rem; color:var(--ink);
-  }
-  .tk-fields input:focus{outline:none; border-color:var(--pop); box-shadow:0 0 0 3px rgba(255,77,0,.15);}
-  .tk-gate .hp{position:absolute; left:-4000px; width:1px; height:1px; opacity:0;}
-  .tk-gate .btn-tool{justify-content:center; display:flex; font-weight:600; font-size:1rem; padding:14px 18px;}
-  .tk-err{display:none; color:#B3261E; font-size:.85rem; font-weight:600; margin:0;}
-  .tk-err.show{display:block;}
-  .tk-gate-done{
-    display:none; background:var(--pop-soft); border:1.5px solid rgba(255,77,0,.3); border-radius:18px;
-    padding:16px 18px; font-size:.95rem; margin-top:4px;
-  }
-  .tk-gate-done.show{display:block;}
-  .tk-gate-fine{color:var(--soft); font-size:.78rem; margin:16px 0 0;}
-  .tk-sub{color:var(--soft); font-size:.95rem; line-height:1.5; margin:-10px 0 18px; max-width:56ch;}
-  .tk-sub strong{color:var(--pop-deep); font-weight:700;}
-  .tk-ring{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:1040px; margin:0 auto;}
-  .tk-ring .tk-gate-card{grid-column:1 / -1;}
-  .tk-peek-card{
-    position:relative; z-index:1; background:rgba(255,255,255,.66); border:1.5px dashed var(--line);
-    border-radius:16px; padding:13px 13px 12px; text-align:left; display:grid; gap:4px;
-  }
-  .tk-peek-name{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:.86rem; color:var(--ink);}
-  .tk-peek-desc{color:var(--soft); font-size:.76rem; line-height:1.4;}
-  .tk-peek-card svg{position:absolute; top:10px; right:10px; opacity:.5;}
-  .tk-peek-name .word-or{color:var(--pop-deep);}
-  @media(max-width:600px){ .tk-fields{grid-template-columns:1fr;} }
-  /* desktop: the tools ring the frosted signup square, edges tucked under the glass */
-  @media(min-width:940px){
-    .tk-ring{grid-template-columns:1fr minmax(380px, 470px) 1fr; grid-template-rows:auto auto auto auto; gap:14px;}
-    .tk-ring .tk-gate-card{grid-column:2; grid-row:1 / 4; max-width:none; margin:0; align-self:stretch;}
-    .tk-ring > .tk-peek-card:nth-child(2){grid-row:1; grid-column:1;}
-    .tk-ring > .tk-peek-card:nth-child(3){grid-row:4; grid-column:2;}
-    .tk-ring > .tk-peek-card:nth-child(4){grid-row:1; grid-column:3;}
-    .tk-ring > .tk-peek-card:nth-child(5){grid-row:2; grid-column:1;}
-    .tk-ring > .tk-peek-card:nth-child(6){grid-row:2; grid-column:3;}
-    .tk-ring > .tk-peek-card:nth-child(7){grid-row:3; grid-column:1;}
-    .tk-ring > .tk-peek-card:nth-child(8){grid-row:3; grid-column:3;}
-    .tk-ring > .tk-peek-card:nth-child(9){grid-row:4; grid-column:1;}
-    .tk-ring > .tk-peek-card:nth-child(10){grid-row:4; grid-column:3;}
-  }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 104px 2rem 6rem; }
 
-  /* hero collage (floating tool cards) */
-  .hero-deck{position:relative; z-index:6; width:100%; height:370px; max-width:330px; margin:30px auto 8px;}
-  .deck-card{
-    position:absolute; border-radius:22px; border:1.5px solid var(--line); padding:15px 14px 13px;
-    box-shadow:0 14px 30px rgba(20,20,20,.10); display:grid; gap:10px; justify-items:start;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
-  }
-  .deck-card:hover{transform:rotate(0) translateY(-6px); box-shadow:0 20px 40px rgba(20,20,20,.16); z-index:9;}
-  .d-tag{font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;}
-  .d-h{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.05rem; line-height:1.1;}
-  .d-chips{display:flex; flex-wrap:wrap; gap:7px;}
-  .d-chip{
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:.64rem; background:#fff;
-    border:1.5px solid rgba(20,20,20,.1); border-radius:999px; padding:3px 9px; box-shadow:0 2px 0 rgba(20,20,20,.14); white-space:nowrap;
-  }
-  .d-chip:nth-child(odd){transform:rotate(-2deg);}
-  .d-chip:nth-child(even){transform:rotate(1.6deg);}
-  .d-wheel{display:block; width:100%; max-width:120px; margin:0 auto;}
-  .d-a{background:#fff; border-color:rgba(255,107,0,.4); transform:rotate(-4deg); left:0; top:0; z-index:2; width:176px;}
-  .d-a .d-tag, .d-a .d-chip{color:var(--pop-deep);}
-  .d-b{background:#F2F5FF; border-color:rgba(0,56,255,.3); transform:rotate(3deg); right:0; top:104px; z-index:3; width:176px;}
-  .d-b .d-tag, .d-b .d-chip{color:#0038FF;}
-  .d-b .d-chip{border-color:rgba(0,56,255,.28);}
-  .d-c{background:var(--ink); border-color:var(--ink); color:#F7F6F2; transform:rotate(-2deg); left:46px; top:246px; z-index:1; width:206px;}
-  .d-c .d-tag{color:var(--pop);}
-  .d-c .d-chip{color:var(--ink);}
-  .d-float{
-    position:absolute; font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:.68rem; color:#fff;
-    padding:6px 11px; border-radius:999px; box-shadow:0 3px 0 rgba(20,20,20,.18); z-index:4;
-  }
-  .f1{background:var(--pop); transform:rotate(-7deg); left:-4px; top:244px;}
-  .f2{background:#0038FF; transform:rotate(5deg); right:0; top:10px;}
-  @media(min-width:760px){
-    .hero-deck{height:414px; max-width:430px; margin:14px auto 0;}
-    .deck-card{padding:20px 18px 18px;}
-    .d-h{font-size:1.3rem;}
-    .d-chip{font-size:.7rem; padding:4px 11px;}
-    .d-wheel{max-width:170px;}
-    .d-a{width:228px; left:0; top:2px;}
-    .d-b{width:224px; right:-6px; top:150px;}
-    .d-c{width:252px; left:40px; top:280px;}
-    .d-float{font-size:.78rem; padding:8px 14px;}
-    .f1{left:-18px; top:272px;}
-    .f2{right:8px; top:14px;}
-  }
+header.hero { text-align: center; margin-bottom: 3rem; }
 
-  .kicker{
-    display:inline-flex; align-items:center; gap:.5rem;
-    font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-    color:var(--pop-deep); margin-bottom:18px;
-  }
-  .kicker::before{content:""; width:22px; height:3px; background:var(--pop); border-radius:2px;}
-  h1{font-size:clamp(2.35rem, 11.5vw, 4rem);}
-  .hero-sub{color:var(--soft); font-size:1rem; margin:18px 0 26px; max-width:46ch;}
-  .photo-card{position:relative; border-radius:26px; overflow:visible; margin:4px 0 10px;}
-  .photo-card img{
-    width:100%; height:340px; object-fit:cover; object-position:top;
-    border-radius:26px; border:1.5px solid var(--line);
-  }
-  .stickers{
-    display:flex; flex-wrap:wrap; justify-content:center;
-    gap:10px; margin:12px auto 4px; padding:0 24px; max-width:1080px;
-  }
-  .stk{
-    font-weight:600; font-size:.75rem; padding:8px 13px; border-radius:999px;
-    white-space:nowrap; transition:transform .3s cubic-bezier(.2,.8,.2,1);
-  }
-  .stk:nth-child(odd){transform:rotate(1.2deg);}
-  .stk:nth-child(even){transform:rotate(-1.2deg);}
-  .stk:hover{transform:rotate(0deg) scale(1.07) !important;}
-  .stk-pop{background:#FFEBD6; color:var(--pop-deep);}
-  .stk-blue{background:#E8EDFE; color:#2545F4;}
-  .stk-cream{background:#F4F0E4; color:var(--ink);}
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 18px;}
-  .chip{
-    font-size:.78rem; font-weight:600; background:var(--ink); color:#fff;
-    padding:9px 16px; border-radius:999px; letter-spacing:.01em;
-    transform:rotate(-1.5deg); transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1), background .3s;
-  }
-  .chip:nth-child(2){transform:rotate(1.2deg);}
-  .chip:nth-child(3){transform:rotate(-.8deg);}
-  .chip b{color:var(--pop); font-weight:600;}
-  .chip:hover{transform:rotate(0) translateY(-3px); box-shadow:0 10px 22px rgba(20,20,20,.18); background:var(--pop);}
-  .chip:hover b{color:#fff;}
-  
-  /* buttons */
-  .btn{
-    display:flex; align-items:center; justify-content:center; gap:.6rem;
-    font-weight:600; font-size:1rem; padding:16px 24px; border-radius:999px;
-    transition:transform .25s ease, box-shadow .25s ease; cursor:pointer; border:none;
-  }
-  .btn-primary{background:var(--pop); color:#fff; box-shadow:0 10px 26px rgba(255,77,0,.3);}
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(255,77,0,.4);}
-  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--ink); margin-top:10px;}
-  .btn-ghost:hover{transform:translateY(-2px);}
-  .btn .dot{transition:transform .25s ease;}
-  .btn:hover .dot{transform:translateX(4px);}
+header.hero h1 {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  color: var(--deep-forest);
+  line-height: 1.15;
+}
+header.hero h1 em { color: var(--warm-gold); font-style: italic; font-weight: 500; }
 
-  /* section cards */
-  section.card{
-    position:relative;
-    background:var(--card); border:1.5px solid var(--line); border-radius:28px;
-    padding:30px 22px; margin:18px auto; max-width:640px;
-  }
-  .wrap{max-width:640px; margin:0 auto; padding:0 18px;}
-  .tk-wrap{position:relative; z-index:1; margin-top:-30px;}
-  .wrap .card{margin-left:0; margin-right:0;}
-  .sec-tag{
-    display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--pop-deep); margin-bottom:14px;
-  }
+header.hero p {
+  margin-top: 1rem;
+  color: var(--slate-mist);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-  /* about: dark card */
-  section.dark{background:var(--ink); color:#F4F1E8; border-color:var(--ink);}
-  section.dark .sec-tag{color:var(--pop);}
-  .belief{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(1.3rem,6vw,1.7rem); line-height:1.38;}
-  .hl-blue{
-    color:var(--blue);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C 40 7 80 15 120 10 S 170 13 197 8' fill='none' stroke='%230038FF' stroke-width='7' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-size:100% .3em;
-    background-position:0 96%;
-    padding-bottom:.16em;
-  }
-  .belief .hl{color:var(--ink);}
-  .dark-sub{color:#B9B3A4; font-size:.95rem; margin-top:16px;}
-  .dark-quote{
-    border-left:4px solid var(--pop); padding-left:14px; margin-top:20px;
-    font-weight:600; font-size:.98rem; color:#F4F1E8;
-  }
+.cats {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.cat-pill {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--sea-glass);
+  background: transparent;
+  color: var(--deep-forest);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.cat-pill:hover { border-color: var(--warm-gold); }
+.cat-pill.active {
+  background: var(--deep-forest);
+  border-color: var(--deep-forest);
+  color: var(--parchment);
+}
 
-  /* how i coach rows */
-.steps-3{max-width:1080px; margin:0 auto; padding:0 18px;}
-  .step-row{
-    display:grid; grid-template-columns:52px 1fr; gap:6px 14px; padding:20px 0;
-    border-top:1.5px solid var(--line);
-  }
-  .step-row:first-of-type{border-top:none; padding-top:0;}
-  .step-n{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.5rem; color:var(--pop); grid-row:span 2;}
-  .step-h{font-weight:600; letter-spacing:.06em; font-size:.9rem;}
-  .step-p{color:var(--soft); font-size:.92rem; grid-column:2;}
-  .step-lead{display:block; color:var(--ink); font-weight:600; margin-bottom:5px;}
-  /* orange statement */
-.statement{
-    position:relative; overflow:hidden; isolation:isolate;
-    background:linear-gradient(155deg, #FF8C38 0%, var(--pop) 55%, #E86000 100%);
-    color:#fff; border-radius:28px; margin:18px auto; transform:rotate(-.6deg);
-    padding:40px 26px 36px; max-width:640px; box-shadow:0 20px 44px rgba(196,61,0,.28);
-  }
-  .statement::before{
-    content:"\201C"; position:absolute; top:-.32em; left:14px; z-index:0;
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:7rem;
-    color:rgba(255,255,255,.14); line-height:1;
-  }
-  .statement-tag{
-    position:relative; display:inline-block; font-size:.72rem; font-weight:700;
-    letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.78);
-    margin-bottom:14px;
-  }
-  .statement p{
-    position:relative; font-family:'Bricolage Grotesque',sans-serif; font-weight:700;
-    font-size:clamp(1.3rem,6.4vw,1.85rem); line-height:1.34; display:grid; gap:.35em;
-  }
-  .statement .st-line{font-weight:600; color:rgba(255,255,255,.86);}
-  .statement .st-punch{font-weight:800; font-size:1.08em;}
-  .statement .st-punch span{
-    background:#fff; color:var(--pop-deep); padding:.02em .2em .08em;
-    border-radius:.3em .22em .3em .22em;
-  }
+.tool-list { display: flex; flex-direction: column; gap: 1rem; }
+.tool-card {
+  background: var(--sand);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+}
+.tool-card:hover { box-shadow: 0 4px 18px rgba(28,40,35,0.08); }
+.tool-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tool-card-title {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--deep-forest);
+}
+.tool-card-sub {
+  font-size: 0.85rem;
+  color: var(--slate-mist);
+  margin-top: 0.3rem;
+}
+.chevron {
+  font-size: 1.2rem;
+  color: var(--warm-gold);
+  transition: transform 0.25s ease;
+}
+.tool-card.open .chevron { transform: rotate(90deg); }
 
-  /* bubble moment */
-  .bubble{
-    align-self:flex-start; background:var(--pop-soft); border:1.5px solid rgba(255,77,0,.3);
-    border-radius:22px 22px 22px 6px; padding:14px 18px; font-weight:600;
-    font-size:1rem; margin-bottom:22px; box-shadow:0 8px 22px rgba(29,27,23,.06);
-  }
-  .after{color:var(--soft); font-size:.95rem;}
-  .after b{color:var(--ink);}
-  .loyal{font-weight:600; margin-top:18px; font-size:1rem;}
-  .loyal i{color:var(--pop-deep); font-style:normal;}
+.tool-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.tool-card.open .tool-panel { max-height: 4000px; }
 
-  /* story rows */
-  .story-row{display:grid; gap:2px; padding:16px 0; border-top:1.5px solid var(--line);}
-  .story-row:first-of-type{border-top:none; padding-top:0;}
-  .story-role{font-weight:600; font-size:.95rem;}
-  .story-yr{font-size:.75rem; font-weight:600; color:var(--soft);}
-  .story-desc{font-size:.9rem; color:var(--soft); margin-top:4px;}
-  .link-arrow{
-    display:inline-flex; align-items:center; gap:.4rem; margin-top:20px;
-    font-weight:700; font-size:.95rem; color:var(--pop-deep);
-    border-bottom:2.5px solid var(--pop); padding-bottom:2px;
-  }
-  .link-arrow:hover{color:var(--pop);}
+.tool-panel-inner { padding-top: 1.5rem; border-top: 1px solid var(--sea-glass); margin-top: 1.25rem; }
 
-  /* pricing */
-  .price-tag{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(2.8rem,14vw,4rem); line-height:1; color:var(--pop);}
-  .price-note{color:var(--soft); font-size:.95rem; margin:10px 0 24px;}
-  .fine{font-size:.78rem; color:var(--soft); margin-top:14px; text-align:center;}
+.tool-panel-inner p.desc {
+  font-size: 0.95rem;
+  color: var(--deep-forest);
+  margin-bottom: 1.5rem;
+}
 
-  /* testimonial */
-  .quote-mark{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:3rem; color:var(--pop); line-height:1;}
-  .testi-q{font-size:1.05rem; font-weight:500; margin-top:8px;}
-  .testi-q b{color:var(--pop-deep);}
-  .testi-wrap{display:flex; flex-direction:column; gap:14px; margin-top:10px;}
-  .testi-card{
-    position:relative; background:#EEF2FE; border-radius:18px;
-    padding:18px 18px 16px 42px; transform:rotate(1deg);
-    transition:transform .3s cubic-bezier(.2,.8,.2,1);
+.scale-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(193,206,201,0.35);
+  flex-wrap: wrap;
+}
+.scale-row:last-child { border-bottom: none; }
+.scale-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--deep-forest);
+  flex: 1;
+  min-width: 180px;
+}
+.scale-pills { display: flex; gap: 0.32rem; flex-wrap: wrap; }
+.scale-pill {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sea-glass);
+  background: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-mist);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.scale-pill:hover { border-color: var(--warm-gold); color: var(--warm-gold); }
+.scale-pill.sel-low  { background: #B8695E; border-color: #B8695E; color: white; }
+.scale-pill.sel-mid  { background: var(--slate-mist); border-color: var(--slate-mist); color: white; }
+.scale-pill.sel-high { background: var(--warm-gold); border-color: var(--warm-gold); color: white; }
+.scale-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--slate-mist);
+  margin-bottom: 0.6rem;
+  opacity: 0.8;
+}
+@media (max-width: 560px) {
+  .scale-row { flex-direction: column; align-items: stretch; }
+  .scale-label { min-width: 0; }
+  .scale-pills { flex-wrap: nowrap; width: 100%; gap: 0.2rem; }
+  .scale-pill {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    font-size: 0.62rem;
   }
-  .testi-card:nth-child(even){transform:rotate(-1deg);}
-  .testi-card:hover{transform:rotate(0deg) scale(1.02);}
-  .testi-card .tq{
-    position:absolute; left:14px; top:6px; line-height:1;
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:2rem; color:#2545F4;
-  }
-  .testi-card .testi-q{margin-top:0;}
-.who{display:flex; align-items:center; gap:12px; margin-top:20px;}
-  .who img{width:44px; height:44px; border-radius:50%; object-fit:cover;}
-  .who b{display:block; font-size:.9rem;}
-  .who span{font-size:.78rem; color:var(--soft);}
+}
+@media (max-width: 380px) {
+  .scale-pill { font-size: 0.55rem; }
+}
 
-  /* footer */
-  .foot-cta{
-    background:var(--ink); color:#F4F1E8; border-radius:28px; margin:18px auto;
-    padding:40px 24px; max-width:640px; text-align:center;
-  }
-  .foot-cta h2{font-size:clamp(1.7rem,8.6vw,2.4rem);}
-  .foot-cta h2 .hl{color:var(--ink);}
-  .foot-cta .foot-sub{
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:700;
-    font-size:clamp(1.1rem,4.5vw,1.6rem); color:var(--pop); margin-top:12px;
-  }
-  footer{max-width:1080px; margin:0 auto; padding:18px 18px 26px;}
-  .foot-panel{
-    background:var(--card); border:1.5px solid var(--line); border-radius:28px;
-    padding:26px 22px 20px; box-shadow:0 14px 36px rgba(20,20,20,.08);
-  }
-  .foot-top{display:flex; flex-direction:column; gap:18px;}
-  .foot-line{font-size:.82rem; color:var(--soft); margin-top:6px; font-weight:600;}
-  .foot-links{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.85rem; font-weight:600;}
-  .foot-links a{color:var(--ink); padding:4px 0;}
-  .foot-cred{
-    display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px;
-    margin-top:22px; padding-top:18px; border-top:1.5px solid var(--line);
-  }
-  .foot-cred img{height:36px; width:auto; opacity:.9; filter:grayscale(1);}
-  .foot-cred img:hover{opacity:1; filter:none;}
-  .foot-fine{margin-top:18px; font-size:.78rem; color:var(--soft); font-weight:600;}
-  footer a:hover{color:var(--pop-deep);}
+.belief-row {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(193,206,201,0.35);
+}
+.belief-row:last-child { border-bottom: none; margin-bottom: 0.5rem; }
+.belief-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--warm-gold);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-right: 0.6rem;
+}
+.belief-field { margin-bottom: 0.8rem; }
+.belief-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.belief-field.old label { color: #B8695E; }
+.belief-field.new label { color: var(--warm-gold); }
+.belief-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--sea-glass);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  background: var(--parchment);
+  color: var(--deep-forest);
+  resize: vertical;
+  min-height: 48px;
+  line-height: 1.5;
+}
+.belief-field textarea:focus { outline: none; border-color: var(--warm-gold); }
 
-  /* inline lead form */
-  .lead-form{margin-top:22px; scroll-margin-top:24px;}
-  .lead-form form{display:grid; gap:10px;}
-  .lead-form input, .lead-form textarea{
-    width:100%; font:inherit; font-size:.92rem; color:var(--ink);
-    background:var(--paper); border:1.5px solid var(--line); border-radius:999px;
-    padding:12px 18px; outline:none; transition:border-color .2s, box-shadow .2s;
-  }
-  .lead-form textarea{border-radius:18px; resize:vertical; min-height:76px;}
-  .lead-form input:focus, .lead-form textarea:focus{border-color:var(--pop); box-shadow:0 0 0 3px rgba(255,77,0,.15);}
-  .lead-form input::placeholder, .lead-form textarea::placeholder{color:#B4AFA4;}
-  .lead-form .hp{position:absolute; left:-4000px; width:1px; height:1px; opacity:0;}
-  .lead-form .btn{justify-content:center; display:flex; font-weight:600;}
-  .lead-success{
-    display:none; background:var(--pop-soft); border:1.5px solid rgba(255,77,0,.3);
-    border-radius:18px; padding:16px 18px; font-size:.95rem; margin-top:4px;
-  }
-  .lead-success.show{display:block;}
-  .free-line{margin-top:14px; font-weight:600; color:var(--pop-deep); text-align:center;}
-  html{scroll-behavior:smooth;}
+.field-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.field { flex: 1; min-width: 140px; }
+.field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--deep-forest); }
+.field input[type=number], .field select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--sea-glass);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: var(--parchment);
+  color: var(--deep-forest);
+}
+.unit-toggle { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+.unit-toggle button {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--sea-glass);
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--deep-forest);
+}
+.unit-toggle button.active { background: var(--deep-forest); color: var(--parchment); border-color: var(--deep-forest); }
 
-  /* tablet and up: two-column hero, mobile rhythm kept */
-  @media(min-width:760px){
-    .hero-grid{
-      display:grid; grid-template-columns:1.08fr .92fr; gap:48px; align-items:center;
-      padding:84px 24px 16px;
-    }
-    h1{font-size:3rem; line-height:1.16;}
-    .photo-side .photo-card img{height:440px;}
-    .hero-sub{font-size:1.05rem;}
-    section.card{padding:36px 32px;}
-    .wrap{max-width:760px;}
-    .wrap section.card{max-width:none;}
-    .steps-3{max-width:760px; padding:0 24px;}
-    .steps-3 section.card{margin-left:0; margin-right:0;}
-    .split{max-width:760px; padding:0 24px;}
-    .split section.card{margin-left:0; margin-right:0;}
-    .statement{max-width:760px; padding:56px 40px;}
-    .statement p{font-size:2.1rem;}
-    .foot-cta{max-width:760px; padding:56px 32px;}
-    .foot-cta h2{font-size:2.4rem;}
-    .belief{font-size:1.6rem;}
-    footer{max-width:1080px;}
-    .foot-top{flex-direction:row; justify-content:space-between; align-items:flex-start;}
-    .foot-links{max-width:420px; justify-content:flex-end; text-align:right;}
-  }
+.btn-gold {
+  background: var(--warm-gold);
+  color: var(--parchment);
+  border: none;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.btn-gold:hover { opacity: 0.88; }
+.btn-outline {
+  background: transparent;
+  color: var(--deep-forest);
+  border: 1.5px solid var(--warm-gold);
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 0.75rem;
+}
 
-  /* real desktop: air, bigger type, wider columns */
-  @media(min-width:1024px){
-    .hero-grid{
-      grid-template-columns:1.18fr .82fr; gap:80px;
-      padding:84px 24px 20px;
-    }
-    h1{font-size:3.8rem; line-height:1.16; letter-spacing:-.005em;}
-    .kicker{margin-bottom:24px;}
-    .hero-sub{font-size:1.12rem; margin:24px 0 30px;}
-    .chips{margin:20px 0 22px; gap:10px;}
-    .chip{font-size:.85rem; padding:10px 18px;}
-    .btn{font-size:1.05rem; padding:18px 28px;}
-    .btn-ghost{margin-top:14px;}
-    .photo-side .photo-card img{height:560px;}
-    section.card{padding:48px 40px; border-radius:32px;}
-    .wrap{max-width:1080px;}
-    .wrap section.card{margin-top:28px; margin-bottom:28px;}
-    .steps-3{
-      max-width:1080px;
-      display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; padding:28px 24px;
-    }
-    .steps-3 section.card{margin:0; max-width:none;}
-    .steps-3 .step-row{
-      grid-template-columns:52px 1fr; align-items:baseline; gap:6px 14px; padding:0;
-    }
-    .steps-3 .step-n{grid-row:1; grid-column:1;}
-    .steps-3 .step-h{grid-row:1; grid-column:2;}
-    .steps-3 .step-p{grid-row:2; grid-column:1 / -1; font-size:.98rem; color:#6E6A63;}
-    .split{
-      max-width:1080px; margin:0 auto; padding:28px 24px;
-      display:grid; grid-template-columns:1fr 1fr; gap:28px;
-    }
-    .split section.card{margin:0;}
-    .split .price-card{order:2;}
-    .statement{max-width:1080px; margin-top:28px; margin-bottom:28px; padding:88px 72px;}
-    .statement p{font-size:2.5rem; line-height:1.3;}
-    .belief{font-size:1.9rem; line-height:1.4;}
-    .dark-sub{font-size:1rem;}
-    .dark-quote{font-size:1.05rem;}
-    .step-row{padding:26px 0; grid-template-columns:64px 1fr;}
-    .step-n{font-size:1.8rem;}
-    .step-p{max-width:640px;}
-    .step-p{font-size:.98rem;}
-    .story-desc{font-size:.95rem;}
-    .price-note{font-size:1rem;}
-    .testi-q{font-size:1.15rem;}
-    .foot-cta{max-width:1080px; padding:96px 24px;}
-    .foot-cta h2{font-size:3rem; line-height:1.2;}
-    .foot-cta .btn{font-size:1.1rem; padding:18px 30px;}
-    footer{padding-top:40px;}
-    .foot-cred img{height:40px;}
-  }
-  .hero-grid.solo{grid-template-columns:1fr !important;}
+.result-box {
+  margin-top: 2rem;
+  padding: 1.75rem 1.25rem;
+  background: var(--parchment);
+  border: 1px solid var(--sea-glass);
+  border-radius: 14px;
+  display: none;
+  text-align: center;
+}
+.result-box.show { display: block; }
+.result-box canvas { max-width: 100%; width: 100%; height: auto; margin: 0 auto; display: block; }
+.result-actions { text-align: center; margin-top: 1.25rem; }
 
-  /* toolkit grid (coaches) */
-  .tk-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;}
-  .tk-card{
-    display:flex; flex-direction:column; background:#fff; border:1.5px solid rgba(0,56,255,.22);
-    border-radius:20px; padding:20px 18px 18px; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-  }
-  .tk-card:hover{transform:translateY(-4px) rotate(-.4deg); box-shadow:0 12px 26px rgba(20,20,20,.12);}
-  .tk-card h3{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.1rem; margin:8px 0 6px;}
-  .tk-card p{font-size:.9rem; line-height:1.55; color:var(--soft); margin:0 0 14px;}
-  .tk-chip{
-    align-self:flex-start; background:#E8EDFE; color:#0038FF; font-size:.62rem; font-weight:700;
-    letter-spacing:.12em; padding:4px 10px; border-radius:999px;
-  }
-  .tk-open{margin-top:auto; font-weight:600; color:#0038FF;}
-  .tk-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
-  .tk-actions .btn{margin-top:0; font-size:.9rem; padding:12px 18px;}
-  .deep-p{font-size:1rem; line-height:1.6; margin:0 0 14px; max-width:56ch;}
-  .deep-cta{margin:6px 0 22px;}
-  .deep-price{font-size:.95rem; color:var(--ink); font-weight:700;}
-  .wee-line{margin-top:4px;}
-  .deep-split{display:grid; gap:16px; margin-top:4px;}
-  .deep-box{
-    border:1.5px solid var(--line); border-radius:22px; padding:26px 24px 24px;
-    background:#fff; display:flex; flex-direction:column; gap:12px;
-  }
-  .deep-box .deep-price{margin-top:auto;}
-  .deep-box .btn{align-self:center;}
-  .deep-box .btn .dot{transition:transform .2s ease;}
-  .deep-box .btn:hover .dot{transform:translateX(3px);}
-  .db-tag{display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pop-deep);}
-  .deep-box h3{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.45rem; line-height:1.12; margin:0;}
-  .deep-box p{font-size:.95rem; line-height:1.55; margin:0; color:#3d3a35;}
-  .db-list{list-style:none; padding:0; margin:0; display:grid; gap:9px;}
-  .db-list li{position:relative; padding-left:24px; font-size:.92rem; line-height:1.45; color:#3d3a35;}
-  .db-list li::before{content:""; position:absolute; left:2px; top:.52em; width:9px; height:9px; border-radius:50%; background:var(--pop);}
-  .db-web{background:var(--ink); border-color:var(--ink); color:#F4F1E8;}
-  .db-web h3{color:#fff;}
-  .db-web p{color:#C9C4BA;}
-  .db-web .deep-price{color:#fff;}
-  .db-web .db-list li{color:#EAE6DC;}
-  .coach-code{
-    font-family:'Bricolage Grotesque',sans-serif; font-weight:700; color:#fff;
-    background:var(--pop); padding:2px 9px; border-radius:7px; white-space:nowrap;
-  }
-  @media(min-width:760px){ .deep-split{grid-template-columns:1fr 1fr; gap:18px;} }
-  @media(max-width:759px){
-    .tk-grid{grid-template-columns:1fr;}
-  }
+.result-stat { text-align: center; }
+.result-stat .big-num {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 3rem;
+  color: var(--warm-gold);
+}
+.result-stat .label {
+  font-size: 0.85rem;
+  color: var(--slate-mist);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.25rem;
+}
+.result-stat .tip {
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+  color: var(--deep-forest);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-  /* inline tool cards */
-  .tk-tool{padding:0;}
-  .tk-face{
-    all:unset; display:flex; flex-direction:column; cursor:pointer; width:100%;
-    padding:20px 18px 18px; box-sizing:border-box; font-family:inherit; color:inherit;
-  }
-  .tk-face h3{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.1rem; margin:8px 0 6px;}
-  .tk-face p{font-size:.9rem; line-height:1.55; color:var(--soft); margin:0 0 14px;}
-  .tk-open{margin-top:auto; font-weight:600; color:#0038FF; display:flex; align-items:center; gap:6px;}
-  .tk-chev{transition:transform .3s ease; font-size:.8em;}
-  .tk-card.open{grid-column:1/-1; border-color:rgba(0,56,255,.4);}
-  .tk-card.open .tk-chev{transform:rotate(180deg);}
-  .tk-card.open .tk-open{color:var(--pop-deep);}
-  .tk-panel{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1);}
-  .tk-panel > div{overflow:hidden;}
-  .tk-card.open .tk-panel{grid-template-rows:1fr;}
-  .tk-panel-in{padding:2px 18px 20px;}
-  .t-desc{font-size:.92rem; line-height:1.6; color:var(--ink); margin:4px 0 16px; max-width:62ch;}
-  .t-fine{font-size:.78rem; color:var(--soft); margin-top:14px;}
-  .t-label{font-weight:600; font-size:.9rem; color:var(--pop-deep);}
-  .t-tip{font-size:.88rem; line-height:1.55; color:var(--soft); margin-top:8px; max-width:52ch;}
-  .scale-legend{display:flex; justify-content:space-between; font-size:.72rem; font-weight:600; color:var(--soft); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;}
-  .scale-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px;}
-  .scale-label{font-size:.86rem; font-weight:600; width:100%; max-width:280px;}
-  .scale-pills{display:flex; flex-wrap:wrap; gap:5px;}
-  .scale-pill{
-    width:30px; height:30px; border-radius:999px; border:1.5px solid var(--line);
-    background:#fff; font-size:.74rem; font-weight:600; display:flex; align-items:center; justify-content:center;
-    cursor:pointer; transition:transform .15s ease, background .15s ease;
-  }
-  .scale-pill:hover{transform:translateY(-1px);}
-  .sel-low{background:#E8EDFE !important; border-color:rgba(0,56,255,.35);}
-  .sel-mid{background:#B7C6FF !important; border-color:rgba(0,56,255,.45);}
-  .sel-high{background:#0038FF !important; border-color:#0038FF; color:#fff !important;}
-  .btn-tool{
-    background:#0038FF; color:#fff; border:none; font-family:inherit; font-weight:700; font-size:.92rem;
-    padding:12px 20px; border-radius:999px; cursor:pointer; margin-top:6px;
-  }
-  .btn-tool:hover{background:#0027A8;}
-  .btn-line{
-    background:#fff; color:#141414; border:1.5px solid var(--line); font-family:inherit; font-weight:600; font-size:.85rem;
-    padding:10px 16px; border-radius:999px; cursor:pointer; margin-top:12px;
-  }
-  .btn-line:hover{border-color:var(--pop); color:var(--pop-deep);}
-  .result-box{display:none; margin-top:16px; background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:18px;}
-  .result-box.show{display:block;}
-  .result-box canvas{width:100%; height:auto;}
-  .result-stat{text-align:center; padding:10px 6px;}
-  .big-num{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:2.6rem; line-height:1; color:var(--pop-deep);}
-  .unit-toggle{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
-  .unit-toggle button{
-    background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:8px 14px;
-    font-family:inherit; font-size:.8rem; font-weight:600; cursor:pointer; color:var(--soft);
-  }
-  .unit-toggle button.active{background:#0038FF; border-color:#0038FF; color:#fff;}
-  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
-  .field label{display:block; font-size:.78rem; font-weight:600; color:var(--soft); margin-bottom:5px;}
-  .field input{
-    width:100%; padding:11px 13px; border:1.5px solid var(--line); border-radius:12px;
-    font-family:inherit; font-size:.95rem; background:var(--paper); color:var(--ink);
-  }
-  .field input:focus{outline:none; border-color:#0038FF;}
-  .belief-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
-  .belief-field label{display:flex; align-items:center; gap:8px; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--soft); margin-bottom:5px;}
-  .belief-num{
-    width:22px; height:22px; border-radius:999px; background:var(--pop); color:#fff;
-    display:inline-flex; align-items:center; justify-content:center; font-size:.72rem;
-  }
-  .belief-field textarea{
-    width:100%; min-height:74px; padding:11px 13px; border:1.5px solid var(--line); border-radius:12px;
-    font-family:inherit; font-size:.92rem; resize:vertical; background:var(--paper); color:var(--ink);
-  }
-  .belief-field textarea:focus{outline:none; border-color:#0038FF;}
-  .belief-field.new label{color:#0038FF;}
-  @media(max-width:759px){
-    .field-row, .belief-row{grid-template-columns:1fr;}
-    .scale-label{max-width:none;}
-  }
-
-  /* ===== weekly planner v4 (embedded, namespaced #fp) ===== */
-  #fp{--fink:#182234;--fmuted:#6b7581;--fline:#c7d0d8;--flineDark:#aeb9c4;--fsoft:#f6f8f8;--fgreen:#dcecdf;--fgreenText:#2a4634;}
-  #fp{font-family:'Instrument Sans',sans-serif; color:#182234;}
-  .fp-app{display:grid; grid-template-columns:340px minmax(0,1fr); gap:18px; align-items:start;}
-  .fp-side .panel{background:#fff; border:1.5px solid #EFECE5; border-radius:16px; padding:14px; margin:0 0 10px; box-shadow:0 2px 8px rgba(20,20,20,.05);}
-  .fp-side .panel h2{font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 10px; color:#CC5500; font-weight:700; font-family:'Instrument Sans',sans-serif;}
-  #fp label{display:block; font-size:.74rem; color:#6E6A63; margin:8px 0 4px; font-weight:600;}
-  #fp input[type=text],#fp input[type=date],#fp select{width:100%; padding:8px 9px; border:1.5px solid #EFECE5; border-radius:10px; background:#fff; color:#182234; font:inherit; font-size:.85rem;}
-  #fp input:focus,#fp select:focus{outline:2px solid rgba(255,107,0,.35); outline-offset:0; border-color:#FF6B00;}
-  #fp .twocol{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  #fp .buttons{display:flex; gap:7px; flex-wrap:wrap;}
-  #fp .btn{border:1.5px solid #EFECE5; background:#fff; border-radius:10px; padding:8px 12px; cursor:pointer; color:#141414; font:inherit; font-size:.85rem; font-weight:600; transition:transform .2s ease;}
-  #fp .btn:hover{background:#F7F6F2; transform:translateY(-1px);}
-  #fp .btn.primary{background:#0038FF; color:#fff; border-color:#0038FF;}
-  #fp .btn.primary:hover{background:#002ecc;}
-  #fp .btn.small{padding:4px 7px; font-size:.72rem;}
-  #fp .item{display:grid; grid-template-columns:1fr auto auto auto; gap:4px; align-items:center; margin:5px 0;}
-  #fp .item input{min-width:0;}
-  #fp .activity-item{grid-template-columns:minmax(0,1fr) auto auto auto auto;}
-  #fp .newToggle{display:flex; align-items:center; gap:4px; padding:4px 7px; border:1.5px solid #EFECE5; border-radius:999px; font-size:.62rem; color:#6E6A63; white-space:nowrap; cursor:pointer; user-select:none; font-weight:600;}
-  #fp .newToggle input{width:auto; margin:0;}
-  #fp .newToggle.on{background:#dcecdf; border-color:#c9dfcf; color:#2a4634;}
-  #fp .list-note{font-size:.72rem; color:#6E6A63; line-height:1.4; margin-top:6px;}
-  #fp .tip{font-size:.74rem; line-height:1.45; color:#6E6A63; margin:8px 0 0;}
-  #fp .print-note{font-size:.72rem; line-height:1.45; color:#6E6A63; margin-top:10px; padding:9px 10px; background:#F7F6F2; border:1.5px solid #EFECE5; border-radius:10px;}
-  .fp-stage-wrap{overflow:hidden; border:1.5px solid #EFECE5; border-radius:16px; background:#F7F6F2; padding:10px;}
-  .fp-stage{width:100%; overflow:hidden;}
-  /* --- the A4 sheet: Kris's v4 layout, untouched --- */
-  #fp .paper{width:297mm; height:210mm; margin:0 auto; background:#fff; box-shadow:0 10px 30px rgba(16,28,42,.10); padding:4.5mm 7mm 4.5mm; overflow:hidden; transform-origin:top left;}
-  #fp .header{text-align:center; height:18mm;}
-  #fp .header h1{font-size:18pt; letter-spacing:.045em; margin:0 0 2.2mm; font-weight:700;}
-  #fp .header .range{font-size:10pt; letter-spacing:.015em;}
-  #fp .planner{width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:7.7pt; border:1px solid var(--flineDark); border-radius:5px; overflow:hidden;}
-  #fp .planner col.label{width:37mm;}
-  #fp .planner th,#fp .planner td{border-right:1px solid var(--fline); border-bottom:1px solid var(--fline); padding:0 3.2mm; vertical-align:middle; background:#fff;}
-  #fp .planner tr>*:last-child{border-right:0;}
-  #fp .planner tbody tr:last-child>*{border-bottom:0;}
-  #fp .planner thead th{font-weight:700; text-align:center; background:#fff; height:6.4mm;}
-  #fp .planner thead th:first-child{text-align:left;}
-  #fp .planner thead tr:nth-child(2) th{height:4.8mm; padding:0 2mm;}
-  #fp .row-line{height:6.8mm;} #fp .row-check{height:6.3mm;} #fp .row-sep{height:2mm;} #fp .row-sep td{background:var(--fsoft); padding:0;}
-  #fp .row-activity{height:6.7mm;} #fp .row-end{height:10.5mm;} #fp .row-q{height:7mm;} #fp .row-q.tall{height:8.2mm;} #fp .row-notes{height:11.5mm;}
-  #fp .line{height:1px; background:var(--flineDark); display:block; width:100%;}
-  #fp .centerline{width:80%; margin:auto;}
-  #fp .check{width:7.6pt; height:7.6pt; border:1px solid #334050; display:inline-block; flex:0 0 auto;}
-  #fp .center{display:flex; align-items:center; justify-content:center;}
-  #fp .activity{display:flex; align-items:center; gap:3mm;} #fp .activity .line{flex:1;}
-  #fp .badge{display:inline-block; margin-left:4mm; background:var(--fgreen); color:var(--fgreenText); font-size:5.4pt; font-weight:700; border-radius:999px; padding:1.3mm 3.2mm; vertical-align:middle;}
-  #fp .metric{display:grid; grid-template-columns:auto 1fr; gap:2mm; align-items:center; margin:1.3mm 0;}
-  #fp .yn{text-align:center; letter-spacing:.15em;}
-  #fp .notes{display:flex; flex-direction:column; gap:2.5mm;}
-  #fp .peopleCell{display:grid; height:100%;}
-  #fp .peopleCell.two{grid-template-columns:1fr 1fr; padding:0!important;}
-  #fp .peopleCell.two>.personPart{border-right:1px solid var(--fline); padding:0 2mm; display:flex; align-items:center; justify-content:center;}
-  #fp .peopleCell.two>.personPart:last-child{border-right:0;}
-  #fp .peopleCell.two>.personPart.activity{justify-content:flex-start;}
-  #fp .peopleCell.two>.personPart.metricwrap{display:block; padding-top:1.4mm;}
-  #fp .personTag{font-size:5.8pt; color:#66717d; margin-bottom:1mm;}
-  #fp .peopleHead{padding:0!important;}
-  #fp .peopleHeadGrid{display:grid; grid-template-columns:1fr 1fr; height:100%;}
-  #fp .peopleHeadGrid span{display:flex; align-items:center; justify-content:center; border-right:1px solid var(--fline); font-size:6.1pt; font-weight:500;}
-  #fp .peopleHeadGrid span:last-child{border-right:0;}
-  #fp .reflection{margin-top:3mm; border:1px solid var(--flineDark); border-radius:5px; overflow:hidden; height:38mm;}
-  #fp .reflectionTitle{height:9mm; background:var(--fsoft); font-size:11pt; font-weight:700; letter-spacing:.035em; padding:2.3mm 3.2mm;}
-  #fp .reflectionGrid{display:grid; grid-template-columns:repeat(4,1fr); height:29mm;}
-  #fp .reflectionBox{border-right:1px solid var(--fline); padding:2.2mm 3.2mm;}
-  #fp .reflectionBox:last-child{border-right:0;}
-  #fp .reflectionBox .prompt{font-size:6.8pt; margin-bottom:3mm;}
-  #fp .reflectionBox .line{margin:2.8mm 0;}
-  #fp .inline-edit{outline:none; border-radius:2px;}
-  #fp .inline-edit:focus{background:#fff8cf; box-shadow:0 0 0 1px #e0c85f inset;}
-  @media(max-width:900px){ .fp-app{grid-template-columns:1fr;} }
-  /* print: only the sheet, exact A4 landscape */
-  @media print{
-    body.fp-printing *{visibility:hidden!important;}
-    body.fp-printing #fp .paper, body.fp-printing #fp .paper *{visibility:visible!important;}
-    body.fp-printing #fp .paper{position:fixed; left:0; top:0; margin:0; transform:none!important; box-shadow:none; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
-    body.fp-printing .planner, body.fp-printing .reflection, body.fp-printing .check, body.fp-printing .line{print-color-adjust:exact; -webkit-print-color-adjust:exact;}
-    body.fp-printing #fp .inline-edit:focus{background:transparent; box-shadow:none;}
-  }
-  /* PHONE: the fun deck shrinks to a thumb-size cluster, top right beside the headline */
-  @media(max-width:759px){
-    .hero-grid{position:relative;}
-    .hero-grid .hero-sub{margin-top:14px; max-width:none;}
-    .hero-grid .hero-sub{padding-right:0; margin-top:14px;}
-    .hero-grid .hero-sub::before{content:""; float:right; width:152px; height:52px; shape-outside:inset(0);}
-    .hero-grid h1{padding-right:140px; font-size:clamp(1.95rem, 8.4vw, 2.3rem);}
-    .hero-deck{position:absolute; top:104px; right:12px; width:152px; height:146px; max-width:none; margin:0; z-index:2;}
-    .deck-card{padding:9px 9px 8px; border-radius:14px; box-shadow:0 7px 16px rgba(20,20,20,.15); gap:4px;}
-    .deck-card .d-tag{font-size:.5rem; letter-spacing:.08em;}
-    .deck-card .d-h{font-size:.74rem; line-height:1.08;}
-    .deck-card .d-chips{display:none;}
-    .deck-card .d-wheel{max-width:44px;}
-    .d-a{width:96px; left:0; top:0;}
-    .d-b{width:96px; right:0; top:38px;}
-    .d-c{width:96px; left:22px; top:80px;}
-    .d-c .d-h{display:none;}
-    .d-float{display:none;}
-  }
-  /* 360-379 phones get a mid-size deck */
-  @media(min-width:360px) and (max-width:379px){
-    .hero-deck{width:140px; height:132px;}
-    .deck-card{padding:8px 8px 7px; border-radius:13px; gap:3px;}
-    .deck-card .d-tag{font-size:.46rem;}
-    .deck-card .d-h{font-size:.66rem;}
-    .deck-card .d-wheel{max-width:38px;}
-    .d-a,.d-b,.d-c{width:88px;}
-    .d-b{top:36px;}
-    .d-c{left:18px; top:74px;}
-    .hero-grid h1{padding-right:126px;}
-    .hero-grid .hero-sub::before{width:140px; height:50px;}
-  }
-  /* very narrow phones keep the original compact deck so the headline never wraps */
-  @media(max-width:359px){
-    .hero-deck{width:124px; height:116px; top:112px;}
-    .deck-card{padding:7px 7px 6px; border-radius:12px; gap:3px;}
-    .deck-card .d-tag{font-size:.42rem; letter-spacing:.07em;}
-    .deck-card .d-h{font-size:.6rem; line-height:1.05;}
-    .deck-card .d-wheel{max-width:34px;}
-    .d-a,.d-b,.d-c{width:78px;}
-    .d-b{top:32px;}
-    .d-c{left:14px; top:66px;}
-    .hero-grid h1{padding-right:112px;}
-    .hero-grid .hero-sub::before{width:124px; height:46px;}
-  }
+.disclaimer {
+  font-size: 0.75rem;
+  color: var(--slate-mist);
+  margin-top: 1.5rem;
+  text-align: center;
+}
 </style>
 </head>
 <body>
 
-<div class="bar">
-  <div class="bar-in">
-    <a href="/" class="wordmark">coach kris<b>.</b></a>
-    <div class="bar-links">
-      <a href="/about.html">About me</a>
-      <a href="/focus.html">My focus</a>
-      <a href="/coaches.html">For coaches</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/#book-form" class="bar-cta">Book a session</a>
-    </div>
-    <button class="bar-dots" id="barDots" aria-label="Open options" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="bar-menu" id="barMenu">
-    <a href="/" data-n="01">Home</a>
-    <a href="/about.html" data-n="02">About me</a>
-    <a href="/focus.html" data-n="03">My focus</a>
-    <a href="/coaches.html" data-n="04">For coaches</a>
-    <a href="/blog.html" data-n="05">Blog</a>
-    <a href="/#book-form" class="bm-cta">Book a session</a>
-  </div>
-</div>
+<nav id="navbar">
+  <a href="index.html#hero" class="nav-brand">Kristian Sokol</a>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#story" onclick="closeMenu()">About</a></li>
+    <li><a href="index.html#pillars" onclick="closeMenu()">How I Help</a></li>
+    <li><a href="index.html#contact" onclick="closeMenu()">Contact</a></li>
+    <li><a href="blog.html" onclick="closeMenu()">Blog</a></li>
+    <li><a href="index.html#contact" class="nav-cta" onclick="closeMenu()">Get in Touch</a></li>
+  </ul>
+</nav>
 
-<header class="hero-grid" id="top">
-  <div>
-    <p class="kicker">For coaches</p>
-    <h1 class="disp">My toolkit.<br><span class="hl">Now yours.</span></h1>
-    <p class="hero-sub">The exercises, calculators and planners I've collected and built for real sessions with my own clients. Take them. Use them with yours. Free, no strings, one quick signup.</p>
-  </div>
-  <div class="hero-deck" aria-hidden="true">
-    <div class="deck-card d-a">
-      <span class="d-tag">01 &middot; Wheels</span>
-      <svg class="d-wheel" viewBox="0 0 140 140" role="img" aria-label="Sample wheel"><path d="M70 70 L65.41 58.91 A12.00 12.00 0 0 1 74.59 58.91 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M65.41 58.91 L60.82 47.83 A24.00 24.00 0 0 1 79.18 47.83 L74.59 58.91 A12.00 12.00 0 0 0 65.41 58.91 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M60.82 47.83 L56.22 36.74 A36.00 36.00 0 0 1 83.78 36.74 L79.18 47.83 A24.00 24.00 0 0 0 60.82 47.83 Z" fill="#FF6B00" fill-opacity="0.78" stroke="#fff" stroke-width="1.2"/><path d="M56.22 36.74 L51.63 25.65 A48.00 48.00 0 0 1 88.37 25.65 L83.78 36.74 A36.00 36.00 0 0 0 56.22 36.74 Z" fill="#FF6B00" fill-opacity="0.89" stroke="#fff" stroke-width="1.2"/><path d="M51.63 25.65 L47.04 14.57 A60.00 60.00 0 0 1 92.96 14.57 L88.37 25.65 A48.00 48.00 0 0 0 51.63 25.65 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L74.59 58.91 A12.00 12.00 0 0 1 81.09 65.41 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M74.59 58.91 L79.18 47.83 A24.00 24.00 0 0 1 92.17 60.82 L81.09 65.41 A12.00 12.00 0 0 0 74.59 58.91 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M79.18 47.83 L83.78 36.74 A36.00 36.00 0 0 1 103.26 56.22 L92.17 60.82 A24.00 24.00 0 0 0 79.18 47.83 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M83.78 36.74 L88.37 25.65 A48.00 48.00 0 0 1 114.35 51.63 L103.26 56.22 A36.00 36.00 0 0 0 83.78 36.74 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M88.37 25.65 L92.96 14.57 A60.00 60.00 0 0 1 125.43 47.04 L114.35 51.63 A48.00 48.00 0 0 0 88.37 25.65 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L81.09 65.41 A12.00 12.00 0 0 1 81.09 74.59 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M81.09 65.41 L92.17 60.82 A24.00 24.00 0 0 1 92.17 79.18 L81.09 74.59 A12.00 12.00 0 0 0 81.09 65.41 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M92.17 60.82 L103.26 56.22 A36.00 36.00 0 0 1 103.26 83.78 L92.17 79.18 A24.00 24.00 0 0 0 92.17 60.82 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M103.26 56.22 L114.35 51.63 A48.00 48.00 0 0 1 114.35 88.37 L103.26 83.78 A36.00 36.00 0 0 0 103.26 56.22 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M114.35 51.63 L125.43 47.04 A60.00 60.00 0 0 1 125.43 92.96 L114.35 88.37 A48.00 48.00 0 0 0 114.35 51.63 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L81.09 74.59 A12.00 12.00 0 0 1 74.59 81.09 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M81.09 74.59 L92.17 79.18 A24.00 24.00 0 0 1 79.18 92.17 L74.59 81.09 A12.00 12.00 0 0 0 81.09 74.59 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M92.17 79.18 L103.26 83.78 A36.00 36.00 0 0 1 83.78 103.26 L79.18 92.17 A24.00 24.00 0 0 0 92.17 79.18 Z" fill="#FF6B00" fill-opacity="0.78" stroke="#fff" stroke-width="1.2"/><path d="M103.26 83.78 L114.35 88.37 A48.00 48.00 0 0 1 88.37 114.35 L83.78 103.26 A36.00 36.00 0 0 0 103.26 83.78 Z" fill="#FF6B00" fill-opacity="0.89" stroke="#fff" stroke-width="1.2"/><path d="M114.35 88.37 L125.43 92.96 A60.00 60.00 0 0 1 92.96 125.43 L88.37 114.35 A48.00 48.00 0 0 0 114.35 88.37 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L74.59 81.09 A12.00 12.00 0 0 1 65.41 81.09 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M74.59 81.09 L79.18 92.17 A24.00 24.00 0 0 1 60.82 92.17 L65.41 81.09 A12.00 12.00 0 0 0 74.59 81.09 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M79.18 92.17 L83.78 103.26 A36.00 36.00 0 0 1 56.22 103.26 L60.82 92.17 A24.00 24.00 0 0 0 79.18 92.17 Z" fill="#FF6B00" fill-opacity="0.78" stroke="#fff" stroke-width="1.2"/><path d="M83.78 103.26 L88.37 114.35 A48.00 48.00 0 0 1 51.63 114.35 L56.22 103.26 A36.00 36.00 0 0 0 83.78 103.26 Z" fill="#FF6B00" fill-opacity="0.89" stroke="#fff" stroke-width="1.2"/><path d="M88.37 114.35 L92.96 125.43 A60.00 60.00 0 0 1 47.04 125.43 L51.63 114.35 A48.00 48.00 0 0 0 88.37 114.35 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L65.41 81.09 A12.00 12.00 0 0 1 58.91 74.59 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M65.41 81.09 L60.82 92.17 A24.00 24.00 0 0 1 47.83 79.18 L58.91 74.59 A12.00 12.00 0 0 0 65.41 81.09 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M60.82 92.17 L56.22 103.26 A36.00 36.00 0 0 1 36.74 83.78 L47.83 79.18 A24.00 24.00 0 0 0 60.82 92.17 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M56.22 103.26 L51.63 114.35 A48.00 48.00 0 0 1 25.65 88.37 L36.74 83.78 A36.00 36.00 0 0 0 56.22 103.26 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M51.63 114.35 L47.04 125.43 A60.00 60.00 0 0 1 14.57 92.96 L25.65 88.37 A48.00 48.00 0 0 0 51.63 114.35 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L58.91 74.59 A12.00 12.00 0 0 1 58.91 65.41 Z" fill="#FF6B00" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M58.91 74.59 L47.83 79.18 A24.00 24.00 0 0 1 47.83 60.82 L58.91 65.41 A12.00 12.00 0 0 0 58.91 74.59 Z" fill="#FF6B00" fill-opacity="0.67" stroke="#fff" stroke-width="1.2"/><path d="M47.83 79.18 L36.74 83.78 A36.00 36.00 0 0 1 36.74 56.22 L47.83 60.82 A24.00 24.00 0 0 0 47.83 79.18 Z" fill="#FF6B00" fill-opacity="0.78" stroke="#fff" stroke-width="1.2"/><path d="M36.74 83.78 L25.65 88.37 A48.00 48.00 0 0 1 25.65 51.63 L36.74 56.22 A36.00 36.00 0 0 0 36.74 83.78 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M25.65 88.37 L14.57 92.96 A60.00 60.00 0 0 1 14.57 47.04 L25.65 51.63 A48.00 48.00 0 0 0 25.65 88.37 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M70 70 L58.91 65.41 A12.00 12.00 0 0 1 65.41 58.91 Z" fill="#0038FF" fill-opacity="0.56" stroke="#fff" stroke-width="1.2"/><path d="M58.91 65.41 L47.83 60.82 A24.00 24.00 0 0 1 60.82 47.83 L65.41 58.91 A12.00 12.00 0 0 0 58.91 65.41 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M47.83 60.82 L36.74 56.22 A36.00 36.00 0 0 1 56.22 36.74 L60.82 47.83 A24.00 24.00 0 0 0 47.83 60.82 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M36.74 56.22 L25.65 51.63 A48.00 48.00 0 0 1 51.63 25.65 L56.22 36.74 A36.00 36.00 0 0 0 36.74 56.22 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><path d="M25.65 51.63 L14.57 47.04 A60.00 60.00 0 0 1 47.04 14.57 L51.63 25.65 A48.00 48.00 0 0 0 25.65 51.63 Z" fill="#EFECE5" fill-opacity="1.00" stroke="#fff" stroke-width="1.2"/><circle cx="70" cy="70" r="60" fill="none" stroke="#141414" stroke-width="2.4"/><circle cx="70" cy="70" r="3.2" fill="#141414"/></svg>
-      <span class="d-chips"><span class="d-chip">Life</span><span class="d-chip">Business</span></span>
-    </div>
-    <div class="deck-card d-b">
-      <span class="d-tag">02 &middot; Scores</span>
-      <span class="d-h">Honest numbers.</span>
-      <span class="d-chips"><span class="d-chip">BMI</span><span class="d-chip">Sleep</span><span class="d-chip">Beliefs</span></span>
-    </div>
-    <div class="deck-card d-c">
-      <span class="d-tag">03 &middot; Websites</span>
-      <span class="d-h">Get in touch if you need a web that works.</span>
-      <span class="d-chips"><span class="d-chip">&pound;199 flat</span><span class="d-chip">No monthly fees</span><span class="d-chip">Hand-coded</span></span>
-    </div>
-    <span class="d-float f1">one quick signup</span>
-    <span class="d-float f2">yours now</span>
-  </div>
-</header>
+<div class="wrap">
 
-<div class="wrap tk-wrap">
-  <section class="card">
-    <span class="sec-tag">The toolkit</span>
-    <h2 class="tool-h">Take them. <span class="hl">They're yours.</span></h2>
-    <p class="tk-sub"><strong>What's waiting for you:</strong> nine interactive tools, plus five printable PDF workbooks.</p>
-    <div class="tk-gate on" id="tkGate">
-      <div class="tk-ring">
-      <div class="tk-gate-card">
-        <span class="d-tag">One quick signup</span>
-        <h3 class="tk-gate-h">Name and email.<br><span class="hl">Then it's all yours.</span></h3>
-        <p class="tk-gate-sub">Every tool on this page, plus the downloadable versions for your own sessions. Free, no strings.</p>
-        <form id="tkForm" novalidate>
-          <div class="tk-fields">
-            <input type="text" id="tkFirst" name="first_name" placeholder="First name" autocomplete="given-name" required>
-            <input type="text" id="tkLast" name="surname" placeholder="Surname" autocomplete="family-name" required>
-            <input type="email" id="tkEmail" name="email" placeholder="Email address" autocomplete="email" required>
-          </div>
-          <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="subject" value="Toolkit access signup (For coaches page)">
-          <input type="hidden" name="access_key" value="bf4af9a0-b43a-4bf9-97fc-889109234018">
-          <p class="tk-err" id="tkErr"></p>
-          <button class="btn-tool" type="submit">Unlock the toolkit</button>
-        </form>
-        <div class="tk-gate-done" id="tkDone"><strong>Unlocked.</strong> The whole toolkit is yours, below.</div>
-        <p class="tk-gate-fine">Free forever. No spam, ever. You only ever hear from me about coaching.</p>
-      </div>
-      <div class="tk-peek-card"><span class="tk-peek-name"><span class="word-or">Weekly</span> <span class="word-or">planner</span></span><span class="tk-peek-desc">Routines and reflection on one A4 sheet.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">Wheel of Life</span><span class="tk-peek-desc">Eight areas, one honest snapshot.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">Wheel of Business</span><span class="tk-peek-desc">See where the business quietly stalls.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">Belief rewrite</span><span class="tk-peek-desc">Old story out, new truth in.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">BMI calculator</span><span class="tk-peek-desc">A fast, honest starting point.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">Sleep &amp; recovery score</span><span class="tk-peek-desc">Five questions, one next lever.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">Idea Blitz</span><span class="tk-peek-desc">Storm five moves, keep the honest ones.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name">Goal Interrogation</span><span class="tk-peek-desc">21 questions your goal must survive.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
-      <div class="tk-peek-card"><span class="tk-peek-name"><span class="word-or">Action</span> Sheet</span><span class="tk-peek-desc">From session to dated, doable steps.</span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4.2a3 3 0 016 0V6" stroke="#6E6A63" stroke-width="1.4" stroke-linecap="round"/><rect x="1.6" y="6" width="8.8" height="6.2" rx="1.6" fill="#6E6A63"/></svg></div>
+  <header class="hero">
+    <h1>The <em>Toolkit</em></h1>
+    <p>A small collection of the exercises and calculators I use with clients. Pick a category, choose a tool, work through it at your own pace. Nothing here is saved, so feel free to explore.</p>
+  </header>
+
+  <div class="cats">
+    <button class="cat-pill active" data-cat="life">Life Coaching</button>
+    <button class="cat-pill" data-cat="longevity">Longevity</button>
+    <button class="cat-pill" data-cat="business">Business</button>
+  </div>
+
+  <div class="tool-list" id="toolList">
+
+    <!-- WHEEL OF LIFE -->
+    <div class="tool-card" data-cat="life" id="card-wheel-life">
+      <div class="tool-card-head" onclick="toggleCard('card-wheel-life')">
+        <div>
+          <div class="tool-card-title">Wheel of Life</div>
+          <div class="tool-card-sub">See where your life feels balanced, and where it doesn't</div>
         </div>
-    </div>
-    <div class="tk-grid">
-      <div class="tk-card tk-tool" id="tk-planner">
-        <button class="tk-face" onclick="tkToggle('tk-planner')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Weekly planner</h3>
-          <p>Routines, activities, daily metrics and a weekly reflection on one editable A4 sheet. Structure that survives the week between sessions.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Starts from my own weekly fridge planner. Set the week and the people, tweak every row, then print it as a single A4 landscape sheet for your fridge door. You can also click most labels right on the sheet and type over them.</p>
-          <div id="fp">
-            <div class="fp-app">
-              <div class="fp-side">
-                <section class="panel"><h2>Week &amp; people</h2>
-                  <label>Week starts</label><input id="fp_weekStart" type="date">
-                  <div class="twocol">
-                    <div><label>People</label><select id="fp_peopleCount"><option value="1">1 person</option><option value="2">2 people</option></select></div>
-                    <div><label>Title</label><input id="fp_title" type="text" value="WEEKLY FRIDGE PLANNER"></div>
-                  </div>
-                  <div id="fp_peopleNames"></div>
-                </section>
-                <section class="panel"><h2>Everyday rows</h2><div id="fp_dailyList"></div><button class="btn small" id="fp_addDaily">+ Add row</button></section>
-                <section class="panel"><h2>Activities</h2><div id="fp_activityList"></div><button class="btn small" id="fp_addActivity">+ Add activity</button><div class="list-note">Turn <b>NEW</b> on only for the activities you want tagged. Activity cells keep the checkbox on the left and a line for minutes/time.</div></section>
-                <section class="panel"><h2>End of day</h2><div id="fp_metricList"></div><button class="btn small" id="fp_addMetric">+ Add metric</button><div style="height:6px"></div><div id="fp_questionList"></div><button class="btn small" id="fp_addQuestion">+ Add Y/N row</button><label>Notes row</label><input id="fp_notesLabel" value="Important / Do not forget"></section>
-                <section class="panel"><h2>Reflection</h2><div id="fp_reflectionList"></div></section>
-                <section class="panel"><h2>Actions</h2>
-                  <div class="buttons"><button class="btn primary" id="fp_printBtn">Export / Print PDF</button><button class="btn" id="fp_saveBtn">Save template</button><button class="btn" id="fp_resetBtn">Restore my planner</button></div>
-                  <p class="tip">The layout always stays within one A4 landscape page, including the Reflection strip.</p>
-                  <div class="print-note"><b>Best PDF quality:</b> choose <b>Save as PDF</b> in the print window, A4 landscape, scale 100%, headers/footers off. The sheet is real text, borders and shapes, so it exports crisp, not as a screenshot.</div>
-                </section>
-              </div>
-              <div class="fp-stage-wrap">
-                <div class="fp-stage" id="fp_stage"><section id="fp_paper" class="paper"></section></div>
-              </div>
-            </div>
-          </div>
-          <p class="t-fine">Your edits reset when you leave or refresh this page, unless you save the template. Want the standalone version? <a href="/planner.html" download="weekly-planner-generator.html">Download the generator</a>.</p>
-        </div></div></div>
-      </div>      <div class="tk-card tk-tool" id="tk-wheel-life">
-        <button class="tk-face" onclick="tkToggle('tk-wheel-life')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Wheel of Life</h3>
-          <p>The classic. Eight areas, one honest snapshot. My go-to first-session move: see the whole picture before touching any of it.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Rate your current satisfaction in each of these 8 areas from 1 (needs real attention) to 10 (couldn't be better). Be honest, not aspirational. This isn't about where you want to be, it's a snapshot of where you actually are right now. Once you've rated all 8, your wheel will show you the shape of your life at a glance.</p>
-          <div class="scale-legend"><span>1: needs attention</span><span>10: couldn't be better</span></div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-panel-inner">
+          <p class="desc">Rate your current satisfaction in each of these 8 areas from 1 (needs real attention) to 10 (couldn't be better). Be honest, not aspirational. This isn't about where you want to be, it's a snapshot of where you actually are right now. Once you've rated all 8, your wheel will show you the shape of your life at a glance.</p>
+          <div class="scale-legend"><span>1 &mdash; Needs attention</span><span>10 &mdash; Couldn't be better</span></div>
           <div id="wheelLifeSliders"></div>
-          <button class="btn-tool" onclick="generateWheel('life')">See My Wheel</button>
+          <button class="btn-gold" onclick="generateWheel('life')">See My Wheel</button>
           <div class="result-box" id="result-wheel-life">
             <canvas id="chart-wheel-life"></canvas>
             <div class="result-actions">
-              <button class="btn-line" onclick="downloadChart('chart-wheel-life','my-wheel-of-life')">Download My Wheel</button>
+              <button class="btn-outline" onclick="downloadChart('chart-wheel-life','my-wheel-of-life')">Download My Wheel</button>
             </div>
           </div>
-          
-            <a class="btn-line" href="/tools/wheel-of-life.html" download="wheel-of-life-tool.html">Download this tool (HTML)</a>
-            <p class="t-fine">This is a reflection tool, not a diagnostic. Your results reset once you leave or refresh this page.</p>
-        </div></div></div>
+          <p class="disclaimer">This is a reflection tool, not a diagnostic. Your results reset once you leave or refresh this page.</p>
+        </div>
       </div>
-      <div class="tk-card tk-tool" id="tk-belief">
-        <button class="tk-face" onclick="tkToggle('tk-belief')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Limiting Belief Rewrite</h3>
-          <p>Catch the story, test it, rewrite it. Built on the idea I use most: a belief repeated long enough starts calling itself your identity.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Every loop starts with a story you've told yourself so many times it feels like fact. Write down 5 of those "negative" beliefs, honestly, then sit with each one and write the true, empowering belief you'd rather run on instead. Don't overthink it, write what you know deep down is actually true.</p>
+    </div>
+
+    <!-- LIMITING BELIEF TRANSFORMATION -->
+    <div class="tool-card" data-cat="life" id="card-belief">
+      <div class="tool-card-head" onclick="toggleCard('card-belief')">
+        <div>
+          <div class="tool-card-title">Limiting Belief Rewrite</div>
+          <div class="tool-card-sub">Catch the stories holding you back, and rewrite them</div>
+        </div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-panel-inner">
+          <p class="desc">Every loop starts with a story you've told yourself so many times it feels like fact. Write down 5 of those "negative" beliefs, honestly, then sit with each one and write the true, empowering belief you'd rather run on instead. Don't overthink it, write what you know deep down is actually true.</p>
           <div id="beliefRows"></div>
-          <button class="btn-tool" onclick="generateBeliefWorksheet()">Create My Worksheet</button>
+          <button class="btn-gold" onclick="generateBeliefWorksheet()">Create My Worksheet</button>
           <div class="result-box" id="result-belief">
             <canvas id="chart-belief"></canvas>
             <div class="result-actions">
-              <button class="btn-line" onclick="downloadChart('chart-belief','my-belief-rewrite')">Download My Worksheet</button>
+              <button class="btn-outline" onclick="downloadChart('chart-belief','my-belief-rewrite')">Download My Worksheet</button>
             </div>
           </div>
-          
-            <a class="btn-line" href="/tools/belief-rewrite.html" download="belief-rewrite-tool.html">Download this tool (HTML)</a>
-            <p class="t-fine">This is a reflection tool, not a diagnostic. Your results reset once you leave or refresh this page.</p>
-        </div></div></div>
+          <p class="disclaimer">This is a reflection tool, not a diagnostic. Your results reset once you leave or refresh this page.</p>
+        </div>
       </div>
-      <div class="tk-card tk-tool" id="tk-bmi">
-        <button class="tk-face" onclick="tkToggle('tk-bmi')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>BMI calculator</h3>
-          <p>Quick health snapshot, metric or imperial. Numbers a client understands without the lecture that usually comes with them.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">BMI is a blunt instrument, it doesn't know the difference between muscle and fat, and it's not the whole picture of health. But it's a useful, fast starting point before we dig into what actually matters: body composition, energy, and how you function day to day.</p>
+    </div>
+
+    <!-- BMI CALCULATOR -->
+    <div class="tool-card" data-cat="longevity" id="card-bmi">
+      <div class="tool-card-head" onclick="toggleCard('card-bmi')">
+        <div>
+          <div class="tool-card-title">BMI Calculator</div>
+          <div class="tool-card-sub">A quick, honest starting point for your health baseline</div>
+        </div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-panel-inner">
+          <p class="desc">BMI is a blunt instrument, it doesn't know the difference between muscle and fat, and it's not the whole picture of health. But it's a useful, fast starting point before we dig into what actually matters: body composition, energy, and how you function day to day.</p>
           <div class="unit-toggle" id="bmiUnitToggle">
             <button class="active" data-unit="metric" onclick="setBmiUnit('metric')">Metric (cm / kg)</button>
             <button data-unit="imperial" onclick="setBmiUnit('imperial')">Imperial (ft-in / lb)</button>
@@ -1107,250 +589,120 @@
             <div class="field"><label>Height (in)</label><input type="number" id="bmiHeightIn" placeholder="e.g. 10" /></div>
             <div class="field"><label>Weight (lb)</label><input type="number" id="bmiWeightLb" placeholder="e.g. 165" /></div>
           </div>
-          <button class="btn-tool" onclick="calculateBMI()">Calculate</button>
+          <button class="btn-gold" onclick="calculateBMI()">Calculate</button>
           <div class="result-box" id="result-bmi">
             <div class="result-stat">
               <div class="big-num" id="bmiValue">--</div>
-              <div class="t-label" id="bmiCategory">--</div>
-              <p class="t-tip" id="bmiTip"></p>
+              <div class="label" id="bmiCategory">--</div>
+              <p class="tip" id="bmiTip"></p>
             </div>
           </div>
-          
-            <a class="btn-line" href="/tools/bmi-calculator.html" download="bmi-calculator-tool.html">Download this tool (HTML)</a>
-            <p class="t-fine">BMI is a general guide only and not a substitute for medical or clinical advice.</p>
-        </div></div></div>
+          <p class="disclaimer">BMI is a general guide only and not a substitute for medical or clinical advice.</p>
+        </div>
       </div>
-      <div class="tk-card tk-tool" id="tk-sleep">
-        <button class="tk-face" onclick="tkToggle('tk-sleep')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Sleep &amp; Recovery Score</h3>
-          <p>Score sleep, recovery and habits honestly. Longevity coaching starts here more often than anywhere else.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Longevity isn't built in the gym, it's built while you sleep. This quick check looks at the five things that shape real recovery: how long you sleep, how broken that sleep is, and how your energy actually holds up the next day.</p>
+    </div>
+
+    <!-- SLEEP & RECOVERY -->
+    <div class="tool-card" data-cat="longevity" id="card-sleep">
+      <div class="tool-card-head" onclick="toggleCard('card-sleep')">
+        <div>
+          <div class="tool-card-title">Sleep &amp; Recovery Score</div>
+          <div class="tool-card-sub">How well your body is actually recovering</div>
+        </div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-panel-inner">
+          <p class="desc">Longevity isn't built in the gym, it's built while you sleep. This quick check looks at the five things that shape real recovery: how long you sleep, how broken that sleep is, and how your energy actually holds up the next day.</p>
           <div id="sleepPills"></div>
-          <button class="btn-tool" onclick="calculateSleep()">See My Score</button>
+          <button class="btn-gold" onclick="calculateSleep()" style="margin-top:0.75rem;">See My Score</button>
           <div class="result-box" id="result-sleep">
             <div class="result-stat">
               <div class="big-num" id="sleepScore">--</div>
-              <div class="t-label" id="sleepBand">--</div>
-              <p class="t-tip" id="sleepTip"></p>
+              <div class="label" id="sleepBand">--</div>
+              <p class="tip" id="sleepTip"></p>
             </div>
           </div>
-          
-            <a class="btn-line" href="/tools/sleep-recovery-score.html" download="sleep-recovery-score-tool.html">Download this tool (HTML)</a>
-            <p class="t-fine">This is a self-reflection score, not a medical sleep assessment.</p>
-        </div></div></div>
+          <p class="disclaimer">This is a self-reflection score, not a medical sleep assessment.</p>
+        </div>
       </div>
-      <div class="tk-card tk-tool" id="tk-wheel-business">
-        <button class="tk-face" onclick="tkToggle('tk-wheel-business')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Wheel of Business</h3>
-          <p>Same honest wheel, pointed at the business. Find the weak spoke, start there, stop guessing.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Same idea as the Wheel of Life, aimed at your business. Rate each area honestly from 1 (barely functioning) to 10 (genuinely strong). Most businesses don't fail from one big mistake, they stall because one or two areas quietly fall behind while everything else compensates. This shows you where.</p>
-          <div class="scale-legend"><span>1: barely functioning</span><span>10: genuinely strong</span></div>
+    </div>
+
+    <!-- WHEEL OF BUSINESS -->
+    <div class="tool-card" data-cat="business" id="card-wheel-business">
+      <div class="tool-card-head" onclick="toggleCard('card-wheel-business')">
+        <div>
+          <div class="tool-card-title">Wheel of Business</div>
+          <div class="tool-card-sub">Find the part of your business quietly holding everything else back</div>
+        </div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="tool-panel">
+        <div class="tool-panel-inner">
+          <p class="desc">Same idea as the Wheel of Life, aimed at your business. Rate each area honestly from 1 (barely functioning) to 10 (genuinely strong). Most businesses don't fail from one big mistake, they stall because one or two areas quietly fall behind while everything else compensates. This shows you where.</p>
+          <div class="scale-legend"><span>1 &mdash; Barely functioning</span><span>10 &mdash; Genuinely strong</span></div>
           <div id="wheelBusinessSliders"></div>
-          <button class="btn-tool" onclick="generateWheel('business')">See My Wheel</button>
+          <button class="btn-gold" onclick="generateWheel('business')">See My Wheel</button>
           <div class="result-box" id="result-wheel-business">
             <canvas id="chart-wheel-business"></canvas>
             <div class="result-actions">
-              <button class="btn-line" onclick="downloadChart('chart-wheel-business','my-wheel-of-business')">Download My Wheel</button>
+              <button class="btn-outline" onclick="downloadChart('chart-wheel-business','my-wheel-of-business')">Download My Wheel</button>
             </div>
           </div>
-          
-            <a class="btn-line" href="/tools/wheel-of-business.html" download="wheel-of-business-tool.html">Download this tool (HTML)</a>
-            <p class="t-fine">This is a reflection tool, not a diagnostic. Your results reset once you leave or refresh this page.</p>
-        </div></div></div>
-      </div>
-      <div class="tk-card tk-tool" id="tk-blitz">
-        <button class="tk-face" onclick="tkToggle('tk-blitz')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Idea Blitz</h3>
-          <p>Stuck between two options? Storm five moves for one goal, then keep the honest ones. Nothing you write is a promise.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Stuck usually means you are weighing the same two options you already had. Write down anything that could move you toward the goal, especially the ideas that make you wince. Then pick the ones you will actually do and let the rest go, guilt free.</p>
-          <div class="ws" data-tool="blitz"></div>
-          <a class="btn-line" href="/tools/idea-blitz.html" download="idea-blitz-tool.html">Download this tool (HTML)</a>
-          <p class="t-fine">This is a reflection tool, not a diagnostic. Your entries reset once you leave or refresh this page.</p>
-        </div></div></div>
-      </div>
-      <div class="tk-card tk-tool" id="tk-goal">
-        <button class="tk-face" onclick="tkToggle('tk-goal')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Goal Interrogation</h3>
-          <p>21 questions your goal has to survive before you commit a minute to it. Bring a goal you keep dodging.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">Most goals die quietly because they were never interrogated. They were wishes with a deadline. Work through all 21 questions honestly rather than quickly. If the goal survives, download the sheet and keep it where you will see it. If it does not, good: you just saved yourself a wasted quarter.</p>
-          <div class="ws" data-tool="goal"></div>
-          <a class="btn-line" href="/tools/goal-interrogation.html" download="goal-interrogation-tool.html">Download this tool (HTML)</a>
-          <p class="t-fine">This is a reflection tool, not a diagnostic. Your entries reset once you leave or refresh this page.</p>
-        </div></div></div>
-      </div>
-      <div class="tk-card tk-tool" id="tk-action">
-        <button class="tk-face" onclick="tkToggle('tk-action')" aria-expanded="false">
-          <span class="tk-chip">FREE</span>
-          <h3>Action Sheet</h3>
-          <p>Turn a good session into dated, doable steps. If it needs more than three hours, it is a project: write the first step.</p>
-          <span class="tk-open">Open the tool <span class="tk-chev">&darr;</span></span>
-        </button>
-        <div class="tk-panel"><div><div class="tk-panel-in">
-          <p class="t-desc">The gap between a great session and nothing changing is usually this: no specific action, no date, no first step. Fill one row per action you genuinely intend to do, download the sheet, print it, tick things off.</p>
-          <div class="ws" data-tool="action"></div>
-          <a class="btn-line" href="/tools/action-sheet.html" download="action-sheet-tool.html">Download this tool (HTML)</a>
-          <p class="t-fine">This is a reflection tool, not a diagnostic. Your entries reset once you leave or refresh this page.</p>
-        </div></div></div>
+          <p class="disclaimer">This is a reflection tool, not a diagnostic. Your results reset once you leave or refresh this page.</p>
+        </div>
       </div>
     </div>
-    <div class="pdf-shelf">
-      <span class="sec-tag">Printable workbooks</span>
-      <h3 class="pdf-title">Print them. <span class="hl-blue">Write on them.</span></h3>
-      <p class="pdf-lead">Five A4 workbooks, ready to print or fill in on a tablet. Hand them to a client, or work through one yourself.</p>
-      <div class="pdf-grid">
-      <a class="pdf-card" href="/tools/pdf/the-worry-jar.pdf" download="the-worry-jar.pdf">
-        <span class="pdf-thumb"><img src="/tools/pdf/thumbs/the-worry-jar.jpg" width="420" height="594" alt="" loading="lazy" decoding="async"></span>
-        <span class="pdf-meta"><span class="pdf-tag">Overthinking &middot; 3 pages</span><span class="pdf-h">The Worry Jar</span><span class="pdf-d">Empty your head onto the page, then sort every worry into Do, Think or Drop. Includes a weekly log.</span><span class="pdf-dl">Download the PDF <span aria-hidden="true">&darr;</span></span></span>
-      </a>
-      <a class="pdf-card" href="/tools/pdf/coping-strategies.pdf" download="coping-strategies.pdf">
-        <span class="pdf-thumb"><img src="/tools/pdf/thumbs/coping-strategies.jpg" width="420" height="594" alt="" loading="lazy" decoding="async"></span>
-        <span class="pdf-meta"><span class="pdf-tag">Overthinking &middot; 4 pages</span><span class="pdf-h">Coping Strategies</span><span class="pdf-d">A wheel of twelve common ways we cope, which ones help and which ones cost you later. Plus a reflection page.</span><span class="pdf-dl">Download the PDF <span aria-hidden="true">&darr;</span></span></span>
-      </a>
-      <a class="pdf-card" href="/tools/pdf/purpose-crafting.pdf" download="purpose-crafting.pdf">
-        <span class="pdf-thumb"><img src="/tools/pdf/thumbs/purpose-crafting.jpg" width="420" height="594" alt="" loading="lazy" decoding="async"></span>
-        <span class="pdf-meta"><span class="pdf-tag">Work and meaning &middot; 5 pages</span><span class="pdf-h">Purpose Crafting</span><span class="pdf-d">Find meaning in work you cannot change, three ways: zoom out, zoom in and connect it to who you are.</span><span class="pdf-dl">Download the PDF <span aria-hidden="true">&darr;</span></span></span>
-      </a>
-      <a class="pdf-card" href="/tools/pdf/cultivating-optimism.pdf" download="cultivating-optimism.pdf">
-        <span class="pdf-thumb"><img src="/tools/pdf/thumbs/cultivating-optimism.jpg" width="420" height="594" alt="" loading="lazy" decoding="async"></span>
-        <span class="pdf-meta"><span class="pdf-tag">Mindset &middot; 7 pages</span><span class="pdf-h">Cultivating Optimism</span><span class="pdf-d">Seligman's ABCDE model as a guided worksheet. Catch the belief, argue with it, rewrite the moment.</span><span class="pdf-dl">Download the PDF <span aria-hidden="true">&darr;</span></span></span>
-      </a>
-      <a class="pdf-card" href="/tools/pdf/evoking-change.pdf" download="evoking-change.pdf">
-        <span class="pdf-thumb"><img src="/tools/pdf/thumbs/evoking-change.jpg" width="420" height="594" alt="" loading="lazy" decoding="async"></span>
-        <span class="pdf-meta"><span class="pdf-tag">For coaches &middot; 3 pages</span><span class="pdf-h">Evoking Change</span><span class="pdf-d">A coach's conversation cheat sheet: ten ways to help someone argue themselves toward change.</span><span class="pdf-dl">Download the PDF <span aria-hidden="true">&darr;</span></span></span>
-      </a>
-      </div>
-    </div>
-  </section>
-</div>
 
-<div class="wrap">
-  <section class="card">
-    <span class="sec-tag">The deeper bit</span>
-    <h2 class="tool-h">A tool is not <span class="hl">a transformation.</span></h2>
-    <p class="deep-p">Downloading a wheel takes ten seconds. Knowing what to do when a client scores two in career, nine in family, and starts defending the gap: that's the job.</p>
-    <div class="deep-split">
-      <div class="deep-box db-coach">
-        <span class="db-tag">Coaching for coaches</span>
-        <h3>You've got the tools.<br>Now what?</h3>
-        <p>I coach coaches on exactly this. When to reach for which tool, how to read what comes back, and how to turn a one-off exercise into momentum your clients actually keep.</p>
-        <ul class="db-list">
-          <li>Which tool for which client, and when</li>
-          <li>Reading the answers, not just collecting them</li>
-          <li>Coaching strategies if you're brand new</li>
-          <li>Finding your first clients and building from zero</li>
-        </ul>
-        <p class="deep-price">&pound;45 a session. No packages, no lock-in.</p>
-        <a class="btn btn-primary" href="/#book-form">Book a session <span class="dot">&rarr;</span></a>
-      </div>
-      <div class="deep-box db-web">
-        <span class="db-tag">My other business: Wee Sites</span>
-        <h3>Need a web<br>that works?</h3>
-        <p>I also hand-code websites for coaches, therapists and small businesses.</p>
-        <ul class="db-list">
-          <li>A hand-coded site, yours outright</li>
-          <li>No page builders, no platform rent</li>
-          <li>Stuck on a paying platform? I'll move you off it, free of drama</li>
-          <li>Say <span class="coach-code">coach101</span> and get 2 free coaching sessions on top</li>
-        </ul>
-        <p class="deep-price">&pound;199 flat. No monthly fees, ever.</p>
-        <a class="btn btn-primary" href="https://www.weesites.co.uk" rel="noopener">See the work at Wee Sites <span class="dot">&rarr;</span></a>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
-  <section class="foot-cta">
-    <h2 class="disp">Stuck doesn't scare me.</h2>
-    <p class="foot-sub">It just gives us somewhere to start.</p>
-  </section>
+  </div>
 </div>
 
 <footer>
-  <div class="foot-panel">
-    <div class="foot-top">
-      <div>
-        <div class="wordmark">coach kris<b>.</b></div>
-        <p class="foot-line">Life · Longevity · Business coaching, online by video, worldwide.</p>
-      </div>
-      <div class="foot-links">
-        <a href="/about.html">About me</a>
-        <a href="/focus.html">My focus</a>
-        <a href="/coaches.html">For coaches</a>
-        <a href="/blog.html">Blog</a>
-        <a href="https://www.instagram.com/kristian.sokol/" rel="noopener">Instagram</a>
-        <a href="https://coachcompare.com/coach/16039-kristian-sokol" rel="noopener">CoachCompare</a>
-        <a href="https://app.coach.me/CoachKris" rel="noopener">Coach.me</a>
-      </div>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">Kristian Sokol</p>
+      <p class="footer-tagline">Certified Life &amp; Longevity Coach.<br />Break the loop before it breaks you.</p>
     </div>
-    <div class="foot-cred">
-      <img src="/accreditations/cpd.png" alt="CPD accredited" width="50" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/nccap.png" alt="NCCAP accredited" width="49" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/cma.png" alt="CMA accredited" width="110" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/iphm.png" alt="IPHM accredited" width="91" height="47" loading="lazy" decoding="async">
-      <img src="/accreditations/icahp.png" alt="ICAHP accredited" width="70" height="47" loading="lazy" decoding="async">
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html#hero">Home</a></li>
+        <li><a href="index.html#story">About</a></li>
+        <li><a href="index.html#pillars">How I Help</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
     </div>
-    <div class="foot-fine">&copy; coach kris. 2026 · Sessions online, by video, worldwide. Usually 60 minutes.</div>
+    <div class="footer-col">
+      <h4>Find Me</h4>
+      <p style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warm-gold)" stroke-width="2" style="flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        NI, UK, ES
+      </p>
+      <p style="display:flex;align-items:center;gap:0.6rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warm-gold)" stroke-width="2" style="flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        Available worldwide online
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Kristian Sokol. All rights reserved.</p>
+    <p>ADHD-aware &middot; LGBTQ+ friendly &middot; Zero judgment, always</p>
   </div>
 </footer>
 
-
 <script>
-(function(){
-  var dots = document.getElementById('barDots');
-  var menu = document.getElementById('barMenu');
-  if(dots && menu){
-    dots.addEventListener('click', function(e){
-      e.stopPropagation();
-      var open = menu.classList.toggle('open');
-      dots.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function(e){
-      if(!menu.contains(e.target) && e.target !== dots){
-        menu.classList.remove('open');
-        dots.setAttribute('aria-expanded', 'false');
-      }
-    });
-    menu.addEventListener('click', function(e){
-      if(e.target.tagName === 'A'){
-        menu.classList.remove('open');
-        dots.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-})();
-</script>
-
-<script>
-function tkToggle(id) {
-  const card = document.getElementById(id);
-  const wasOpen = card.classList.contains('open');
-  document.querySelectorAll('.tk-tool').forEach(c => {
-    c.classList.remove('open');
-    c.querySelector('.tk-face').setAttribute('aria-expanded', 'false');
+  // Sticky nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
   });
-  if (!wasOpen) {
-    card.classList.add('open');
-    card.querySelector('.tk-face').setAttribute('aria-expanded', 'true');
-    if (window.__fpScale) setTimeout(window.__fpScale, 60);
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
   }
-}
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
 </script>
 
 <script>
@@ -1394,10 +746,10 @@ function buildSliders(containerId, categories, prefix) {
   const container = document.getElementById(containerId);
   container.innerHTML = categories.map((cat, i) => buildPillRow(cat, `${prefix}-${i}`, 1, 10, 5)).join('');
 }
-if (document.getElementById('wheelLifeSliders')) buildSliders('wheelLifeSliders', LIFE_CATEGORIES, 'life');
-if (document.getElementById('wheelBusinessSliders')) buildSliders('wheelBusinessSliders', BUSINESS_CATEGORIES, 'biz');
+buildSliders('wheelLifeSliders', LIFE_CATEGORIES, 'life');
+buildSliders('wheelBusinessSliders', BUSINESS_CATEGORIES, 'biz');
 
-if (document.getElementById('sleepPills')) document.getElementById('sleepPills').innerHTML = [
+document.getElementById('sleepPills').innerHTML = [
   buildPillRow('Average hours of sleep per night', 'sleepHours', 3, 10, 7),
   buildPillRow('Times you wake during the night', 'sleepWakes', 0, 6, 1),
   buildPillRow('Morning energy (1 = exhausted, 10 = refreshed)', 'sleepEnergy', 1, 10, 6),
@@ -1412,7 +764,7 @@ const BELIEF_PROMPTS = [
   "I don't have what it takes",
   "I'll never get out of this loop"
 ];
-if (document.getElementById('beliefRows')) document.getElementById('beliefRows').innerHTML = BELIEF_PROMPTS.map((prompt, i) => `
+document.getElementById('beliefRows').innerHTML = BELIEF_PROMPTS.map((prompt, i) => `
   <div class="belief-row">
     <div class="belief-field old">
       <label><span class="belief-num">${i+1}</span>Old Story</label>
@@ -1426,12 +778,12 @@ if (document.getElementById('beliefRows')) document.getElementById('beliefRows')
 `).join('');
 
 const COLOR = {
-  parchment: '#F7F6F2',
-  deepForest: '#141414',
-  warmGold: '#FF6B00',
-  slateMist: '#6E6A63',
-  sand: '#EFECE5',
-  seaGlass: '#D9D4CB'
+  parchment: '#F5F1EA',
+  deepForest: '#1C2823',
+  warmGold: '#C69E48',
+  slateMist: '#7A8A85',
+  sand: '#EBE6DA',
+  seaGlass: '#C1CEC9'
 };
 
 const CANVAS_W = 680;
@@ -1463,10 +815,10 @@ async function drawWheel(canvas, labels, values, title) {
   const ctx = setupCanvas(canvas);
 
   await Promise.all([
-    document.fonts.load('700 40px "Bricolage Grotesque"'),
-    document.fonts.load('700 15px "Instrument Sans"'),
-    document.fonts.load('600 13px "Instrument Sans"'),
-    document.fonts.load('700 22px "Bricolage Grotesque"')
+    document.fonts.load('italic 500 40px "Cormorant Garamond"'),
+    document.fonts.load('700 15px "Inter"'),
+    document.fonts.load('600 13px "Inter"'),
+    document.fonts.load('italic 500 22px "Cormorant Garamond"')
   ]);
 
   // background
@@ -1486,7 +838,7 @@ async function drawWheel(canvas, labels, values, title) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = COLOR.deepForest;
-  ctx.font = '700 40px "Bricolage Grotesque"';
+  ctx.font = 'italic 500 40px "Cormorant Garamond"';
   ctx.fillText(title, cx, 62);
   ctx.strokeStyle = COLOR.warmGold;
   ctx.lineWidth = 2.5;
@@ -1573,26 +925,26 @@ async function drawWheel(canvas, labels, values, title) {
     else { align = 'right'; baseline = 'middle'; }
 
     ctx.textAlign = align;
-    ctx.font = '700 16px "Instrument Sans"';
+    ctx.font = '700 16px "Inter"';
     ctx.fillStyle = COLOR.deepForest;
 
     if (baseline === 'bottom') {
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(labels[i], lx, ly - 6);
-      ctx.font = '600 13px "Instrument Sans"';
+      ctx.font = '600 13px "Inter"';
       ctx.fillStyle = COLOR.warmGold;
       ctx.fillText(values[i] + '/10', lx, ly - 24);
     } else if (baseline === 'top') {
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(labels[i], lx, ly + 18);
-      ctx.font = '600 13px "Instrument Sans"';
+      ctx.font = '600 13px "Inter"';
       ctx.fillStyle = COLOR.warmGold;
       ctx.fillText(values[i] + '/10', lx, ly + 36);
     } else {
       ctx.textBaseline = 'alphabetic';
       const xOffset = align === 'left' ? 12 : -12;
       ctx.fillText(labels[i], lx + xOffset, ly - 3);
-      ctx.font = '600 13px "Instrument Sans"';
+      ctx.font = '600 13px "Inter"';
       ctx.fillStyle = COLOR.warmGold;
       ctx.fillText(values[i] + '/10', lx + xOffset, ly + 16);
     }
@@ -1601,7 +953,7 @@ async function drawWheel(canvas, labels, values, title) {
   // footer watermark
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.font = '700 22px "Bricolage Grotesque"';
+  ctx.font = 'italic 500 22px "Cormorant Garamond"';
   ctx.fillStyle = COLOR.warmGold;
   ctx.fillText('coachkris.co.uk', cx, CANVAS_H - 30);
 }
@@ -1650,12 +1002,12 @@ function wrapText(ctx, text, maxWidth) {
 
 async function drawBeliefWorksheet(canvas, pairs) {
   await Promise.all([
-    document.fonts.load('700 40px "Bricolage Grotesque"'),
-    document.fonts.load('600 15px "Bricolage Grotesque"'),
-    document.fonts.load('700 15px "Instrument Sans"'),
-    document.fonts.load('italic 400 17px "Instrument Sans"'),
-    document.fonts.load('700 18px "Instrument Sans"'),
-    document.fonts.load('700 22px "Bricolage Grotesque"')
+    document.fonts.load('italic 500 40px "Cormorant Garamond"'),
+    document.fonts.load('italic 400 15px "Cormorant Garamond"'),
+    document.fonts.load('700 15px "Inter"'),
+    document.fonts.load('italic 400 17px "Inter"'),
+    document.fonts.load('700 18px "Inter"'),
+    document.fonts.load('italic 500 22px "Cormorant Garamond"')
   ]);
 
   const W = 760;
@@ -1673,9 +1025,9 @@ async function drawBeliefWorksheet(canvas, pairs) {
   let y = 190;
   const blocks = [];
   pairs.forEach((pair, i) => {
-    measure.font = 'italic 400 17px "Instrument Sans"';
+    measure.font = 'italic 400 17px "Inter"';
     const oldLines = wrapText(measure, pair.oldText || '(no answer given)', contentWidth - 40);
-    measure.font = '700 18px "Instrument Sans"';
+    measure.font = '700 18px "Inter"';
     const newLines = wrapText(measure, pair.newText || '(no answer given)', contentWidth - 40);
 
     const blockHeight = oldLabelH + (oldLines.length * oldLineH) + gapAfterOld + arrowH + newLabelH + (newLines.length * newLineH) + blockPadBottom;
@@ -1692,7 +1044,7 @@ async function drawBeliefWorksheet(canvas, pairs) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = COLOR.deepForest;
-  ctx.font = '700 40px "Bricolage Grotesque"';
+  ctx.font = 'italic 500 40px "Cormorant Garamond"';
   ctx.fillText('My Belief Shift', W / 2, 70);
 
   ctx.strokeStyle = COLOR.warmGold;
@@ -1702,7 +1054,7 @@ async function drawBeliefWorksheet(canvas, pairs) {
   ctx.lineTo(W / 2 + 34, 90);
   ctx.stroke();
 
-  ctx.font = '600 15px "Bricolage Grotesque"';
+  ctx.font = 'italic 400 15px "Cormorant Garamond"';
   ctx.fillStyle = COLOR.slateMist;
   ctx.fillText('Five patterns I am choosing to rewrite', W / 2, 122);
 
@@ -1716,19 +1068,19 @@ async function drawBeliefWorksheet(canvas, pairs) {
     ctx.fillStyle = COLOR.warmGold;
     ctx.fill();
     ctx.textAlign = 'center';
-    ctx.font = '700 15px "Instrument Sans"';
+    ctx.font = '700 15px "Inter"';
     ctx.fillStyle = COLOR.parchment;
     ctx.fillText(String(i + 1), padX + numBadgeR, by - 1);
 
     ctx.textAlign = 'left';
 
     // OLD STORY label
-    ctx.font = '700 12px "Instrument Sans"';
+    ctx.font = '700 12px "Inter"';
     ctx.fillStyle = '#B8695E';
     ctx.fillText('OLD STORY', contentX, by - 2);
     by += oldLabelH;
 
-    ctx.font = 'italic 400 17px "Instrument Sans"';
+    ctx.font = 'italic 400 17px "Inter"';
     ctx.fillStyle = COLOR.slateMist;
     block.oldLines.forEach(line => {
       ctx.fillText(line, contentX, by);
@@ -1753,12 +1105,12 @@ async function drawBeliefWorksheet(canvas, pairs) {
     by += arrowH;
 
     // NEW TRUTH label
-    ctx.font = '700 12px "Instrument Sans"';
+    ctx.font = '700 12px "Inter"';
     ctx.fillStyle = COLOR.warmGold;
     ctx.fillText('NEW TRUTH', contentX, by - 2);
     by += newLabelH;
 
-    ctx.font = '700 18px "Instrument Sans"';
+    ctx.font = '700 18px "Inter"';
     ctx.fillStyle = COLOR.deepForest;
     block.newLines.forEach(line => {
       ctx.fillText(line, contentX, by);
@@ -1777,7 +1129,7 @@ async function drawBeliefWorksheet(canvas, pairs) {
   });
 
   ctx.textAlign = 'center';
-  ctx.font = '700 22px "Bricolage Grotesque"';
+  ctx.font = 'italic 500 22px "Cormorant Garamond"';
   ctx.fillStyle = COLOR.warmGold;
   ctx.fillText('coachkris.co.uk', W / 2, H - 34);
 }
@@ -1866,364 +1218,22 @@ function calculateSleep() {
   document.getElementById('result-sleep').classList.add('show');
 }
 
-
-</script>
-<script>
-/* weekly planner v4 (embedded) */
-(function(){
-  const __sd=new Date();__sd.setDate(__sd.getDate()-((__sd.getDay()+6)%7));
-  const __fpSeed=__sd.toISOString().slice(0,10);
-const ORIGINAL = {
- weekStart:__fpSeed, title:'WEEKLY FRIDGE PLANNER', peopleCount:1, people:['Kris','Peter'],
- daily:[
-  {label:'Sleep score & time',kind:'line'}, {label:'VO2',kind:'line'},
-  {label:'Breakfast',kind:'check'}, {label:'Morning vitamins',kind:'check'}, {label:'Lunch',kind:'check'},
-  {label:'Work finished',kind:'check'}, {label:'Evening vitamins',kind:'check'}, {label:'Pre-sleep routine',kind:'check'},
-  {label:'Bed time',kind:'line'}
- ],
- activities:[{label:'Gym',badge:'NEW'},{label:'Sauna',badge:'NEW'},{label:'Run',badge:'NEW'},{label:'Walk',badge:''}],
- metrics:['Steps','Calories'],
- questions:['Was it a good day?','Something exciting happened?','Did I make time for good change?'],
- notesLabel:'Important / Do not forget',
- reflection:['What went well this week?','What could be better next week?','One thing I am proud of:','Focus for next week:']
-};
-let state=structuredClone(ORIGINAL);
-const $=id=>document.getElementById(id);
-  function __fpScale(){const stage=$('fp_stage');const paper=$('fp_paper');
-    if(!stage||!paper)return;const w=stage.clientWidth;if(!w)return;
-    const s=w/1123;paper.style.transform='scale('+s+')';stage.style.height=(794*s)+'px';}
-  window.__fpScale=__fpScale;window.addEventListener('resize',__fpScale);
-const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-function monday(dateStr){let d=new Date(dateStr+'T12:00:00');let day=d.getDay();d.setDate(d.getDate()+(day===0?-6:1-day));return d}
-function weekDates(){let m=monday(state.weekStart);return Array.from({length:7},(_,i)=>{let d=new Date(m);d.setDate(m.getDate()+i);return d})}
-function dayLabel(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}).replace(',','')}
-function rangeLabel(ds){let a=ds[0],b=ds[6];return `${a.getDate()} ${a.toLocaleDateString('en-GB',{month:'long'})} - ${b.getDate()} ${b.toLocaleDateString('en-GB',{month:'long'})} ${b.getFullYear()}`}
-function itemEditor(container,arr,isObject=false){let root=$(container);root.innerHTML='';arr.forEach((v,i)=>{let row=document.createElement('div');row.className='item';let inp=document.createElement('input');inp.type='text';inp.value=isObject?v.label:v;inp.oninput=()=>{if(isObject)v.label=inp.value;else arr[i]=inp.value;render()};row.appendChild(inp);for(const [txt,delta] of [['↑',-1],['↓',1]]){let b=document.createElement('button');b.className='btn small';b.textContent=txt;b.onclick=()=>{let j=i+delta;if(j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];sync()}};row.appendChild(b)}let del=document.createElement('button');del.className='btn small';del.textContent='×';del.onclick=()=>{arr.splice(i,1);sync()};row.appendChild(del);root.appendChild(row)})}
-function activityEditor(){let root=$('fp_activityList');root.innerHTML='';state.activities.forEach((v,i)=>{let row=document.createElement('div');row.className='item activity-item';let inp=document.createElement('input');inp.type='text';inp.value=v.label;inp.oninput=()=>{v.label=inp.value;render()};row.appendChild(inp);let toggle=document.createElement('label');toggle.className='newToggle'+(v.badge?' on':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!v.badge;cb.onchange=()=>{v.badge=cb.checked?'NEW':'';sync()};let tx=document.createElement('span');tx.textContent='NEW';toggle.append(cb,tx);row.appendChild(toggle);for(const [txt,delta] of [['↑',-1],['↓',1]]){let b=document.createElement('button');b.className='btn small';b.textContent=txt;b.onclick=()=>{let j=i+delta;if(j>=0&&j<state.activities.length){[state.activities[i],state.activities[j]]=[state.activities[j],state.activities[i]];sync()}};row.appendChild(b)}let del=document.createElement('button');del.className='btn small';del.textContent='×';del.onclick=()=>{state.activities.splice(i,1);sync()};row.appendChild(del);root.appendChild(row)})}
-function renderControls(){
- $('fp_weekStart').value=state.weekStart;$('fp_peopleCount').value=String(state.peopleCount);$('fp_title').value=state.title;$('fp_notesLabel').value=state.notesLabel;
- let pn=$('fp_peopleNames');pn.innerHTML='';for(let i=0;i<state.peopleCount;i++){let lab=document.createElement('label');lab.textContent=`Person ${i+1} name`;let inp=document.createElement('input');inp.type='text';inp.value=state.people[i]||'';inp.oninput=()=>{state.people[i]=inp.value;render()};pn.append(lab,inp)}
- itemEditor('fp_dailyList',state.daily,true);activityEditor();itemEditor('fp_metricList',state.metrics);itemEditor('fp_questionList',state.questions);itemEditor('fp_reflectionList',state.reflection)
-}
-function editable(text,kind,index){return `<span class="inline-edit" contenteditable="true" spellcheck="false" data-kind="${kind}" data-index="${index??''}">${esc(text)}</span>`}
-function personWrap(htmlFn,cls=''){
- if(state.peopleCount===1)return htmlFn(0);
- return `<div class="peopleCell two">${[0,1].map(i=>`<div class="personPart ${cls}">${htmlFn(i)}</div>`).join('')}</div>`
-}
-function cell(content,cls=''){return `<td class="${cls}">${content}</td>`}
-function render(){
- let ds=weekDates(),paper=$('fp_paper');
- let peopleHeader=state.peopleCount===2?`<tr><th></th>${ds.map(()=>`<th class="peopleHead"><div class="peopleHeadGrid"><span>${esc(state.people[0]||'Person 1')}</span><span>${esc(state.people[1]||'Person 2')}</span></div></th>`).join('')}</tr>`:'';
- let rows='';
- state.daily.forEach((r,i)=>{let cls=r.kind==='line'?'row-line':'row-check';let cells=ds.map(()=>cell(personWrap(()=>r.kind==='line'?'<span class="line centerline"></span>':'<span class="check"></span>'))).join('');rows+=`<tr class="${cls}"><td>${editable(r.label,'daily',i)}</td>${cells}</tr>`});
- rows+=`<tr class="row-sep"><td colspan="8"></td></tr>`;
- state.activities.forEach((r,i)=>{let cells=ds.map(()=>cell(personWrap(()=>'<span class="check"></span><span class="line"></span>','activity'))).join('');rows+=`<tr class="row-activity"><td>${editable(r.label,'activity',i)}${r.badge?`<span class="badge">${esc(r.badge)}</span>`:''}</td>${cells}</tr>`});
- let metricCells=ds.map(()=>cell(personWrap(pi=>`<div class="${state.peopleCount===2?'metricwrap':''}">${state.peopleCount===2?`<div class="personTag">${esc(state.people[pi]||'')}</div>`:''}${state.metrics.map((m,mi)=>`<div class="metric"><span>${editable(m,'metric',mi)}</span><span class="line"></span></div>`).join('')}</div>`))).join('');
- rows+=`<tr class="row-end"><td>End of the day</td>${metricCells}</tr>`;
- state.questions.forEach((q,i)=>{let tall=q.length>22?' tall':'';let cells=ds.map(()=>cell(personWrap(()=>'<span class="yn">Y / N</span>'))).join('');rows+=`<tr class="row-q${tall}"><td>${editable(q,'question',i)}</td>${cells}</tr>`});
- let notes=ds.map(()=>cell(personWrap(()=>'<div class="notes"><span class="line"></span><span class="line"></span><span class="line"></span></div>'))).join('');
- rows+=`<tr class="row-notes"><td><strong>${editable(state.notesLabel,'notes')}</strong></td>${notes}</tr>`;
- paper.innerHTML=`<div class="header"><h1>${editable(state.title,'title')}</h1><div class="range">${rangeLabel(ds)}</div></div><table class="planner"><colgroup><col class="label">${'<col>'.repeat(7)}</colgroup><thead><tr><th>Habit / Activity</th>${ds.map(d=>`<th>${dayLabel(d)}</th>`).join('')}</tr>${peopleHeader}</thead><tbody>${rows}</tbody></table><section class="reflection"><div class="reflectionTitle">REFLECTION</div><div class="reflectionGrid">${state.reflection.map((r,i)=>`<div class="reflectionBox"><div class="prompt">${editable(r,'reflection',i)}</div><span class="line"></span><span class="line"></span><span class="line"></span></div>`).join('')}</div></section>`;
- bindInline();
-}
-function bindInline(){document.querySelectorAll('#fp .inline-edit').forEach(el=>{el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}};el.onblur=()=>{let k=el.dataset.kind,i=Number(el.dataset.index),v=el.textContent.trim();if(k==='title')state.title=v;else if(k==='notes')state.notesLabel=v;else if(k==='daily')state.daily[i].label=v;else if(k==='activity')state.activities[i].label=v;else if(k==='metric')state.metrics[i]=v;else if(k==='question')state.questions[i]=v;else if(k==='reflection')state.reflection[i]=v;renderControls();render()}})}
-function sync(){renderControls();render()}
-$('fp_weekStart').onchange=e=>{state.weekStart=e.target.value;render()};$('fp_peopleCount').onchange=e=>{state.peopleCount=+e.target.value;sync()};$('fp_title').oninput=e=>{state.title=e.target.value;render()};$('fp_notesLabel').oninput=e=>{state.notesLabel=e.target.value;render()};
-$('fp_addDaily').onclick=()=>{state.daily.push({label:'New routine',kind:'check'});sync()};$('fp_addActivity').onclick=()=>{state.activities.push({label:'New activity',badge:''});sync()};$('fp_addMetric').onclick=()=>{state.metrics.push('New metric');sync()};$('fp_addQuestion').onclick=()=>{state.questions.push('New question?');sync()};
-$('fp_printBtn').onclick=()=>{document.activeElement&&document.activeElement.blur();
-  document.body.classList.add('fp-printing');
-  const st=document.createElement('style');st.id='fp_pg';
-  st.textContent='@media print{@page{size:A4 landscape;margin:0}}';
-  document.head.appendChild(st);
-  setTimeout(()=>window.print(),80);};
-window.addEventListener('afterprint',()=>{document.body.classList.remove('fp-printing');const st=document.getElementById('fp_pg');if(st)st.remove();});$('fp_saveBtn').onclick=()=>{localStorage.setItem('fridgePlannerV2',JSON.stringify(state));alert('Saved in this browser.')};$('fp_resetBtn').onclick=()=>{state=structuredClone(ORIGINAL);localStorage.removeItem('fridgePlannerV2');sync()};
-try{let saved=localStorage.getItem('fridgePlannerV2');if(saved)state=JSON.parse(saved)}catch(e){}
-sync();
-
-__fpScale();
-})();
-</script>
-
-<script>
-/* Toolkit access gate: one signup, everything unlocks. Remembers returning visitors. */
-(function(){
-  var KEY = 'ck_toolkit_ok';
-  var loadedAt = Date.now();
-  var gate = document.getElementById('tkGate');
-  var grid = document.querySelector('.tk-grid');
-  var shelf = document.querySelector('.pdf-shelf');
-  var form = document.getElementById('tkForm');
-  if(!gate || !grid || !form) return;
-
-  function unlock(){
-    gate.classList.remove('on');
-    grid.style.display = '';
-    if(shelf) shelf.style.display = '';
-    try{ localStorage.setItem(KEY, '1'); }catch(e){}
-  }
-  function fakeSuccess(){ /* bot or time-trap: pretend it worked, send nothing */
-    form.style.display = 'none';
-    document.getElementById('tkDone').classList.add('show');
-    unlock();
-  }
-  if(localStorage.getItem(KEY) === '1'){ unlock(); } else { grid.style.display = 'none'; if(shelf) shelf.style.display = 'none'; }
-
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var first = document.getElementById('tkFirst').value.trim();
-    var last = document.getElementById('tkLast').value.trim();
-    var email = document.getElementById('tkEmail').value.trim();
-    var gotcha = form.querySelector('.hp').value;
-    var err = document.getElementById('tkErr');
-    err.classList.remove('show');
-    if(gotcha){ fakeSuccess(); return; }                       /* honeypot */
-    if(Date.now() - loadedAt < 6000){ fakeSuccess(); return; } /* time trap */
-    if(!first || !last || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-      err.textContent = 'Pop in your first name, surname and a real email address, then try again.';
-      err.classList.add('show');
-      return;
-    }
-    var data = new FormData(form);
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST', body: data, headers: { 'Accept': 'application/json' }
-    }).then(function(r){ if(r.ok){ fakeSuccess(); } else { throw new Error('bad status'); } })
-      .catch(function(){ err.textContent = "That didn't go through. Try again in a moment.";
-        err.classList.add('show'); });
+function showCategory(cat) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+  document.querySelectorAll('.tool-card').forEach(c => {
+    c.style.display = c.dataset.cat === cat ? 'block' : 'none';
   });
-})();
+}
+document.querySelectorAll('.cat-pill').forEach(p => p.addEventListener('click', () => showCategory(p.dataset.cat)));
+showCategory('life');
+
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
 </script>
-<script>
-/* Worksheet tools: Idea Blitz, Goal Interrogation, Action Sheet. Self-contained, no storage. */
-(function(){
-  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-  function val(sel, root){ var el = root.querySelector(sel); return el ? el.value.trim() : ""; }
-  function checked(sel, root){ var el = root.querySelector(sel); return !!(el && el.checked); }
-  function el(html){ var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
-  function downloadSheet(filename, doc){
-    var blob = new Blob([doc], {type:"text/html"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-  }
-  function sheetDoc(title, tagline, bodyHtml){
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-      + '<title>' + esc(title) + ' | coach kris.</title>'
-      + '<style>'
-      + '@page{size:A4; margin:12mm;}'
-      + 'body{font-family:"Instrument Sans",ui-sans-serif,system-ui,sans-serif; color:#141414; margin:0; padding:22px; background:#fff;}'
-      + '.sk-head{display:flex; justify-content:space-between; align-items:baseline; border-bottom:3px solid #141414; padding-bottom:10px; margin-bottom:18px;}'
-      + '.sk-mark{font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif; font-weight:800; font-size:1.3rem;}'
-      + '.sk-title{font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif; font-weight:800; font-size:1.05rem; color:#CC5500;}'
-      + 'h2{font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif; font-size:1.35rem; margin:0 0 4px;}'
-      + '.sk-tag{color:#6E6A63; font-size:.9rem; margin:0 0 16px;}'
-      + '.sk-label{font-weight:700; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:#CC5500; margin:14px 0 4px;}'
-      + '.sk-line{border:1.5px dashed #C9C4BA; border-radius:10px; padding:9px 12px; min-height:44px; font-size:.95rem; white-space:pre-wrap;}'
-      + '.sk-line.empty{color:#A9A49A;}'
-      + '.sk-pick{display:inline-block; margin-top:8px; font-size:.78rem; font-weight:700; color:' + "'#141414'" + '; border:1.5px solid #141414; border-radius:999px; padding:3px 10px;}'
-      + '.sk-foot{border-top:1.5px solid #EAE7E0; margin-top:22px; padding-top:10px; color:#6E6A63; font-size:.78rem;}'
-      + '.sk-foot b{color:#141414;}'
-      + '.sk-print{display:block; margin:16px auto 0; background:#0038FF; color:#fff; border:none; font:inherit; font-weight:700; padding:11px 20px; border-radius:999px; cursor:pointer;}'
-      + '@media print{.sk-print{display:none;} body{padding:0;}}'
-      + '</style></head><body>'
-      + '<div class="sk-head"><span class="sk-mark">coach kris<b>.</b></span><span class="sk-title">' + esc(title) + '</span></div>'
-      + '<h2>' + esc(title) + '</h2><p class="sk-tag">' + esc(tagline) + '</p>'
-      + bodyHtml
-      + '<div class="sk-foot">A free coaching tool from <b>coachkris.co.uk</b>. For coaches and their clients. More free tools on the For coaches page.</div>'
-      + '<button class="sk-print" onclick="window.print()">Print this sheet</button>'
-      + '</body></html>';
-  }
-  function nd(root){ var n = val(".ws-name", root), d = val(".ws-date", root); var p = []; if(n) p.push(n); if(d) p.push(d); return p.join(" / "); }
-  function blank(v, ph){ return v ? '<div class="sk-line">' + esc(v) + '</div>' : '<div class="sk-line empty">' + esc(ph) + '</div>'; }
 
-  var BLITZ_PROMPTS = [
-    "The obvious one you keep not doing.",
-    "The tiny one you could start tomorrow.",
-    "The one you would tell a friend to try.",
-    "The uncomfortable one that would actually work.",
-    "The bold one you nearly did not write down."
-  ];
-
-  function blitzRender(root){
-    var rows = BLITZ_PROMPTS.map(function(p, i){
-      return '<div class="ws-row" data-kind="idea">'
-        + '<span class="ws-prompt">' + (i+1) + '. ' + esc(p) + '</span>'
-        + '<input class="ws-idea" type="text" placeholder="Your idea, half-formed is fine">'
-        + '<label class="ws-pick"><input type="checkbox" class="ws-do">This one, I will do it</label>'
-        + '</div>';
-    }).join("");
-    root.innerHTML =
-        '<div class="ws-grid"><div class="ws-field"><label>Your name (optional)</label><input class="ws-name" type="text" autocomplete="name"></div>'
-      + '<div class="ws-field"><label>Date</label><input class="ws-date" type="date"></div></div>'
-      + '<div class="ws-field ws-goal"><label>The goal or change. Finish it: I want to...</label><input class="ws-goal-in" type="text" placeholder="I want to..."></div>'
-      + '<div class="ws-rows">' + rows + '</div>'
-      + '<button class="ws-add" type="button">+ Add another idea</button>'
-      + '<p class="ws-count"></p>'
-      + '<button class="btn-tool ws-go" type="button">Download my sheet (HTML)</button>'
-      + '<p class="t-fine">Brainstorming, not commitment. Your entries reset when you leave or refresh this page.</p>';
-    var rowsBox = root.querySelector(".ws-rows");
-    root.querySelector(".ws-add").addEventListener("click", function(){
-      if(root.querySelectorAll(".ws-row").length >= 10) return;
-      rowsBox.appendChild(el('<div class="ws-row extra" data-kind="idea">'
-        + '<span class="ws-prompt ws-free">Another one, whatever it is.</span>'
-        + '<input class="ws-idea" type="text" placeholder="Your idea">'
-        + '<label class="ws-pick"><input type="checkbox" class="ws-do">This one, I will do it</label></div>'));
-      updateCount();
-    });
-    function updateCount(){
-      var picked = root.querySelectorAll(".ws-do:checked").length;
-      var total = root.querySelectorAll(".ws-row").length;
-      root.querySelector(".ws-count").textContent = total + " ideas, " + picked + " picked to actually do.";
-    }
-    root.addEventListener("change", function(ev){ if(ev.target.classList.contains("ws-do")) updateCount(); });
-    root.addEventListener("input", function(ev){ if(ev.target.classList.contains("ws-idea")) updateCount(); });
-    root.querySelector(".ws-go").addEventListener("click", function(){
-      var ideas = [];
-      root.querySelectorAll(".ws-row").forEach(function(r, i){
-        var t = r.querySelector(".ws-idea").value.trim();
-        var p = r.querySelector(".ws-prompt").textContent.replace(/^\d+\.\s*/, "");
-        if(t || r.querySelector(".ws-do").checked) ideas.push({prompt: p, text: t, do: r.querySelector(".ws-do").checked});
-      });
-      var body = '<div class="sk-label">Name and date</div>' + blank(nd(root), "Your name / the date")
-        + '<div class="sk-label">I want to...</div>' + blank(val(".ws-goal-in", root), "Write the goal here")
-        + '<div class="sk-label">Ideas</div>';
-      ideas.forEach(function(x){
-        body += '<p style="margin:10px 0 2px; font-weight:600;">' + esc(x.prompt) + '</p>' + blank(x.text, " ");
-        if(x.do) body += '<span class="sk-pick">I WILL DO THIS ONE</span>';
-      });
-      body += '<div class="sk-label">Now circle, or tick, the keepers</div><div class="sk-line empty">Which of these are you actually doing? Write them below.</div>';
-      downloadSheet("my-idea-blitz.html", sheetDoc("Idea Blitz", "Five honest moves for one goal. Nothing you wrote was a promise.", body));
-    });
-  }
-
-  var GOAL_GROUPS = [
-    { name: "The outcome", qs: [
-      "What do you actually want? Not what sounds nice. What you want.",
-      "What does done look like, exactly?",
-      "If nothing changes, what does that cost you? Honestly.",
-      "Why now, and not last year or next year?",
-      "When you get there, who benefits, and who is surprised?"
-    ]},
-    { name: "The why", qs: [
-      "Why this goal, deep down? What is it standing on?",
-      "Does it fit the life you are actually building, or the one you think you should want?",
-      "Say the goal out loud. What does your gut do?",
-      "Whose voice is in your head when you doubt it?"
-    ]},
-    { name: "Say it right", qs: [
-      "Say it in the positive. What are you moving toward, not away from?",
-      "Say it in one sentence a stranger would understand.",
-      "What version of this goal is for you, and not for your audience?",
-      "What would make this goal ten percent braver?"
-    ]},
-    { name: "Make it survive contact", qs: [
-      "Specific: what exactly will you do, or achieve?",
-      "Measurable: what number, event or evidence settles it?",
-      "Actionable: which parts depend only on you?",
-      "Realistic: is this doable in the time you have, with the life you have?",
-      "Time-bound: when is the deadline, and what makes it real?"
-    ]},
-    { name: "Commitment", qs: [
-      "What is the first step, small enough to be almost embarrassing?",
-      "What will you drop, or say no to, to make room?",
-      "Who holds you to this, and what happens if you slip?"
-    ]}
-  ];
-
-  function goalRender(root){
-    var n = 0;
-    var html = '<div class="ws-grid"><div class="ws-field"><label>Your name (optional)</label><input class="ws-name" type="text" autocomplete="name"></div>'
-      + '<div class="ws-field"><label>Date</label><input class="ws-date" type="date"></div></div>'
-      + '<div class="ws-field ws-goal"><label>The goal, in one sentence</label><input class="ws-goal-in" type="text" placeholder="I want to..."></div>';
-    GOAL_GROUPS.forEach(function(g){
-      html += '<div class="ws-group"><h4>' + esc(g.name) + '</h4>';
-      g.qs.forEach(function(q){ n++;
-        html += '<div class="ws-q"><span class="ws-qnum">' + n + '</span><div class="ws-field"><label>' + esc(q) + '</label>'
-          + '<textarea class="ws-a" rows="2" placeholder="Your honest answer"></textarea></div></div>';
-      });
-      html += '</div>';
-    });
-    html += '<p class="ws-count"></p><button class="btn-tool ws-go" type="button">Download my sheet (HTML)</button>'
-      + '<p class="t-fine">A goal that survives all 21 has earned your time. Your entries reset when you leave or refresh this page.</p>';
-    root.innerHTML = html;
-    function updateCount(){
-      var done = root.querySelectorAll(".ws-a").length ? Array.prototype.filter.call(root.querySelectorAll(".ws-a"), function(t){ return t.value.trim(); }).length : 0;
-      root.querySelector(".ws-count").textContent = done + " of 21 answered.";
-    }
-    root.addEventListener("input", function(ev){ if(ev.target.classList.contains("ws-a")) updateCount(); });
-    root.querySelector(".ws-go").addEventListener("click", function(){
-      var body = '<div class="sk-label">Name and date</div>' + blank(nd(root), "Your name / the date")
-        + '<div class="sk-label">The goal, in one sentence</div>' + blank(val(".ws-goal-in", root), "Write the goal here");
-      var i = 0;
-      GOAL_GROUPS.forEach(function(g){
-        body += '<div class="sk-label">' + esc(g.name) + '</div>';
-        g.qs.forEach(function(q){ i++;
-          var a = root.querySelectorAll(".ws-a")[i-1].value.trim();
-          body += '<p style="margin:10px 0 2px; font-weight:600;">' + i + '. ' + esc(q) + '</p>' + blank(a, " ");
-        });
-      });
-      downloadSheet("my-goal-interrogation.html", sheetDoc("Goal Interrogation", "21 questions your goal has to survive before you commit to it.", body));
-    });
-  }
-
-  function actionRender(root){
-    function rowHtml(){
-      return '<div class="ws-row" data-kind="action">'
-        + '<div class="ws-ar"><div class="ws-field"><label>The action</label><input class="ws-act" type="text" placeholder="What will you do?"></div>'
-        + '<div class="ws-field"><label>First step, if it is a big one</label><input class="ws-step" type="text" placeholder="What comes first?"></div></div>'
-        + '<div class="ws-ar2"><div class="ws-field"><label>By when</label><input class="ws-when" type="date"></div>'
-        + '<div class="ws-field"><label>Time it needs</label><input class="ws-time" type="text" placeholder="30 min, 1 hour..."></div>'
-        + '<label class="ws-pick ws-pick-act"><input type="checkbox" class="ws-do">I will actually do this</label></div>'
-        + '</div>';
-    }
-    root.innerHTML =
-        '<div class="ws-grid"><div class="ws-field"><label>Your name (optional)</label><input class="ws-name" type="text" autocomplete="name"></div>'
-      + '<div class="ws-field"><label>Date</label><input class="ws-date" type="date"></div></div>'
-      + '<p class="ws-note">Two rules. One: only actions you genuinely intend to do. Two: if it needs more than about three hours, it is not an action, it is a project. Ask "what is the first step?" and write that, or time-box it: thirty focused minutes and see how far you get.</p>'
-      + '<div class="ws-rows">' + rowHtml() + rowHtml() + rowHtml() + '</div>'
-      + '<button class="ws-add" type="button">+ Add another action</button>'
-      + '<p class="ws-count"></p>'
-      + '<button class="btn-tool ws-go" type="button">Download my sheet (HTML)</button>'
-      + '<p class="t-fine">Print it, stick it somewhere you will see it, tick things off. Your entries reset when you leave or refresh this page.</p>';
-    var rowsBox = root.querySelector(".ws-rows");
-    root.querySelector(".ws-add").addEventListener("click", function(){
-      if(root.querySelectorAll(".ws-row").length >= 8) return;
-      rowsBox.appendChild(el(rowHtml()));
-      updateCount();
-    });
-    function updateCount(){
-      var picked = root.querySelectorAll(".ws-do:checked").length;
-      var total = root.querySelectorAll(".ws-row").length;
-      root.querySelector(".ws-count").textContent = total + " actions, " + picked + " promised.";
-    }
-    root.addEventListener("change", function(ev){ if(ev.target.classList.contains("ws-do")) updateCount(); });
-    root.querySelector(".ws-go").addEventListener("click", function(){
-      var rows = [];
-      root.querySelectorAll(".ws-row").forEach(function(r){
-        var act = r.querySelector(".ws-act").value.trim();
-        var step = r.querySelector(".ws-step").value.trim();
-        var when = r.querySelector(".ws-when").value;
-        var time = r.querySelector(".ws-time").value.trim();
-        var doIt = r.querySelector(".ws-do").checked;
-        if(act || step || when || time || doIt) rows.push({act: act, step: step, when: when, time: time, do: doIt});
-      });
-      var body = '<div class="sk-label">Name and date</div>' + blank(nd(root), "Your name / the date");
-      if(!rows.length){ body += '<div class="sk-label">Actions</div>' + blank("", "Your actions go here"); }
-      rows.forEach(function(x, i){
-        body += '<p style="margin:14px 0 2px; font-weight:700;">Action ' + (i+1) + (x.do ? ' <span class="sk-pick">COMMITTED</span>' : '') + '</p>'
-          + blank(x.act, "The action")
-          + (x.step ? '<div class="sk-label" style="margin-top:8px;">First step</div>' + blank(x.step, " ") : '')
-          + '<p style="margin:8px 0 0; font-size:.85rem; color:#6E6A63;">By when: <b>' + esc(x.when || "no date yet") + '</b> &middot; Time it needs: <b>' + esc(x.time || "not set") + '</b></p>';
-      });
-      body += '<div class="sk-label">Done?</div><div class="sk-line empty">Tick them off as you go. Then enjoy being someone who does what they said.</div>';
-      downloadSheet("my-action-sheet.html", sheetDoc("Action Sheet", "From a good conversation to dated, doable steps.", body));
-    });
-  }
-
-  var RENDERERS = { blitz: blitzRender, goal: goalRender, action: actionRender };
-  document.querySelectorAll(".ws[data-tool]").forEach(function(w){ var r = RENDERERS[w.getAttribute("data-tool")]; if(r) r(w); });
-})();
-</script>
 </body>
 </html>
