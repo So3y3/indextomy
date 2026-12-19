@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>coach kris. Legend (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="prefetch" href="/"><link rel="prefetch" href="/looks/baddest.html">
+<style>
+:root { --peach: #FFEBD6; --cream: #FFF8EF; --ink: #141414; --orange: #FF6B00; --blue: #0038FF; --soft: #6E6A63; --pad: clamp(18px, 4.5vw, 56px); --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Instrument Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { overflow-x: clip; }
+body { background: var(--peach); color: var(--ink); font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border-radius: 999px; background: var(--ink); color: var(--cream); font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; transition: translate .15s ease, background-color .15s ease; }
+.btn:hover { background: var(--blue); translate: 0 -2px; }
+.btn:active { translate: 0 1px; }
+.btn--orange { background: var(--orange); color: var(--ink); }
+.btn--orange:hover { background: var(--ink); color: var(--cream); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.sticker { display: inline-block; font: 800 15px/1 var(--display); padding: 9px 14px; border-radius: 999px; background: var(--cream); border: 2px solid var(--ink); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; gap: 16px; }
+.logo { font: 800 24px/1 var(--display); letter-spacing: -.04em; text-decoration: none; }
+.logo b { color: var(--orange); }
+.top nav { display: flex; gap: 26px; font-weight: 600; font-size: 15px; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--blue); }
+@media (max-width: 760px) { .top nav { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="#top">coach kris<b>.</b></a><nav aria-label="Main"><a href="#how">How I work</a><a href="#moments">Moments</a><a href="#fans">Clients say</a><a href="#price">Price</a></nav><a class="btn" style="height:44px;padding:0 20px;font-size:15px" href="#price">Book a session</a></div></header>
+
+<style>
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(24px, 4vw, 56px) clamp(56px, 8vw, 110px); }
+.hero .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .tags .sticker:nth-child(2) { background: var(--orange); rotate: -2deg; }
+.hero .tags .sticker:nth-child(3) { background: var(--blue); color: var(--cream); rotate: 1.5deg; }
+.hero h1 { font-size: clamp(48px, 6.6vw, 100px); margin-top: 22px; }
+.swoosh { display: inline-block; background: var(--orange); color: #fff; padding: .02em .18em .08em; border-radius: .2em; rotate: -2.5deg; margin-top: .08em; }
+.hero .lede { margin-top: 26px; font-size: clamp(17px, 1.5vw, 20px); max-width: 32em; }
+.hero .cta { margin-top: 28px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hero .cta small { font-weight: 600; color: var(--soft); }
+/* the legend card */
+.deck { perspective: 1200px; display: grid; place-items: center; }
+.card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; width: min(100%, 400px); aspect-ratio: 5 / 7; border-radius: 22px; background: var(--blue); border: 3px solid var(--ink); padding: 14px; box-shadow: 14px 16px 0 var(--ink); transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-3deg); transform-style: preserve-3d; transition: transform .25s ease-out; color: var(--cream); display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: 19px; pointer-events: none; mix-blend-mode: color-dodge; opacity: .55; background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.75), transparent 38%), linear-gradient(115deg, transparent 20%, rgba(255,107,0,.5) 36%, rgba(0,255,200,.35) 48%, rgba(255,0,180,.35) 58%, transparent 72%); background-size: 100% 100%, 220% 220%; background-position: center, var(--mx) var(--my); }
+.card .head { display: flex; justify-content: space-between; align-items: center; font: 800 16px/1 var(--display); }
+.card .head span:last-child { background: var(--orange); color: var(--ink); padding: 6px 10px; border-radius: 999px; font-size: 13px; }
+.card .pic { border-radius: 14px; overflow: hidden; border: 3px solid var(--ink); background: var(--peach); }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; }
+.card .name { display: flex; justify-content: space-between; align-items: end; }
+.card .name b { font: 800 44px/.9 var(--display); letter-spacing: -.04em; }
+.card .name small { font-weight: 600; font-size: 13px; text-align: right; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 13px; }
+.stats div { background: rgba(255,248,239,.14); border-radius: 10px; padding: 7px 9px; }
+.stats b { display: block; font: 800 17px/1.1 var(--display); }
+.hint { margin-top: 26px; font-size: 13px; color: var(--soft); text-align: center; }
+@media (max-width: 880px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .deck { order: -1; } .card { width: min(86vw, 340px); } }
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="tags"><span class="sticker">Life</span><span class="sticker">Longevity</span><span class="sticker">Business coach</span></div>
+    <h1>You know what you want. <span class="swoosh">Let's go get it.</span></h1>
+    <p class="lede">I'm not here to help you avoid discomfort. I'm here to get curious about it, expose what's driving it, and use what we find to move you towards where you want to go.</p>
+    <div class="cta"><a class="btn btn--orange" href="#price">Book a session</a><small>First discovery session is free</small></div>
+  </div>
+  <div class="deck">
+    <div class="card" id="card">
+      <div class="head"><span>coach kris.</span><span>Legend</span></div>
+      <div class="pic"><img src="/kris-face-b.jpg" alt="Kris pulling a face at the camera" width="480" height="480"></div>
+      <div>
+        <div class="name"><b>Kris</b><small>Life, longevity<br>and business coach</small></div>
+        <div class="stats" style="margin-top:10px">
+          <div><b>Certified</b>coach</div><div><b>Top 17</b>longevity</div>
+          <div><b>ADHD</b>aware</div><div><b>£45</b>an hour</div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Move over the card. It shines.</p>
+  </div>
+</div></section>
+
+<style>
+.marquee { background: var(--ink); color: var(--cream); overflow: hidden; white-space: nowrap; rotate: -1.5deg; margin: 0 -20px; }
+.marquee div { display: inline-block; padding: 16px 0; animation: m 34s linear infinite; font: 800 26px/1 var(--display); letter-spacing: -.02em; }
+.marquee span { margin: 0 20px; } .marquee span:nth-child(3n+2) { color: var(--orange); } .marquee span:nth-child(3n) { color: #7d97ff; }
+@keyframes m { to { transform: translateX(-50%); } }
+</style>
+<div class="marquee" aria-hidden="true"><div><span>Adaptive coaching</span><span>NLP-informed</span><span>Perspective shifter</span><span>Challenge with purpose</span><span>Creative problem-solver</span><span>Adaptive coaching</span><span>NLP-informed</span><span>Perspective shifter</span><span>Challenge with purpose</span><span>Creative problem-solver</span></div></div>
+
+<style>
+.hear { padding-block: clamp(70px, 10vw, 140px); }
+.hear .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.bubble { position: relative; background: var(--cream); border: 3px solid var(--ink); border-radius: 36px; padding: clamp(28px, 4vw, 52px); box-shadow: 10px 10px 0 var(--ink); }
+.bubble::after { content: ""; position: absolute; left: 60px; bottom: -28px; width: 40px; height: 40px; background: var(--cream); border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); rotate: 45deg; }
+.bubble small { font-weight: 700; color: var(--soft); }
+.bubble p { font: 800 clamp(30px, 4.2vw, 58px)/1.02 var(--display); letter-spacing: -.035em; margin-top: 10px; }
+.bubble p span { color: var(--blue); }
+.hear .side p + p { margin-top: 14px; }
+@media (max-width: 880px) { .hear .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section class="hear"><div class="wrap">
+  <div class="bubble"><small>The thing I hear most</small><p>"That's just who I am" might be an old conclusion <span>wearing your name.</span></p></div>
+  <div class="side"><p>A belief repeated long enough stops sounding like a belief. It starts sounding like identity. But familiar doesn't mean true.</p><p>When I hear "that's just who I am," I want to know: is it? Is it carved into your bones, or is it a belief you've repeated so often it started to feel like identity?</p></div>
+</div></section>
+
+<style>
+.how { background: var(--blue); color: var(--cream); padding-block: clamp(70px, 10vw, 130px); border-radius: 44px 44px 0 0; }
+.how h2 { font-size: clamp(42px, 6vw, 86px); max-width: 12ch; }
+.moves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+.move { background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 26px; padding: 26px; box-shadow: 8px 8px 0 var(--ink); transition: rotate .25s ease, translate .25s ease; }
+.move:nth-child(1) { rotate: -1.5deg; } .move:nth-child(2) { rotate: 1deg; translate: 0 18px; } .move:nth-child(3) { rotate: -.5deg; }
+.move:hover { rotate: 0deg; translate: 0 -6px; }
+.move .l { width: 76px; height: 76px; border-radius: 50%; background: var(--orange); border: 3px solid var(--ink); display: grid; place-items: center; font: 800 40px/1 var(--display); }
+.move:nth-child(2) .l { background: var(--peach); } .move:nth-child(3) .l { background: var(--blue); color: var(--cream); }
+.move h3 { font-size: 34px; margin: 18px 0 10px; }
+.promise { margin-top: 80px; text-align: center; }
+.promise small { font-weight: 700; opacity: .8; }
+.promise p { font: 800 clamp(30px, 4.4vw, 62px)/1.02 var(--display); letter-spacing: -.035em; max-width: 20ch; margin: 12px auto 0; }
+.promise p span { background: var(--orange); color: var(--ink); padding: 0 .15em; border-radius: .15em; }
+@media (max-width: 880px) { .moves { grid-template-columns: minmax(0, 1fr); } .move:nth-child(2) { translate: none; } }
+</style>
+<section class="how" id="how"><div class="wrap">
+  <h2>Notice. Challenge. Move.</h2>
+  <div class="moves">
+    <div class="move"><div class="l">N</div><h3>Notice</h3><p>Okay, hang on. Something just happened there. What did you feel? What changed? Where did the resistance show up? We notice it before we explain it away.</p></div>
+    <div class="move"><div class="l">C</div><h3>Challenge</h3><p>Let's change the angle. What else could this mean? What are you assuming? What happens if we look at it differently? Sometimes one shift in perspective changes everything.</p></div>
+    <div class="move"><div class="l">M</div><h3>Move</h3><p>Now let's do something with it. A decision. An experiment. A boundary. A different response. We turn what we've noticed into movement towards what you actually want.</p></div>
+  </div>
+  <div class="promise"><small>My promise</small><p>When fear gets loud and comfort gets persuasive, I'll make sure your goals get <span>louder.</span></p></div>
+</div></section>
+
+<style>
+.moments { background: var(--cream); padding-block: clamp(70px, 10vw, 130px); }
+.moments h2 { font-size: clamp(42px, 6vw, 86px); }
+.album { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 44px; }
+.slot { background: var(--peach); border: 3px dashed rgba(20,20,20,.35); border-radius: 26px; padding: 16px; }
+.slot .ph { aspect-ratio: 1; border-radius: 18px; overflow: hidden; border: 3px solid var(--ink); background: var(--orange); box-shadow: 6px 6px 0 var(--ink); rotate: -2deg; display: grid; place-items: center; }
+.slot:nth-child(2) .ph { rotate: 2deg; }
+.slot .ph img { width: 100%; height: 100%; object-fit: cover; }
+.slot .ph span { font: 800 clamp(26px, 3vw, 38px)/1 var(--display); text-align: center; padding: 20px; letter-spacing: -.03em; }
+.slot h3 { font-size: 26px; margin: 22px 0 8px; }
+.slot p { color: var(--soft); }
+.moments .more { display: inline-block; margin-top: 30px; font-weight: 700; }
+@media (max-width: 880px) { .album { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section class="moments" id="moments"><div class="wrap">
+  <h2>Proudest moments</h2>
+  <div class="album">
+    <div class="slot"><div class="ph"><img src="/kristian.jpg" alt="Kris outdoors at sunset" width="558" height="600" loading="lazy"></div><h3>Following my own path</h3><p>Changing careers, building something new and choosing a direction that feels genuinely mine.</p></div>
+    <div class="slot"><div class="ph"><span>Hyperfocus is a superpower</span></div><h3>Learning how I work</h3><p>Understanding my ADHD brain, turning creativity and hyperfocus into strengths, and finding ways of working that fit me rather than fighting against me.</p></div>
+    <div class="slot"><div class="ph"><img src="/kris-muscle.jpg" alt="Kris's shadow flexing on the ground" width="480" height="480" loading="lazy"></div><h3>Choosing challenge</h3><p>Climbing mountains barefoot, testing my limits and deliberately stepping into discomfort to learn more about fear, resistance and what I'm capable of.</p></div>
+  </div>
+  <a class="more" href="/about.html">There is more to my story</a>
+</div></section>
+
+<style>
+.fans { padding-block: clamp(70px, 10vw, 130px); }
+.fans h2 { font-size: clamp(42px, 6vw, 86px); }
+.mail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 44px; align-items: start; }
+.mail blockquote { background: var(--cream); border: 3px solid var(--ink); border-radius: 24px; padding: 26px; font: 500 18px/1.5 var(--body); position: relative; }
+.mail blockquote::before { content: "“"; position: absolute; top: -22px; left: 18px; width: 50px; height: 50px; border-radius: 50%; background: var(--orange); border: 3px solid var(--ink); display: grid; place-items: center; font: 800 40px/1.3 var(--display); text-align: center; }
+.mail blockquote:nth-child(2) { translate: 0 30px; background: var(--blue); color: var(--cream); }
+.mail b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+@media (max-width: 880px) { .mail { grid-template-columns: minmax(0, 1fr); gap: 34px; } .mail blockquote:nth-child(2) { translate: none; } }
+</style>
+<section class="fans" id="fans"><div class="wrap">
+  <h2>Clients say</h2>
+  <div class="mail">
+    <blockquote>Kris, just wanted to say that you are such an <b>awesome coach</b>. So attentive and genuine.</blockquote>
+    <blockquote>There are times when I'm doing stuff I feel like I'm <b>channelling your energy</b>. Sometimes I hear your voice in my head and it gives me <b>confidence</b>.</blockquote>
+    <blockquote>I'm really excited, and all sessions have been really insightful. I feel <b>more confident</b>, my goals are more accessible, and my long term goals feel closer and more real than ever.</blockquote>
+  </div>
+</div></section>
+
+<style>
+.price { background: var(--ink); color: var(--cream); padding-block: clamp(70px, 10vw, 130px); border-radius: 44px; margin: 0 10px; }
+.price .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.price .fig { font: 800 clamp(110px, 14vw, 200px)/.8 var(--display); letter-spacing: -.06em; color: var(--orange); }
+.price .fig small { font-size: .2em; letter-spacing: 0; color: var(--cream); margin-left: .1em; }
+.price p { margin-top: 18px; color: rgba(255,248,239,.8); max-width: 30em; }
+.price .btn { margin-top: 26px; background: var(--cream); color: var(--ink); }
+.price .btn:hover { background: var(--orange); }
+.next { list-style: none; display: grid; gap: 12px; }
+.next li { background: rgba(255,248,239,.07); border: 2px solid rgba(255,248,239,.18); border-radius: 20px; padding: 18px 20px; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start; }
+.next li span { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font: 800 20px/1 var(--display); }
+.next b { font: 800 22px/1.15 var(--display); letter-spacing: -.02em; }
+.next p { margin-top: 4px; font-size: 15px; }
+@media (max-width: 880px) { .price .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section class="price" id="price"><div class="wrap">
+  <div><div class="fig">£45<small>/hour</small></div><p>No packages, no lock-in. Book a session and see how it lands. Book a run of them if you want momentum. Your first discovery session is free. Sessions are online, by video, worldwide. Usually 60 minutes.</p><a class="btn" href="/#book-form">Book a session</a></div>
+  <ol class="next">
+    <li><span>1</span><div><b>Get in touch</b><p>Send me a message. I'll send a short onboarding form so I can get a feel for what's going on.</p></div></li>
+    <li><span>2</span><div><b>Let's talk</b><p>A free discovery session. No performance, no perfect explanation needed.</p></div></li>
+    <li><span>3</span><div><b>This is where it gets interesting</b><p>We notice patterns, shift perspective and turn it into movement.</p></div></li>
+    <li><span>4</span><div><b>We adapt as we go</b><p>No rigid script. If something isn't working, we change it.</p></div></li>
+  </ol>
+</div></section>
+
+<style>
+.vyf { padding-block: clamp(70px, 10vw, 120px); }
+.vyf .wrap { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.vyf img { border-radius: 14px; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--blue); rotate: -3deg; max-width: 260px; }
+.vyf h2 { font-size: clamp(40px, 5.4vw, 76px); }
+.vyf p { margin: 14px 0 22px; max-width: 32em; }
+.vyf form { display: flex; gap: 10px; flex-wrap: wrap; }
+.vyf input { font: inherit; height: 56px; padding: 0 22px; border-radius: 999px; border: 3px solid var(--ink); background: var(--cream); flex: 1 1 240px; }
+.vyf small { display: block; margin-top: 12px; color: var(--soft); }
+@media (max-width: 760px) { .vyf .wrap { grid-template-columns: minmax(0, 1fr); } }
+.last { text-align: center; padding-block: clamp(60px, 9vw, 120px) clamp(100px, 12vw, 150px); }
+.last h2 { font-size: clamp(54px, 10vw, 150px); }
+.last h2 span { display: inline-block; background: var(--blue); color: var(--cream); padding: 0 .15em .05em; border-radius: .18em; rotate: 2deg; }
+.last p { font-size: clamp(18px, 2vw, 24px); margin: 22px 0 32px; }
+footer { border-top: 3px solid var(--ink); padding: 26px 0 100px; font-size: 14px; color: var(--soft); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--ink); margin-right: 16px; }
+</style>
+<section class="vyf" id="workbook"><div class="wrap">
+  <img src="/vyf/vyf-cover-new.jpg" alt="The Voice You Feed workbook cover" width="360" height="509" loading="lazy">
+  <div><span class="sticker" style="background:var(--orange)">Free workbook</span><h2 style="margin-top:14px">The Voice You Feed.</h2><p>A 7-day self-experiment on the voice in your head and which one you keep feeding. 22 pages, yours free for now.</p>
+  <form onsubmit="event.preventDefault()"><input type="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Give me access</button></form><small>Free for now. No spam, ever.</small></div>
+</div></section>
+<section class="last"><div class="wrap"><h2>Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn btn--orange" href="#price">Book a session</a></div></section>
+</main>
+<footer><div class="wrap"><span>Life · Longevity · Business coaching, online by video, worldwide.</span><span><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/blog.html">Blog</a>© coach kris. 2026</span></div></footer>
+<script>
+{
+  const card = document.getElementById('card'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && card) {
+    const move = (x, y) => { const r = card.getBoundingClientRect(), px = (x - r.left) / r.width, py = (y - r.top) / r.height;
+      card.style.setProperty('--ry', ((px - .5) * 22) + 'deg'); card.style.setProperty('--rx', ((.5 - py) * 18) + 'deg');
+      card.style.setProperty('--mx', (px * 100) + '%'); card.style.setProperty('--my', (py * 100) + '%'); };
+    addEventListener('pointermove', e => move(e.clientX, e.clientY));
+    // on phones, let the card sway gently on its own
+    let t = 0; const idle = () => { if (matchMedia('(hover: none)').matches) { t += .016; const r = card.getBoundingClientRect(); move(r.left + r.width * (.5 + Math.sin(t) * .35), r.top + r.height * (.5 + Math.cos(t * .8) * .3)); } requestAnimationFrame(idle); };
+    idle();
+  }
+}
+</script>
+<nav class="look-switch" aria-label="Choose a look"><a href="/">Current</a><a href="/looks/baddest.html">Fight night</a><a href="/looks/legend.html" aria-current="page">Legend</a></nav>
+<style>
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+.look-switch { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 9999; display: flex; gap: 2px; padding: 4px; border-radius: 100px; background: rgba(20,20,20,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,.25); font: 500 13px/1 -apple-system, system-ui, sans-serif; view-transition-name: look-switch; }
+.look-switch a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 100px; color: rgba(255,255,255,.75); text-decoration: none; transition: background-color .2s, color .2s; }
+.look-switch a:hover { color: #fff; }
+.look-switch a[aria-current] { background: #fff; color: #141414; }
+.look-switch a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 640px) { .look-switch { left: 12px; translate: none; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+</style>
+</body>
+</html>

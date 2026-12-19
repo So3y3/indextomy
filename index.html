@@ -532,6 +532,7 @@
     .vyf-cover{width:88px;}
   }
 </style>
+<link rel="prefetch" href="/looks/baddest.html"><link rel="prefetch" href="/looks/legend.html">
 </head>
 <body>
 
@@ -908,5 +909,17 @@
   window.addEventListener('hashchange', centreWorkbook);
 })();
 </script>
+<nav class="look-switch" aria-label="Choose a look"><a href="/" aria-current="page">Current</a><a href="/looks/baddest.html">Fight night</a><a href="/looks/legend.html">Legend</a></nav>
+<style>
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+.look-switch { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 9999; display: flex; gap: 2px; padding: 4px; border-radius: 100px; background: rgba(20,20,20,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,.25); font: 500 13px/1 -apple-system, system-ui, sans-serif; view-transition-name: look-switch; }
+.look-switch a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 100px; color: rgba(255,255,255,.75); text-decoration: none; transition: background-color .2s, color .2s; }
+.look-switch a:hover { color: #fff; }
+.look-switch a[aria-current] { background: #fff; color: #141414; }
+.look-switch a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 640px) { .look-switch { left: 12px; translate: none; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+</style>
 </body>
 </html>
