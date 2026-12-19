@@ -280,6 +280,8 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vp .lane:active{ translate: 0 -2px; }
 @media (max-width: 880px){.vp .lanes{ grid-template-columns: minmax(0, 1fr); }
 .vp .lane{ min-height: 0; position: sticky; top: 86px; box-shadow: 0 -10px 30px rgba(20,20,20,.08); }
+.vp .lane:nth-child(2){ top: 186px; }
+.vp .lane:nth-child(3){ top: 286px; }
 .vp .lane:nth-child(2){ top: 162px; }
 .vp .lane:nth-child(3){ top: 238px; }
 .vp .lane:hover, .vp .lane:focus-visible, .vp .lane:active{ translate: none; }}
