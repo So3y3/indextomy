@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My focus · coach kris. (Next level mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/looks/kit.css">
+<style>
+/* three lanes, side by side */
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin-top: clamp(36px, 5vw, 64px); }
+.lane { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 340px; padding: clamp(24px, 3vw, 36px); border-radius: 32px; text-decoration: none; overflow: hidden; transition: translate .25s ease, box-shadow .25s ease; }
+.lane:hover { translate: 0 -6px; box-shadow: 0 30px 60px rgba(20,20,20,.14); }
+.lane::after { content: ""; position: absolute; width: 220px; aspect-ratio: 1; border-radius: 50%; right: -70px; top: -70px; background: rgba(255,255,255,.14); }
+.lane.life { background: var(--orange); color: #fff; }
+.lane.long { background: var(--ink); color: #fff; }
+.lane.biz { background: var(--blue); color: #fff; }
+.lane small { font-weight: 700; opacity: .85; }
+.lane h2 { font-size: clamp(34px, 3.6vw, 52px); margin-top: 10px; }
+.lane .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.lane .tags span { height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,.16); display: inline-flex; align-items: center; font-weight: 600; font-size: 14px; }
+.lane .go { font-weight: 700; }
+@media (max-width: 880px) { .lanes { grid-template-columns: minmax(0, 1fr); } .lane { min-height: 0; } }
+
+/* each lane in depth */
+.deep { padding-block: clamp(80px, 11vw, 150px); }
+.deep .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.deep h2 { margin-top: 18px; }
+.deep .intro { margin-top: 22px; font-size: 19px; color: #3a3835; max-width: 30em; }
+.points { list-style: none; border-top: 1px solid var(--line); }
+.points li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 500; }
+.points li::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--peach); box-shadow: inset 0 0 0 7px var(--orange); margin-top: 2px; }
+.said { margin-top: 32px; padding: 26px 28px; border-radius: 28px; background: #fff; border: 1px solid var(--line); font: 700 clamp(20px, 2vw, 26px)/1.35 var(--display); letter-spacing: -.02em; }
+.said::before { content: "“"; display: block; font: 800 60px/.6 var(--display); color: var(--orange); margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.deep.long { background: var(--ink); color: #fff; }
+.deep.long .label { color: var(--orange); }
+.deep.long .intro { color: rgba(255,255,255,.75); }
+.deep.long .points { border-color: rgba(255,255,255,.15); }
+.deep.long .points li { border-color: rgba(255,255,255,.15); }
+.deep.long .said { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
+.deep.long .tag { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #fff; }
+.badge17 { display: inline-grid; place-items: center; width: 132px; aspect-ratio: 1; border-radius: 50%; background: var(--orange); color: var(--ink); font: 800 15px/1.2 var(--display); text-align: center; rotate: -8deg; margin-top: 28px; }
+.badge17 b { display: block; font-size: 40px; line-height: 1; letter-spacing: -.04em; margin-bottom: 4px; }
+.deep.biz .points li::before { background: #dfe6ff; box-shadow: inset 0 0 0 7px var(--blue); }
+.deep.biz .said::before { color: var(--blue); }
+@media (max-width: 880px) { .deep .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="nav"><div class="bar"><a class="logo" href="/looks/next.html">coach kris<b>.</b></a><nav aria-label="Main"><a href="/about.html">About me</a><a href="/looks/focus.html" aria-current="page">My focus</a><a href="/looks/coaches.html">For coaches</a><a href="/looks/blog.html">Blog</a></nav><a class="btn" href="/looks/next.html#book">Book a session</a></div></div>
+
+<main>
+<section class="phero"><div class="wrap">
+  <p class="label">My focus</p>
+  <h1>Three lanes. <span class="swoosh">One direction: yours.</span></h1>
+  <div class="lanes">
+    <a class="lane life" href="#life"><div><small>01 · Life</small><h2>The loop ends here.</h2></div><div><div class="tags"><span>Goals</span><span>Habits</span><span>Momentum</span></div><p class="go" style="margin-top:18px">Break the loop</p></div></a>
+    <a class="lane long" href="#longevity"><div><small>02 · Longevity</small><h2>Built to last.</h2></div><div><div class="tags"><span>Sleep</span><span>Energy</span><span>Biomarkers</span></div><p class="go" style="margin-top:18px">Top 17 globally</p></div></a>
+    <a class="lane biz" href="#business"><div><small>03 · Business</small><h2>Find your clients.</h2></div><div><div class="tags"><span>Strategy</span><span>Funnels</span><span>Visibility</span></div><p class="go" style="margin-top:18px">Get seen</p></div></a>
+  </div>
+</div></section>
+
+<section class="deep life" id="life"><div class="wrap grid">
+  <div><p class="label">01 · Life</p><h2>The loop ends here.</h2><p class="intro">You know the one. Same conversation, same wall, same "next year". Life coaching with me is active: we notice the pattern, challenge what it pretends to be, and turn it into movement.</p>
+    <div class="chips"><span class="tag">Goals</span><span class="tag">Habits</span><span class="tag">Patterns</span><span class="tag">Routines</span><span class="tag">Beliefs</span><span class="tag">Mindset</span><span class="tag">Momentum</span></div></div>
+  <div><ul class="points"><li>Beliefs that masquerade as identity get tested, not nodded at.</li><li>NLP-informed tools, honest questions, zero lectures.</li><li>I hold your goal fiercely when fear starts shouting.</li></ul>
+    <p class="said">You've told me three times now. I'm probably going to challenge that.</p></div>
+</div></section>
+
+<section class="deep long" id="longevity"><div class="wrap grid">
+  <div><p class="label">02 · Longevity</p><h2>Built to last.</h2><p class="intro">I ranked top 17 globally in longevity and I live it every single day. This is evidence over biohacking theatre: sleep, strength, food, stress, and habits that survive real life.</p>
+    <div class="badge17"><span><b>Top 17</b>globally in longevity</span></div>
+    <div class="chips"><span class="tag">Sleep</span><span class="tag">Exercise</span><span class="tag">Nutrition</span><span class="tag">Energy</span><span class="tag">Biomarkers</span><span class="tag">Recovery</span><span class="tag">Strength</span></div></div>
+  <div><ul class="points"><li>Your healthspan, not somebody's supplement stack.</li><li>Simple levers, measured properly, adjusted as we go.</li><li>Energy for the goals we're actually chasing.</li></ul>
+    <p class="said">Biohacking theatre is banned. Evidence is not.</p></div>
+</div></section>
+
+<section class="deep biz" id="business"><div class="wrap grid">
+  <div><p class="label">03 · Business</p><h2>Strategy that finds clients.</h2><p class="intro">For solopreneurs, creatives and coaches stuck at the plateau. We sharpen the strategy, fix the focus, and get you in front of the people who need you.</p>
+    <div class="chips"><span class="tag">Strategy</span><span class="tag">Tactics</span><span class="tag">Brainstorm</span><span class="tag">Exposure</span><span class="tag">Funnels</span><span class="tag">Positioning</span><span class="tag">Systems</span><span class="tag">Visibility</span></div></div>
+  <div><ul class="points"><li>Positioning that sounds like you, not a template.</li><li>Getting clients without the ick.</li><li>Momentum beats motivation. We build systems.</li></ul>
+    <p class="said">Great work nobody knows about is a hobby. Let's make it a business.</p></div>
+</div></section>
+
+<section class="last"><div class="wrap"><h2>Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn" href="/looks/next.html#book">Book a session</a></div></section>
+</main>
+<footer><div class="wrap"><div class="row"><a class="logo" href="/looks/next.html">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/looks/focus.html">My focus</a><a href="/looks/coaches.html">For coaches</a><a href="/looks/blog.html">Blog</a></span></div><div class="row"><span>Life · Longevity · Business coaching, online by video, worldwide.</span><span>© coach kris. 2026</span></div></div></footer>
+<nav class="look-switch" aria-label="Choose a look"><a href="/focus.html">Current</a><a href="/looks/focus.html" aria-current="page">Next level</a></nav>
+</body>
+</html>

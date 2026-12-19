@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog · coach kris. (Next level mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/looks/kit.css">
+<style>
+.phero h1 { max-width: 16ch; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+.filters button { font: 600 15px/1 var(--body); height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; transition: background-color .2s, color .2s; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.posts { padding-block: 0 clamp(70px, 9vw, 120px); }
+.feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(20px, 4vw, 56px); align-items: end; padding: clamp(28px, 4vw, 56px); border-radius: 36px; background: var(--ink); color: #fff; text-decoration: none; position: relative; overflow: hidden; margin-bottom: 22px; }
+.feature::after { content: ""; position: absolute; width: 420px; aspect-ratio: 1; border-radius: 50%; right: -140px; top: -160px; background: var(--orange); opacity: .9; }
+.feature > * { position: relative; z-index: 1; }
+.feature small { font-weight: 700; color: var(--orange); }
+.feature h2 { font-size: clamp(34px, 4.6vw, 64px); margin-top: 12px; }
+.feature p { color: rgba(255,255,255,.75); font-size: 18px; }
+.feature .go { display: inline-block; margin-top: 18px; font-weight: 700; color: #fff; }
+.feature:hover h2 { color: var(--peach); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.post { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 28px; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: translate .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.post:hover { translate: 0 -4px; box-shadow: 0 20px 44px rgba(20,20,20,.08); border-color: var(--orange); }
+.post .cats { display: flex; gap: 6px; flex-wrap: wrap; }
+.post .cats span { font: 700 12px/1 var(--body); padding: 7px 10px; border-radius: 999px; background: var(--peach); color: var(--deep); }
+.post h3 { font-size: clamp(22px, 2vw, 27px); line-height: 1.18; }
+.post p { color: var(--muted); font-size: 15px; flex: 1; }
+.post .meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.post:nth-child(5n+2) { background: var(--peach); border-color: var(--peach); }
+.post:nth-child(5n+2) .cats span { background: #fff; }
+.post:nth-child(5n+4) { background: var(--orange); border-color: var(--orange); color: #fff; }
+.post:nth-child(5n+4) p, .post:nth-child(5n+4) .meta { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.3); }
+.post:nth-child(5n+4) .cats span { background: rgba(255,255,255,.2); color: #fff; }
+.empty { padding: 40px 0; color: var(--muted); }
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feature { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.news { padding-block: 0 clamp(60px, 8vw, 100px); }
+.news .card { border-radius: 36px; background: var(--blue); color: #fff; padding: clamp(26px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.news h2 { font-size: clamp(32px, 4vw, 54px); }
+.news p { opacity: .85; margin-top: 8px; }
+.news form { display: flex; gap: 10px; flex-wrap: wrap; }
+.news input { font: inherit; height: 58px; padding: 0 22px; border-radius: 999px; border: 0; flex: 1 1 220px; }
+.news .btn { background: #fff; color: var(--blue); box-shadow: none; }
+.news .btn:hover { background: var(--orange); color: #fff; }
+@media (max-width: 880px) { .news .card { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="nav"><div class="bar"><a class="logo" href="/looks/next.html">coach kris<b>.</b></a><nav aria-label="Main"><a href="/about.html">About me</a><a href="/looks/focus.html">My focus</a><a href="/looks/coaches.html">For coaches</a><a href="/looks/blog.html" aria-current="page">Blog</a></nav><a class="btn" href="/looks/next.html#book">Book a session</a></div></div>
+<main>
+<section class="phero"><div class="wrap">
+  <p class="label">Blog</p>
+  <h1>Articles on life, longevity <span class="swoosh">&amp; breaking the loop.</span></h1>
+  <div class="filters" role="group" aria-label="Show articles about"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Life coaching">Life coaching</button><button type="button" aria-pressed="false" data-f="Longevity">Longevity</button><button type="button" aria-pressed="false" data-f="Mindset">Mindset</button><button type="button" aria-pressed="false" data-f="ADHD-aware">ADHD-aware</button><button type="button" aria-pressed="false" data-f="Business">Business</button></div>
+</div></section>
+<section class="posts"><div class="wrap"><div id="feature"></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>No articles in this topic yet.</p></div></section>
+<section class="news"><div class="wrap"><div class="card"><div><h2>Be the first to know</h2><p>New articles, straight to your inbox. No spam, ever.</p></div><form onsubmit="event.preventDefault()"><input type="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Subscribe</button></form></div></div></section>
+<section class="last"><div class="wrap"><h2>Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn" href="/looks/next.html#book">Book a session</a></div></section>
+</main>
+<footer><div class="wrap"><div class="row"><a class="logo" href="/looks/next.html">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/looks/focus.html">My focus</a><a href="/looks/coaches.html">For coaches</a><a href="/looks/blog.html">Blog</a></span></div><div class="row"><span>Life · Longevity · Business coaching, online by video, worldwide.</span><span>© coach kris. 2026</span></div></div></footer>
+<nav class="look-switch" aria-label="Choose a look"><a href="/blog.html">Current</a><a href="/looks/blog.html" aria-current="page">Next level</a></nav>
+<script>
+{
+  const posts = [{"t": "Making It Happen vs Letting It Happen to You", "e": "What&#x27;s the difference between making it happen for you and letting it happen to you? A week slipped through your fingers, again. Here&#x27;s how to catch the next one.", "c": ["Life coaching", "Mindset"], "rt": "5 min read", "d": "10 Oct 2026", "u": "/articles/making-it-happen-vs-letting-it-happen-to-you.html", "f": false}, {"t": "Would You Take £25 to Walk Away?", "e": "Most of us can price anything in seconds, but ask what it&#x27;s actually worth and we freeze. A quick test about the mental value of the things in your life, and what it reveals about what you really want.", "c": ["Mindset", "Business"], "rt": "4 min read", "d": "10 Oct 2026", "u": "/articles/would-you-take-25-to-walk-away.html", "f": false}, {"t": "My Experience with Business Coaching", "e": "From map to momentum: the what, the how, and the blueprint to being found. Business coaching for solopreneurs and small businesses, from someone who built his own from scratch, more than once.", "c": ["Business"], "rt": "5 min read", "d": "20 Aug 2026", "u": "/articles/my-experience-with-business-coaching.html", "f": false}, {"t": "My Experience with Longevity Coaching", "e": "Body, brain, and the pull you feel but rarely follow. Longevity is not about living forever, it is about being useful, sharp and strong the whole way. Here is how I coach it, and what it did for me first.", "c": ["Longevity"], "rt": "5 min read", "d": "4 Aug 2026", "u": "/articles/my-experience-with-longevity-coaching.html", "f": false}, {"t": "Modern Clients, Modern Problems", "e": "Dear Coaches, Therapists, Counsellors, Psychotherapists, and whoever this resonates with:\nDoes your website pass the 3-step test? Most don&#x27;t, and it’s costing you more clients than you think.", "c": ["Life coaching", "Mindset", "Business"], "rt": "6 min read", "d": "3 Aug 2026", "u": "/articles/modern-clients-modern-problems.html", "f": true}, {"t": "My Experience with Life Coaching", "e": "The pillar most people think coaching is, and the one that surprised me most. Direction, the restart loop, habits that actually fit your life. Here is what life coaching looks like when I do it.", "c": ["Life coaching"], "rt": "5 min read", "d": "14 Jul 2026", "u": "/articles/my-experience-with-life-coaching.html", "f": false}, {"t": "Write it, ReWrite it, and Make it happen", "e": "3 unique and proven steps to grow a successful business by expanding our own beliefs and noticing new perspective.", "c": ["Mindset", "Business"], "rt": "5 min read", "d": "30 Jun 2026", "u": "/articles/write-it-rewrite-it-and-make-it-happen.html", "f": false}, {"t": "ADHD and the Motivation Myth", "e": "Neurotypical productivity advice is built on assumptions that don&#x27;t apply to ADHD brains. Here&#x27;s what actually works.", "c": ["ADHD-aware"], "rt": "8 min read", "d": "23 Jun 2026", "u": "/articles/adhd-and-the-motivation-myth.html", "f": false}, {"t": "Identity Before Habits", "e": "You don&#x27;t rise to your goals you fall to your identity. Until you shift how you see yourself, habits are just performances.", "c": ["Mindset"], "rt": "6 min read", "d": "23 Jun 2026", "u": "/articles/identity-before-habits.html", "f": false}, {"t": "The Longevity Basics Nobody Told You About", "e": "Before expensive supplements and biohacking gadgets here are the five evidence-based fundamentals that actually move the needle.", "c": ["Longevity"], "rt": "4 min read", "d": "23 Jun 2026", "u": "/articles/the-longevity-basics-nobody-told-you-about.html", "f": false}, {"t": "Why Smart People Keep Starting Over and How to Finally Stop", "e": "The restart loop isn&#x27;t a discipline problem. It&#x27;s an architecture problem. Understanding the real mechanics behind why driven people self-sabotage is the first step to building something that actually holds.", "c": ["Life coaching"], "rt": "5 min read", "d": "23 Jun 2026", "u": "/articles/why-smart-people-keep-starting-over-and-how-to-finally-stop.html", "f": false}];
+  const card = p => `<a class="post" href="${p.u}"><div class="cats">${p.c.map(c => `<span>${c}</span>`).join('')}</div><h3>${p.t}</h3><p>${p.e}</p><div class="meta"><span>${p.d}</span><span>${p.rt}</span></div></a>`;
+  function show(f) {
+    const list = posts.filter(p => f === 'all' || p.c.includes(f));
+    const feat = list.find(p => p.f) || list[0];
+    document.getElementById('feature').innerHTML = feat ? `<a class="feature" href="${feat.u}"><div><small>Featured · ${feat.c.join(', ')}</small><h2>${feat.t}</h2></div><div><p>${feat.e}</p><span class="go">Read the article · ${feat.rt}</span></div></a>` : '';
+    document.getElementById('grid').innerHTML = list.filter(p => p !== feat).map(card).join('');
+    document.getElementById('empty').hidden = list.length > 0;
+  }
+  const btns = document.querySelectorAll('.filters button');
+  btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.dataset.f); }));
+  show('all');
+}
+</script>
+</body>
+</html>

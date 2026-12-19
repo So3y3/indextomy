@@ -16,7 +16,7 @@ html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; }
 body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; text-wrap: balance; }
 .label { font: 600 15px/1.2 var(--body); color: var(--deep); display: flex; align-items: center; gap: 10px; }
@@ -46,7 +46,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 </style>
 </head>
 <body>
-<div class="nav"><div class="bar"><a class="logo" href="#top">coach kris<b>.</b></a><nav aria-label="Main"><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></nav><a class="btn" href="#book">Book a session</a></div></div>
+<div class="nav"><div class="bar"><a class="logo" href="#top">coach kris<b>.</b></a><nav aria-label="Main"><a href="/about.html">About me</a><a href="/looks/focus.html">My focus</a><a href="/looks/coaches.html">For coaches</a><a href="/looks/blog.html">Blog</a></nav><a class="btn" href="#book">Book a session</a></div></div>
 
 <style>
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(20px, 4vw, 56px); align-items: center; min-height: min(860px, calc(100svh - 74px)); padding-block: 28px 40px; }
@@ -221,7 +221,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 <style>
 .vyf { padding-block: 0 clamp(80px, 11vw, 150px); }
 .vyf .card { background: var(--ink); color: #fff; border-radius: 40px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-.vyf img { border-radius: 14px; rotate: -4deg; box-shadow: 18px 18px 0 var(--orange); max-width: 260px; }
+.vyf img { border-radius: 14px; rotate: -2deg; box-shadow: 14px 14px 0 var(--orange); width: 100%; max-width: 260px; }
 .vyf .label { color: var(--orange); }
 .vyf h2 { font-size: clamp(40px, 5vw, 72px); margin: 14px 0; }
 .vyf p { color: rgba(255,255,255,.72); max-width: 32em; }
@@ -247,7 +247,7 @@ footer .acc { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; op
 <section class="last"><div class="wrap"><h2 class="rise">Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn" href="#book">Book a session</a></div></section>
 </main>
 <footer><div class="wrap">
-  <div class="row"><a class="logo" href="#top">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></span></div>
+  <div class="row"><a class="logo" href="#top">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/looks/focus.html">My focus</a><a href="/looks/coaches.html">For coaches</a><a href="/looks/blog.html">Blog</a></span></div>
   <div class="row"><div class="acc"><img src="/accreditations/cpd.png" alt="CPD accredited" width="50" height="47" loading="lazy"><img src="/accreditations/nccap.png" alt="NCCAP accredited" width="49" height="47" loading="lazy"><img src="/accreditations/cma.png" alt="CMA accredited" width="110" height="47" loading="lazy"><img src="/accreditations/iphm.png" alt="IPHM accredited" width="91" height="47" loading="lazy"><img src="/accreditations/icahp.png" alt="ICAHP accredited" width="70" height="47" loading="lazy"></div><span>© coach kris. 2026 · Sessions online, by video, worldwide.</span></div>
 </div></footer>
 <script>
