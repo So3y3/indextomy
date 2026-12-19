@@ -569,6 +569,25 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .photos2 img{position:absolute;border-radius:26px;object-fit:cover;box-shadow:0 24px 50px rgba(20,20,20,.16);border:6px solid #fff}
 .photos2 img:first-child{width:56%;aspect-ratio:1;left:0;top:0;rotate:3deg}
 .photos2 img:last-child{width:50%;aspect-ratio:4/5;right:4%;bottom:0;rotate:-4deg}
+
+/* phone footer */
+.vp footer.pf{ margin: 48px 12px 12px; padding: 36px 22px 22px; background: var(--ink); color: #F7F6F2; border-radius: 32px; font-size: 15px; border: 0; text-align: left; }
+.vp footer.pf a{ margin: 0; }
+.vp .pf-logo{ display: inline-block; font: 800 34px/1 var(--display); letter-spacing: -.04em; color: #fff; text-decoration: none; }
+.vp .pf-logo b{ color: var(--orange); }
+.vp .pf-line{ margin: 14px 0 0 !important; color: rgba(247,246,242,.68); line-height: 1.5; max-width: 30ch; }
+.vp .pf-cta{ display: flex; justify-content: center; align-items: center; height: 54px; margin-top: 28px !important; border-radius: 999px; background: var(--orange); color: #141414; font-weight: 700; font-size: 16px; text-decoration: none; transition: background-color .2s ease, transform .2s ease; }
+.vp .pf-cta:active{ transform: scale(.98); }
+.vp .pf-nav{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
+.vp .pf-nav a{ display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; background: rgba(255,255,255,.07); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
+.vp .pf-nav a:active, .vp .pf-nav a[aria-current]{ background: rgba(255,255,255,.14); }
+.vp .pf-nav a[aria-current]::after{ content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-left: auto; }
+.vp .pf-acc{ margin-top: 28px; padding: 18px 14px; border-radius: 20px; background: #fff; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; }
+.vp .pf-acc img{ height: 28px; width: auto; }
+.vp .pf-acc p{ flex-basis: 100%; margin: 0 0 4px !important; text-align: center; color: var(--muted); font-size: 13px; }
+.vp .pf-base{ display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(247,246,242,.55); }
+.vp .pf-base a{ color: #fff; font-weight: 600; text-decoration: none; }
+.vp footer.pf a:focus-visible{ outline: 2px solid var(--orange); outline-offset: 3px; }
 </style>
 
 <script type="application/ld+json">
@@ -859,10 +878,7 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 <section class="last"><div class="wrap"><h2 class="rise">Stuck doesn't <span>scare me.</span></h2><p>It just gives us somewhere to start.</p><a class="btn" href="#book">Let's have a chat</a></div></section>
 </main>
 <section class="ck-faq" aria-labelledby="p-faq-h"><div class="in"><p class="lbl">FAQ</p><h2 id="p-faq-h">Questions people ask.</h2><details><summary>How much does a coaching session cost?<i class="pl" aria-hidden="true"></i></summary><p>£50 an hour. There are no packages and no lock-in. Book one session and see how it lands, or book a run of them if you want momentum.</p></details><details><summary>Is the first session free?<i class="pl" aria-hidden="true"></i></summary><p>Yes. Your first discovery session is free. We talk about what's going on, what you want, and whether we're a good fit.</p></details><details><summary>Where are your coaching clients based?<i class="pl" aria-hidden="true"></i></summary><p>Sessions are online, by video, so you can join from anywhere. Most of my clients are in London and across the UK, Northern Ireland, Scotland, Ireland, Spain, Portugal, New Zealand and South Africa.</p></details><details><summary>Are coaching sessions online or in person?<i class="pl" aria-hidden="true"></i></summary><p>Sessions are online, by video, so you can join from anywhere in the world. They usually last 60 minutes.</p></details><details><summary>What kind of coaching do you offer?<i class="pl" aria-hidden="true"></i></summary><p>Life, longevity and business coaching. We notice the pattern, challenge the story behind it, and turn it into a step you can actually take.</p></details><details><summary>Do you coach people with ADHD?<i class="pl" aria-hidden="true"></i></summary><p>Yes. I'm ADHD-aware and I live with ADHD myself, so we work with how your brain runs instead of fighting it.</p></details><details><summary>Do I need to know exactly what I want before we start?<i class="pl" aria-hidden="true"></i></summary><p>No. Bring the one thing you keep circling. We'll start there.</p></details></div></section>
-<footer><div class="wrap">
-  <div class="row"><a class="logo" href="#top">coach kris<b>.</b></a><span><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></span></div>
-  <div class="row"><div class="acc"><img src="/accreditations/cpd.png" alt="CPD accredited" width="50" height="47" loading="lazy"><img src="/accreditations/nccap.png" alt="NCCAP accredited" width="49" height="47" loading="lazy"><img src="/accreditations/cma.png" alt="CMA accredited" width="110" height="47" loading="lazy"><img src="/accreditations/iphm.png" alt="IPHM accredited" width="91" height="47" loading="lazy"><img src="/accreditations/icahp.png" alt="ICAHP accredited" width="70" height="47" loading="lazy"></div><span>© coach kris. 2026 · Sessions online, by video, worldwide.</span></div>
-</div></footer>
+<footer class="pf"><a class="pf-logo" href="/">coach kris<b>.</b></a><p class="pf-line">Life, longevity and business coaching. Online by video, worldwide.</p><a class="pf-cta" href="#book">Book a chat</a><nav class="pf-nav" aria-label="Footer"><a href="/about.html">About me</a><a href="/focus.html">My focus</a><a href="/coaches.html">For coaches</a><a href="/blog.html">Blog</a></nav><div class="pf-acc"><p>Accredited by</p><img src="/accreditations/cpd.png" alt="CPD accredited" width="50" height="47" loading="lazy"><img src="/accreditations/nccap.png" alt="NCCAP accredited" width="49" height="47" loading="lazy"><img src="/accreditations/cma.png" alt="CMA accredited" width="110" height="47" loading="lazy"><img src="/accreditations/iphm.png" alt="IPHM accredited" width="91" height="47" loading="lazy"><img src="/accreditations/icahp.png" alt="ICAHP accredited" width="70" height="47" loading="lazy"></div><div class="pf-base"><span>© coach kris. 2026</span><a href="#">Back to top</a></div></footer>
 
 
 
