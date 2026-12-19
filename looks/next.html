@@ -20,16 +20,15 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; text-wrap: balance; }
 .label { font: 600 15px/1.2 var(--body); color: var(--deep); display: flex; align-items: center; gap: 10px; }
-.label::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--orange); }
 .swoosh { display: inline-block; background: var(--orange); color: #fff; padding: .04em .22em .12em; border-radius: .18em; rotate: -2deg; line-height: 1.1; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 60px; padding: 0 32px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 10px 30px rgba(255,107,0,.28); transition: translate .18s ease, background-color .18s ease, box-shadow .18s ease; }
-.btn:hover { background: var(--deep); translate: 0 -2px; box-shadow: 0 14px 34px rgba(204,85,0,.3); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 60px; padding: 0 32px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 6px 16px rgba(20,20,20,.12); transition: translate .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.btn:hover { background: var(--deep); translate: 0 -2px; }
 .btn:active { translate: 0 1px; }
 .btn--ink { background: var(--ink); box-shadow: none; }
 .btn--ink:hover { background: #2a2a2a; box-shadow: none; }
 .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.rise { opacity: 0; translate: 0 24px; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1); }
-.rise.in { opacity: 1; translate: 0 0; }
+.hero .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; } .hero .art { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; translate: 0 20px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; translate: none; } }
 
 /* nav */
@@ -59,7 +58,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 .hero .cta small { font-weight: 600; color: var(--muted); }
 /* the sun and the man: his portrait in the orange ball, like the growing k */
 .art { position: relative; width: 100%; max-width: 560px; justify-self: center; }
-.sun { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 35% 28%, #FF9A4D, var(--orange) 52%, var(--deep)); box-shadow: 0 40px 80px rgba(204,85,0,.28); }
+.sun { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 35% 28%, #FF9A4D, var(--orange) 52%, var(--deep)); box-shadow: 0 30px 60px rgba(20,20,20,.14); }
 .sun::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 2px solid rgba(255,235,214,.3); }
 .sun img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 78%; height: auto; }
 .chip { position: absolute; z-index: 2; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font: 700 14px/1 var(--body); box-shadow: 0 10px 26px rgba(20,20,20,.12); display: flex; gap: 8px; align-items: center; white-space: nowrap; }
@@ -67,10 +66,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 .chip.c1 { left: -2%; top: 24%; rotate: -4deg; } .chip.c2 { right: -3%; top: 38%; rotate: 3deg; } .chip.c3 { left: 4%; bottom: 20%; rotate: 2deg; } .chip.c4 { right: 2%; bottom: 8%; rotate: -2deg; background: var(--ink); color: #fff; border-color: var(--ink); }
 @media (max-width: 880px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; } .art { max-width: 420px; margin: 10px auto 0; } .chip { font-size: 12px; padding: 8px 12px; } }
 /* approaches */
-.ways { border-block: 1px solid var(--line); background: #fff; overflow: hidden; white-space: nowrap; }
-.ways div { display: inline-block; padding: 18px 0; animation: w 36s linear infinite; font: 700 clamp(20px, 2.2vw, 28px)/1 var(--display); letter-spacing: -.03em; }
-.ways span { margin: 0 18px; } .ways span::after { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); margin-left: 36px; vertical-align: middle; }
-@keyframes w { to { transform: translateX(-50%); } }
+.ways { border-block: 1px solid var(--line); background: #fff; }
+.ways div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 18px var(--pad); font: 700 clamp(18px, 2vw, 26px)/1.2 var(--display); letter-spacing: -.02em; }
+.ways span { display: inline-flex; align-items: center; } .ways span + span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin: 0 clamp(12px, 2vw, 24px); }
 </style>
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -87,7 +85,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
     <span class="chip c4">Action focused</span>
   </div>
 </div></section>
-<div class="ways" aria-hidden="true"><div><span>Adaptive coaching</span><span>NLP-informed</span><span>Perspective shifter</span><span>Challenge with purpose</span><span>Creative problem-solver</span><span>Adaptive coaching</span><span>NLP-informed</span><span>Perspective shifter</span><span>Challenge with purpose</span><span>Creative problem-solver</span></div></div>
+<div class="ways"><div><span>Adaptive coaching</span><span>NLP-informed</span><span>Perspective shifter</span><span>Challenge with purpose</span><span>Creative problem-solver</span></div></div>
 
 <style>
 .hear { background: var(--ink); color: #fff; padding-block: clamp(80px, 12vw, 160px); }
@@ -130,9 +128,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 
 <style>
 .promise { background: var(--orange); color: #fff; padding-block: clamp(90px, 13vw, 180px); position: relative; overflow: hidden; }
-.promise::after { content: ""; position: absolute; width: 60vw; aspect-ratio: 1; border-radius: 50%; right: -18vw; top: -20vw; background: rgba(255,235,214,.12); }
 .promise .wrap { position: relative; z-index: 1; }
-.promise .label { color: #fff; } .promise .label::before { background: #fff; }
+.promise .label { color: #fff; }
 .promise p.big { font: 800 clamp(36px, 5.6vw, 84px)/1.2 var(--display); letter-spacing: -.03em; margin-top: 24px; max-width: 18ch; }
 .promise p.big span { background: #fff; color: var(--orange); padding: 0 .12em .02em; border-radius: .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 </style>

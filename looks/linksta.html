@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>coach kris. | Links (Next level mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/looks/kit.css">
+<style>
+body { background: var(--paper); }
+.page { max-width: 520px; margin: 0 auto; padding: 22px 16px 110px; display: grid; gap: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 0; }
+.top a.full { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--deep); }
+
+/* who */
+.me { text-align: center; padding: 8px 0 6px; }
+.ball { width: 168px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; overflow: hidden; position: relative; background: radial-gradient(circle at 35% 28%, #FF9A4D, var(--orange) 52%, var(--deep)); box-shadow: 0 18px 40px rgba(20,20,20,.14); }
+.ball img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 80%; }
+.me h1 { font-size: 34px; margin-top: 16px; }
+.me p { color: var(--muted); margin-top: 4px; }
+.me .badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.me .badges span { height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); display: inline-flex; align-items: center; font: 600 13px/1 var(--body); }
+
+/* link cards */
+.card { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 24px; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: translate .2s ease, border-color .2s ease; }
+.card:hover { translate: 0 -3px; border-color: var(--orange); }
+.card .t { flex: 1; }
+.card b { display: block; font: 800 20px/1.2 var(--display); letter-spacing: -.02em; }
+.card small { color: var(--muted); font-size: 14px; }
+.card .go { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px/40px var(--body); }
+.card.book { background: var(--orange); border-color: var(--orange); color: #fff; padding: 22px; }
+.card.book b { font-size: 26px; }
+.card.book small { color: rgba(255,255,255,.88); }
+.card.book .go { background: #fff; color: var(--ink); }
+.card.vyf { background: var(--ink); border-color: var(--ink); color: #fff; }
+.card.vyf small { color: rgba(255,255,255,.7); }
+.card.vyf img { width: 58px; border-radius: 6px; rotate: -4deg; }
+.card.vyf .go { background: var(--orange); color: #fff; }
+.card .free { display: inline-block; font: 800 11px/1 var(--body); padding: 5px 8px; border-radius: 999px; background: var(--orange); color: #fff; margin-bottom: 6px; }
+h2 { font-size: 22px; margin: 18px 4px 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 150px; padding: 18px; border-radius: 24px; text-decoration: none; transition: translate .2s ease; }
+.tile:hover { translate: 0 -3px; }
+.tile small { font-weight: 700; font-size: 12px; opacity: .8; }
+.tile b { display: block; font: 800 20px/1.18 var(--display); letter-spacing: -.02em; margin-top: 6px; }
+.tile span { font-size: 13px; }
+.tile.a { background: var(--peach); }
+.tile.b { background: #fff; border: 1px solid var(--line); }
+
+/* say hi */
+.hi { padding: 20px; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+.hi b { font: 800 22px/1.2 var(--display); letter-spacing: -.02em; }
+.hi p { color: var(--muted); margin: 2px 0 14px; font-size: 15px; }
+.hi textarea, .hi input { width: 100%; font: inherit; font-size: 16px; border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+.hi .btn { width: 100%; height: 52px; }
+.hi small { display: block; text-align: center; color: var(--muted); margin-top: 10px; font-size: 13px; }
+
+/* tools list */
+.list { border-radius: 24px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; text-decoration: none; }
+.list a + a { border-top: 1px solid var(--line); }
+.list a:hover { background: var(--peach); }
+.list b { font-weight: 700; }
+.list span { color: var(--muted); font-size: 14px; text-align: right; }
+.list a.all { background: var(--ink); color: #fff; }
+.list a.all span { color: var(--orange); font-weight: 700; }
+
+.wee { display: block; padding: 22px; border-radius: 24px; background: var(--blue); color: #fff; text-decoration: none; }
+.wee small { font-weight: 700; opacity: .8; font-size: 13px; }
+.wee b { display: block; font: 800 28px/1.1 var(--display); letter-spacing: -.03em; margin: 4px 0 8px; }
+.wee p { opacity: .9; font-size: 15px; }
+.wee .code { background: #fff; color: var(--blue); font-weight: 800; padding: 1px 6px; border-radius: 5px; }
+.wee .go { display: inline-block; margin-top: 14px; font-weight: 700; }
+
+.find { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.find a { height: 54px; border-radius: 18px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; text-decoration: none; }
+.find a:hover { border-color: var(--ink); }
+.find a:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
+.foot a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><a class="logo" href="/looks/next.html">coach kris<b>.</b></a><a class="full" href="/looks/next.html">Full website</a></div>
+
+  <section class="me">
+    <div class="ball"><img src="/looks/kris-cut.webp" alt="Kris, smiling" width="900" height="1200"></div>
+    <h1>Kristian Sokol</h1>
+    <p>Certified life, longevity and business coach.</p>
+    <div class="badges"><span>Certified coach</span><span>Longevity top 17</span><span>ADHD-aware</span></div>
+  </section>
+
+  <a class="card book" href="/looks/next.html#book"><div class="t"><b>Book a session</b><small>Your first discovery call is free</small></div><span class="go">Schedule</span></a>
+  <a class="card vyf" href="/looks/next.html#workbook"><img src="/vyf/vyf-cover-new.jpg" alt="" width="360" height="509"><div class="t"><span class="free">Free</span><b>Free workbook</b><small>The Voice You Feed, 22 pages</small></div><span class="go">Grab it</span></a>
+
+  <h2>Fresh drops</h2>
+  <div class="pair">
+    <a class="tile a" href="/looks/coaches.html"><div><small>Free toolkit</small><b>For coaches</b></div><span>Nine tools. One quick signup.</span></a>
+    <a class="tile b" href="/about.html"><div><small>The story</small><b>About me</b></div><span>How I got here, honestly.</span></a>
+  </div>
+
+  <h2>Say hi</h2>
+  <form class="hi" onsubmit="event.preventDefault()"><b>Got a question? Ask me.</b><p>Two lines is plenty. I reply within a day.</p><textarea rows="3" aria-label="Your question"></textarea><input type="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Send it</button><small>Private, never shared. <a href="/legal.html">Privacy bit</a>.</small></form>
+
+  <h2>Free tools</h2>
+  <div class="list">
+    <a href="/looks/coaches.html"><b>Wheel of Life</b><span>Where life actually sits</span></a>
+    <a href="/looks/coaches.html"><b>Wheel of Business</b><span>Where the business stalls</span></a>
+    <a href="/looks/coaches.html"><b>Belief Rewrite</b><span>Flip a stuck story</span></a>
+    <a href="/looks/coaches.html"><b>Weekly Planner</b><span>One A4 sheet</span></a>
+    <a class="all" href="/looks/coaches.html"><b>All nine tools and PDFs</b><span>Open</span></a>
+  </div>
+
+  <h2>From the blog</h2>
+  <a class="card" href="/looks/blog.html"><div class="t"><b>Read the blog</b><small>Honest takes on habits, ADHD and change</small></div><span class="go">Read</span></a>
+
+  <a class="wee" href="https://www.weesites.co.uk"><small>My other thing</small><b>wee sites</b><p>Need a web that works? Custom-coded sites for £199, no monthly fees. Say <span class="code">coach101</span> for 2 free coaching sessions.</p><span class="go">weesites.co.uk</span></a>
+
+  <h2>Find me</h2>
+  <div class="find"><a href="https://www.instagram.com/kristian.sokol/">Instagram</a><a href="https://app.coach.me/CoachKris">Coach.me</a><a href="https://coachcompare.com/coach/16039-kristian-sokol">CoachCompare</a><a href="/looks/next.html">Full website</a></div>
+
+  <p class="foot">coach kris. Life · Longevity · Business coaching<br><a href="/legal.html">Legal and privacy</a></p>
+</main>
+<nav class="look-switch" aria-label="Choose a look"><a href="/linksta.html">Current</a><a href="/looks/linksta.html" aria-current="page">Next level</a></nav>
+</body>
+</html>

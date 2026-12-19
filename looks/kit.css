@@ -11,10 +11,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 h1 { font-size: clamp(46px, 6.4vw, 96px); }
 h2 { font-size: clamp(36px, 5vw, 72px); }
 .label { font: 600 15px/1.2 var(--body); color: var(--deep); display: flex; align-items: center; gap: 10px; }
-.label::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--orange); }
 .swoosh { display: inline-block; background: var(--orange); color: #fff; padding: .04em .22em .12em; border-radius: .18em; rotate: -2deg; line-height: 1.16; white-space: nowrap; margin-top: .14em; }
 @media (max-width: 700px) { .swoosh { white-space: normal; } }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; padding: 0 30px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 10px 30px rgba(255,107,0,.28); transition: translate .18s ease, background-color .18s ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; padding: 0 30px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 6px 16px rgba(20,20,20,.12); transition: translate .18s ease, background-color .18s ease; }
 .btn:hover { background: var(--deep); translate: 0 -2px; }
 .btn:active { translate: 0 1px; }
 .btn--ink { background: var(--ink); box-shadow: none; }
