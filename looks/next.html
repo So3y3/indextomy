@@ -230,7 +230,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.04
 .vyf small { display: block; margin-top: 12px; color: rgba(255,255,255,.5); font-size: 13px; }
 @media (max-width: 760px) { .vyf .card { grid-template-columns: minmax(0, 1fr); } }
 .last { padding-block: clamp(60px, 9vw, 120px); text-align: center; }
-.last h2 { font-size: clamp(54px, 9vw, 140px); }
+.last h2 { font-size: clamp(54px, 8vw, 124px); text-wrap: balance; }
 .last h2 span { color: var(--orange); }
 .last p { font: 700 clamp(18px, 2vw, 24px)/1.3 var(--display); margin: 18px 0 32px; }
 footer { border-top: 1px solid var(--line); padding: 32px 0 110px; font-size: 14px; color: var(--muted); }
@@ -240,7 +240,7 @@ footer a { color: var(--ink); text-decoration: none; font-weight: 600; margin-ri
 footer .acc { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; opacity: .7; }
 </style>
 <section class="vyf" id="workbook"><div class="wrap"><div class="card">
-  <img src="/vyf/vyf-cover-new.jpg" alt="The Voice You Feed workbook cover" width="360" height="509" loading="lazy">
+  <img src="/vyf/vyf-cover-new.jpg" alt="The Voice You Feed workbook cover" width="360" height="509">
   <div><p class="label">Free workbook</p><h2>The Voice You Feed.</h2><p>A 7-day self-experiment on the voice in your head and which one you keep feeding. 22 pages, yours free for now.</p>
   <form onsubmit="event.preventDefault()"><input placeholder="First name" aria-label="First name"><input type="email" placeholder="Email address" aria-label="Email address"><button class="btn" type="submit">Give me access</button></form><small>Free for now. No spam, ever.</small></div>
 </div></div></section>
