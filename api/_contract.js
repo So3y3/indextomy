@@ -6,11 +6,11 @@
 //   ADMIN_KEY        your own password for creating signing links from the generator
 //   RESEND_API_KEY   from resend.com → API Keys
 //   MAIL_FROM        e.g. "coach kris. <contracts@coachkris.co.uk>" (domain verified in Resend)
-//   OWNER_EMAIL      where your copy goes (default hello.coachkris@gmail.com)
+//   OWNER_EMAIL      where your copy goes (default hello@coachkris.co.uk)
 
 const crypto = require('crypto');
 
-const OWNER_EMAIL_DEFAULT = 'hello.coachkris@gmail.com';
+const OWNER_EMAIL_DEFAULT = 'hello@coachkris.co.uk';
 // Where client replies go (shown as Reply-To on client emails)
 const REPLY_TO = process.env.REPLY_TO || 'hello@coachkris.co.uk';
 const MAX_FIELD = 2000;
