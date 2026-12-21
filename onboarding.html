@@ -729,7 +729,7 @@
     </div>
   </div>
 
-  <p class="consent-line">By sending this form you confirm the info is accurate and agree it's used solely to prepare your coaching session. Kept strictly private, never shared. Read the <a href="/legal.html">privacy bit</a>.</p>
+  <p class="consent-line">By sending this form you confirm the info is accurate and agree it's used solely for your coaching. A private copy is kept in your coach kris space, so you can look back on where you started. Kept strictly private, never shared. Read the <a href="/legal.html">privacy bit</a>.</p>
   <div class="ob-nav">
     <button class="btn-back" onclick="goBack(4)">&larr; Back</button>
     <span class="ob-priv">Private &amp; confidential</span>
@@ -1039,6 +1039,7 @@
     // honeypot: bots fill it, people never see it
     if (v('hp-website')) { showSuccess('friend'); return; }
 
+    var GO_INTAKE = 'https://go-coachkris.kristian-sokol.workers.dev/api/intake';
     var btn = document.getElementById('submit-btn');
     btn.textContent = 'Sending...';
     btn.disabled = true;
@@ -1079,6 +1080,8 @@
         })
       });
       if (res.ok) {
+        // a private copy for the client's own coach kris space (go); never holds up the thank-you screen
+        try { fetch(GO_INTAKE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ email: d.email, answers: d }) }).catch(function () {}); } catch (e3) {}
         showSuccess(d.firstName);
       } else {
         var why = '';
