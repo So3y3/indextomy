@@ -343,6 +343,18 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .form-err{color:#B42318;font-size:14px;font-weight:600;margin-top:8px}
 .vyf .form-ok, .unlock .form-ok{background:rgba(255,255,255,.08);color:#fff}
 .form-ok .btn{margin-top:14px}
+/* the thank you after booking: the time they picked, set big like the price, in the middle of the card */
+.form.sent{justify-content:center;align-items:center;text-align:center;min-height:min(520px,80vh)}
+.form .booked{width:100%;max-width:400px;padding:24px 0}
+.form .booked h3{font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0}
+.form .booked h3 i{font-style:normal;color:#FF6B00}
+.form .booked .at{font:800 clamp(96px,10vw,150px)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.06em;color:#FF6B00;margin:20px 0 22px;animation:okIn .45s cubic-bezier(.2,.8,.3,1.2) both}
+.form .booked .on{font:700 22px/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:#141414;margin:0}
+.form .booked .uk{color:#6E6A63;font-size:15px;margin:4px 0 0}
+.form .booked .next-up{background:#FFEBD6;color:#141414;border-radius:20px;padding:18px 22px;margin:28px 0 0;font-size:16px;line-height:1.5;text-wrap:balance}
+@keyframes okIn{from{opacity:0;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.form .booked .at{animation:none}}
+
 @media (max-width: 700px){.vd{display:none!important}}
 .ck-faq{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);background:#fff;border-top:1px solid #EAE7E0}
 .ck-faq .in{max-width:900px;margin:0 auto}
@@ -1242,7 +1254,14 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
         var when = slot ? slot.getAttribute('aria-label') : 'No slot picked';
         return { fields: { name: n, email: m, replyto: m, slot: when, message: 'Preferred time: ' + when + '\n\n' + (t || '(no message)'), subject: 'New discovery chat request: ' + n + ' (' + when + ')' } };
       },
-      done: function(f, isBooked){ f.innerHTML = isBooked && booked ? '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I\'ll confirm ' + booked + ' (UK time) within a day and email you the video link. Your first discovery session is free.</div>' : '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I will confirm your time within a day. Your first discovery session is free.</div>'; }
+      done: function(f, isBooked){
+        var b = isBooked && booked, box = document.createElement('div'), cut = b ? booked.lastIndexOf(', ') : 0;
+        box.className = 'booked'; box.setAttribute('role', 'status');
+        box.innerHTML = '<h3>Got it. Thank you<i>.</i></h3>' + (b ? '<p class="at"></p><p class="on"></p><p class="uk">UK time</p>' : '') + '<p class="next-up">' + (b ? 'I\'ll confirm within a day and email you the video link.' : 'I\'ll confirm your time within a day.') + ' Your first discovery session is free.</p>';
+        if(b){ box.querySelector('.at').textContent = booked.slice(cut + 2); box.querySelector('.on').textContent = booked.slice(0, cut); }
+        f.classList.add('sent'); f.replaceChildren(box);
+        box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
     });
   });
   var KEY = 'ck_vyf_ok';
