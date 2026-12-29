@@ -231,6 +231,8 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vd .slots legend span{ color: var(--muted); font-weight: 500; }
 .vd .slots .day{ background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: grid; gap: 8px; }
 .vd .slots .day b{ font: 800 18px/1.2 var(--display); letter-spacing: -.02em; }
+.vd .slots .day{ align-content: start; }
+.vd .form .slots .day .date{ display: block; margin: -4px 0 2px; text-align: left; font-size: 13px; }
 .vd .form label.slot{ display: block; margin: 0; position: relative; cursor: pointer; }
 .vd .form .slot input{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 .vd .slot span{ display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 700 15px/1 var(--body); transition: background-color .18s ease, border-color .18s ease; }
@@ -622,6 +624,8 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .vp .slots legend span{ color: var(--muted); font-weight: 500; }
 .vp .slots .day{ background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: grid; gap: 8px; }
 .vp .slots .day b{ font: 800 18px/1.2 var(--display); letter-spacing: -.02em; }
+.vp .slots .day{ align-content: start; }
+.vp .form .slots .day .date{ display: block; margin: -4px 0 2px; text-align: left; font-size: 13px; }
 .vp .form label.slot{ display: block; margin: 0; position: relative; cursor: pointer; }
 .vp .form .slot input{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 .vp .slot span{ display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 700 15px/1 var(--body); transition: background-color .18s ease, border-color .18s ease; }
@@ -984,8 +988,10 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
     </ol></div>
   <form class="form"><h3>Let's have a chat</h3><p class="s">Pick a slot and I'll confirm within a day.</p>
     <fieldset class="slots"><legend>Pick a time <span>(UK time)</span></legend>
+      <div class="day"><b>Monday</b><label class="slot"><input type="radio" name="slot" value="mon-9am" aria-label="Monday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="mon-6pm" aria-label="Monday 6pm"><span>6pm</span></label></div>
       <div class="day"><b>Tuesday</b><label class="slot"><input type="radio" name="slot" value="tue-9am" aria-label="Tuesday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="tue-6pm" aria-label="Tuesday 6pm"><span>6pm</span></label></div>
       <div class="day"><b>Thursday</b><label class="slot"><input type="radio" name="slot" value="thu-9am" aria-label="Thursday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="thu-6pm" aria-label="Thursday 6pm"><span>6pm</span></label></div>
+      <div class="day"><b>Friday</b><label class="slot"><input type="radio" name="slot" value="fri-9am" aria-label="Friday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="fri-6pm" aria-label="Friday 6pm"><span>6pm</span></label></div>
     </fieldset>
     <label>Your full name, please<input autocomplete="name"></label><label>Best email to contact you on, please<input type="email" autocomplete="email"></label><label>What would you like to get started on?<textarea rows="4" placeholder="A line or two is plenty."></textarea></label>
     <button class="btn" type="submit">Book</button><small><b>Your first discovery session is free.</b></small></form>
@@ -1086,8 +1092,10 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
     </ol></div>
   <form class="form"><h3>Let's have a chat</h3><p class="s">Pick a slot and I'll confirm within a day.</p>
     <fieldset class="slots"><legend>Pick a time <span>(UK time)</span></legend>
+      <div class="day"><b>Monday</b><label class="slot"><input type="radio" name="slot" value="mon-9am" aria-label="Monday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="mon-6pm" aria-label="Monday 6pm"><span>6pm</span></label></div>
       <div class="day"><b>Tuesday</b><label class="slot"><input type="radio" name="slot" value="tue-9am" aria-label="Tuesday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="tue-6pm" aria-label="Tuesday 6pm"><span>6pm</span></label></div>
       <div class="day"><b>Thursday</b><label class="slot"><input type="radio" name="slot" value="thu-9am" aria-label="Thursday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="thu-6pm" aria-label="Thursday 6pm"><span>6pm</span></label></div>
+      <div class="day"><b>Friday</b><label class="slot"><input type="radio" name="slot" value="fri-9am" aria-label="Friday 9am"><span>9am</span></label><label class="slot"><input type="radio" name="slot" value="fri-6pm" aria-label="Friday 6pm"><span>6pm</span></label></div>
     </fieldset>
     <label>Your full name, please<input autocomplete="name"></label><label>Best email to contact you on, please<input type="email" autocomplete="email"></label><label>What would you like to get started on?<textarea rows="4" placeholder="A line or two is plenty."></textarea></label>
     <button class="btn" type="submit">Book my chat</button><small><b>First session is on me.</b></small></form>
@@ -1167,9 +1175,14 @@ window.ckForm = function(form, opts){
     e.preventDefault(); err.hidden = true;
     var data = opts.collect(form);
     if(data.error){ err.textContent = data.error; err.hidden = false; return; }
-    if(hp.value || Date.now() - started < 6000){ opts.done(form); return; }
+    if(hp.value || (!data.book && Date.now() - started < 6000)){ opts.done(form); return; }
     var label = btn ? btn.textContent : '';
     if(btn){ btn.disabled = true; btn.textContent = 'Sending...'; }
+    if(data.book){ // a live time: book it in the hub, which checks the calendar again before saying yes
+      data.book(started).then(function(){ opts.done(form, true); })
+        .catch(function(x){ if(btn){ btn.disabled = false; btn.textContent = label; } err.textContent = (x && x.say) || 'That did not go through. Try again, or email hello@coachkris.co.uk'; err.hidden = false; });
+      return;
+    }
     data.fields.access_key = 'bf4af9a0-b43a-4bf9-97fc-889109234018';
     fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data.fields) })
       .then(function(r){ if(!r.ok) throw new Error('bad'); opts.done(form); })
@@ -1179,6 +1192,44 @@ window.ckForm = function(form, opts){
 window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); };
 </script><script>
 (function(){
+  /* real dates from Kris's calendar (his free hours in the hub, UK time). If they can't load, the form stays a message to Kris. */
+  var HUB = 'https://hub.weesites.co.uk', live = false, booked = null;
+  var uk = function(at, o){ o.timeZone = 'Europe/London'; return new Intl.DateTimeFormat('en-GB', o).format(new Date(at * 1000)); };
+  var hour = function(at){ var h = +uk(at, { hour: '2-digit', hourCycle: 'h23' }); return (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); };
+  var spoken = function(at){ return uk(at, { weekday: 'long' }) + ' ' + uk(at, { day: 'numeric', month: 'long' }) + ', ' + hour(at); };
+  function loadTimes(){
+    return fetch(HUB + '/api/discovery/times').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      live = d.days.length > 0;
+      if(!live) return;
+      document.querySelectorAll('.book form.form').forEach(function(form){
+        var box = form.querySelector('.slots'); if(!box) return;
+        box.querySelectorAll('.day').forEach(function(x){ x.remove(); });
+        d.days.forEach(function(day){
+          var c = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small');
+          c.className = 'day'; b.textContent = uk(day.times[0], { weekday: 'long' }); sm.className = 'date'; sm.textContent = uk(day.times[0], { day: 'numeric', month: 'long' }); c.append(b, sm);
+          day.times.forEach(function(at){
+            var l = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span');
+            l.className = 'slot'; i.type = 'radio'; i.name = 'slot'; i.value = at; i.setAttribute('aria-label', spoken(at)); t.textContent = hour(at); l.append(i, t); c.appendChild(l);
+          });
+          box.appendChild(c);
+        });
+        var s = form.querySelector('p.s'); if(s) s.textContent = "Pick a time and it's yours. Your video link comes by email.";
+      });
+    });
+  }
+  loadTimes().catch(function(){ live = false; });
+  function book(at, n, m, t){
+    return function(started){
+      var wait = Math.max(0, 6200 - (Date.now() - started)); // the hub ignores forms sent within 6 seconds, so a quick typer waits a moment
+      return new Promise(function(ok){ setTimeout(ok, wait); }).then(function(){
+        return fetch(HUB + '/api/discovery', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ name: n, email: m, note: t, start: at, openedAt: started }) });
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+        if(r.ok && d.ok){ booked = spoken(at); return; }
+        if(d.gone) loadTimes().catch(function(){});
+        throw { say: d.error };
+      }); });
+    };
+  }
   document.querySelectorAll('.book form.form').forEach(function(form){
     var name = form.querySelector('input[autocomplete="name"]'), email = form.querySelector('input[type="email"]'), msg = form.querySelector('textarea');
     name.name = 'name'; name.required = true; email.name = 'email'; email.required = true; msg.name = 'message';
@@ -1187,10 +1238,12 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
         var slot = form.querySelector('input[name="slot"]:checked');
         var n = name.value.trim(), m = email.value.trim(), t = msg.value.trim();
         if(!n || !ckEmailOk(m)) return { error: 'Pop in your name and a real email address, then try again.' };
+        if(live && !slot) return { error: 'Pick a time first. If none of them suit you, email hello@coachkris.co.uk' };
+        if(live) return { book: book(+slot.value, n, m, t) };
         var when = slot ? slot.getAttribute('aria-label') : 'No slot picked';
         return { fields: { name: n, email: m, replyto: m, slot: when, message: 'Preferred time: ' + when + '\n\n' + (t || '(no message)'), subject: 'New discovery chat request: ' + n + ' (' + when + ')' } };
       },
-      done: function(f){ f.innerHTML = '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I will confirm your time within a day. Your first discovery session is free.</div>'; }
+      done: function(f, isBooked){ f.innerHTML = isBooked && booked ? '<div class="form-ok" role="status"><b>You\'re booked in.</b>' + booked + ' (UK time). I\'ve emailed you the details and your video link. If you can\'t see it, check your spam folder.</div>' : '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I will confirm your time within a day. Your first discovery session is free.</div>'; }
     });
   });
   var KEY = 'ck_vyf_ok';
