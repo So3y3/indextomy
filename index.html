@@ -1178,7 +1178,7 @@ window.ckForm = function(form, opts){
     if(hp.value || (!data.book && Date.now() - started < 6000)){ opts.done(form); return; }
     var label = btn ? btn.textContent : '';
     if(btn){ btn.disabled = true; btn.textContent = 'Sending...'; }
-    if(data.book){ // a live time: book it in the hub, which checks the calendar again before saying yes
+    if(data.book){ // a live time: ask for it in the hub, which checks the calendar again and holds it for Kris to confirm
       data.book(started).then(function(){ opts.done(form, true); })
         .catch(function(x){ if(btn){ btn.disabled = false; btn.textContent = label; } err.textContent = (x && x.say) || 'That did not go through. Try again, or email hello@coachkris.co.uk'; err.hidden = false; });
       return;
@@ -1192,7 +1192,7 @@ window.ckForm = function(form, opts){
 window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); };
 </script><script>
 (function(){
-  /* real dates from Kris's calendar (his free hours in the hub, UK time). If they can't load, the form stays a message to Kris. */
+  /* real dates from Kris's calendar; what they pick waits in his hub until he confirms it (his free hours in the hub, UK time). If they can't load, the form stays a message to Kris. */
   var HUB = 'https://hub.weesites.co.uk', live = false, booked = null;
   var uk = function(at, o){ o.timeZone = 'Europe/London'; return new Intl.DateTimeFormat('en-GB', o).format(new Date(at * 1000)); };
   var hour = function(at){ var h = +uk(at, { hour: '2-digit', hourCycle: 'h23' }); return (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); };
@@ -1213,7 +1213,6 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
           });
           box.appendChild(c);
         });
-        var s = form.querySelector('p.s'); if(s) s.textContent = "Pick a time and it's yours. Your video link comes by email.";
       });
     });
   }
@@ -1243,7 +1242,7 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
         var when = slot ? slot.getAttribute('aria-label') : 'No slot picked';
         return { fields: { name: n, email: m, replyto: m, slot: when, message: 'Preferred time: ' + when + '\n\n' + (t || '(no message)'), subject: 'New discovery chat request: ' + n + ' (' + when + ')' } };
       },
-      done: function(f, isBooked){ f.innerHTML = isBooked && booked ? '<div class="form-ok" role="status"><b>You\'re booked in.</b>' + booked + ' (UK time). I\'ve emailed you the details and your video link. If you can\'t see it, check your spam folder.</div>' : '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I will confirm your time within a day. Your first discovery session is free.</div>'; }
+      done: function(f, isBooked){ f.innerHTML = isBooked && booked ? '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I\'ll confirm ' + booked + ' (UK time) within a day and email you the video link. Your first discovery session is free.</div>' : '<div class="form-ok" role="status"><b>Got it. Thank you.</b>I will confirm your time within a day. Your first discovery session is free.</div>'; }
     });
   });
   var KEY = 'ck_vyf_ok';
