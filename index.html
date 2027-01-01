@@ -356,6 +356,8 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .form.fx .sum span{display:block;font-weight:600;font-size:15px;margin-top:8px}
 .form.fx .chg{font:inherit;font-weight:600;font-size:15px;background:none;border:0;padding:10px 0;color:#141414;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .form.fx .form-err{margin:0 0 14px}
+/* the card starts level with the top of the big £50 beside it */
+@media(min-width:881px){.vd .book .form{margin-top:calc(44px + clamp(96px,13vw,190px)*.085)}.vd .form.fx textarea{min-height:88px}}
 /* lots of times: pick the day, then the time */
 .fx .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .fx .days .pk{background:#F7F6F2;border-radius:20px;padding:14px 4px 15px;text-align:center;line-height:1.25;font-size:14px}
