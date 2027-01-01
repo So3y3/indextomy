@@ -356,7 +356,7 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .form.fx .sum span{display:block;font-weight:600;font-size:15px;margin-top:8px}
 .form.fx .chg{font:inherit;font-weight:600;font-size:15px;background:none;border:0;padding:10px 0;color:#141414;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .form.fx .form-err{margin:0 0 14px}
-/* look A: days in a row, the two times set big */
+/* lots of times: pick the day, then the time */
 .fx .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .fx .days .pk{background:#F7F6F2;border-radius:20px;padding:14px 4px 15px;text-align:center;line-height:1.25;font-size:14px}
 .fx .days .pk b{display:block;font:800 28px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.04em}
@@ -367,7 +367,7 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .fx .tms .pk:hover{background:#FFDDB8}.fx .tms .pk[aria-pressed=true]{background:#FF6B00}
 .fx .tms.many{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;flex:none}.fx .tms.many .pk{min-height:46px;padding:0;border-radius:99px;align-items:center;justify-content:center}.fx .tms.many .pk b{font:700 15px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}.fx .tms.many .pk i{display:none}
 .fx .tms .pk i{font-style:normal}
-/* look B: one line per day */
+/* a few times: one line per day (the usual look, Kris's pick) */
 .fx .rows{flex:1;display:flex;flex-direction:column;border-top:1px solid #EAE7E0;margin-bottom:20px}
 .fx .rows .rw{flex:1;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #EAE7E0;padding:12px 0}
 .fx .rows .rw>div:first-child b{display:block;font:800 21px/1.15 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em}.fx .rows .rw small{margin:2px 0 0;text-align:left;font-size:14px}
@@ -1266,7 +1266,7 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
   function twoSteps(form){
     var mk = function(tag, cls, text){ var x = document.createElement(tag); if(cls) x.className = cls; if(text != null) x.textContent = text; return x; };
     var old = form.querySelector('.slots'), small = form.querySelector('small:not(.date)'), one = mk('div', 'fs'), two = mk('div', 'fs'), lab = mk('p', 'lab', 'Pick a time '), pick = mk('div'), note = mk('p', 'form-err'), go = mk('button', 'btn', 'Continue'), sum = mk('div', 'sum'), big = mk('b'), on = mk('span'), left = mk('div'), chg = mk('button', 'chg', 'Change');
-    var days = [], open = 0, slot = null, look = form.dataset.look || 'a';
+    var days = [], open = 0, slot = null, look = 'b';
     var usual = [].map.call(old.querySelectorAll('.day'), function(d){ return { day: d.querySelector('b').textContent, n: '', month: '', times: [].map.call(d.querySelectorAll('input'), function(i){ var t = i.nextElementSibling.textContent; return { v: i.value, t: t, say: i.getAttribute('aria-label'), part: /am$/.test(t) ? 'Morning' : 'Evening' }; }) }; });
     form.classList.add('fx'); go.type = chg.type = 'button'; go.disabled = true; note.hidden = true; note.setAttribute('role', 'alert'); two.hidden = true;
     lab.append(mk('span', '', '(UK time)')); pick.append(mk('p', 'wait', 'Loading times...'));
@@ -1292,7 +1292,8 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
     go.addEventListener('click', function(){ big.textContent = slot.t; on.textContent = slot.say.split(',')[0].replace(/ \d+[ap]m$/, '') + ', UK\u00a0time'; step(2); form.querySelector('input[name="name"]').focus({ preventScroll: true }); });
     chg.addEventListener('click', function(){ step(1); });
     return { usual: usual, slot: function(){ return slot; },
-      draw: function(list){ days = list; open = 0; slot = null; go.disabled = true; show(); },
+      draw: function(list){ days = list; look = list.some(function(d){ return d.times.length > 3; }) ? 'a' : 'b'; // one line per day; with lots of times, a day at a time
+        open = 0; slot = null; go.disabled = true; show(); },
       back: function(msg){ if(!form.isConnected || form.classList.contains('sent') || two.hidden) return; step(1); note.textContent = msg; note.hidden = false; } };
   }
   document.querySelectorAll('.book form.form').forEach(function(form){
