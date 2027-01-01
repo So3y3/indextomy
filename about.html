@@ -774,6 +774,26 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
 .ck-faq details p{margin:0;padding:0 46px 22px 0;font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:#3a3835;max-width:62ch}
 @media (prefers-reduced-motion: reduce){.ck-faq .pl{transition:none}}
 </style>
+<style>
+/* where I am now: open, no box, with two taped photos */
+.vd .here{padding-block:clamp(80px,10vw,140px) clamp(50px,6vw,80px)}
+.vd .here .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.vd .here h2{font-size:clamp(44px,5.4vw,78px);margin:14px 0 26px}
+.here .tx>p:not(.label){color:#4A4640;max-width:33em;margin-top:14px}
+.vd .here .tx>p:not(.label){font-size:18px;line-height:1.6}
+.here .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.here .tags span{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:#fff;border:1px solid #E4E1DA;font:600 14px/1 var(--body);color:#141414}
+.here .pics{position:relative;aspect-ratio:1/1.06}
+.here .snap{position:absolute;margin:0}
+.here .s1{width:64%;right:2%;top:0;rotate:3deg;z-index:1}.here .s2{width:52%;left:0;bottom:0;rotate:-4deg;z-index:2}
+.here .snap img{display:block;width:100%;height:auto;object-fit:cover;border-radius:22px;border:6px solid #fff;box-shadow:0 24px 50px rgba(20,20,20,.16)}
+.here .s1 img{aspect-ratio:4/5}.here .s2 img{aspect-ratio:1}
+.here .tape{position:absolute;z-index:3;width:84px;height:26px;background:rgba(255,107,0,.85);box-shadow:0 2px 6px rgba(20,20,20,.15);clip-path:polygon(3% 0,97% 6%,100% 50%,96% 100%,2% 94%,0 50%)}
+.here .s1 .t1{top:-10px;right:-32px;rotate:40deg}.here .s1 .t2{top:-10px;left:-32px;rotate:-40deg}
+.here .s2 .t1{bottom:-10px;left:-32px;rotate:40deg}.here .s2 .t2{bottom:-10px;right:-32px;rotate:-40deg}
+@media(max-width:880px){.vd .here .wrap{grid-template-columns:minmax(0,1fr)}.vd .here .pics{max-width:480px;width:100%;margin-inline:auto}}
+.vp .here{padding-top:64px;padding-bottom:64px}.vp .here h2{margin:10px 0 18px}.vp .here .tx>p:not(.label){font-size:17px;line-height:1.55}.vp .here .pics{margin:44px 10px 0}.vp .here .tape{width:60px;height:19px}.vp .here .s1 .t1{right:-22px}.vp .here .s1 .t2,.vp .here .s2 .t1{left:-22px}.vp .here .s2 .t2{right:-22px}
+</style>
 </head>
 <body>
 <div class="vd" style="width: 100%; font-family: 'Instrument Sans', system-ui, sans-serif; color: #141414; background: #F7F6F2">
@@ -857,10 +877,11 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
   </div>
 </div></section>
 
-<section class="vyf"><div class="wrap"><div class="card">
-  <div><p class="label">Where I am now</p><h2>Online, worldwide.</h2><p>Certified coach and founder of coach kris. I do life, longevity and business coaching online with people around the world. Certified, accredited, and deeply suspicious of anything that smells like a wellness cliché. Years of circling my own loops taught me how loops work. Now I coach people out of theirs.</p><p style="margin-top: 12px">When I'm not coaching, I'm usually hiking, kitesurfing or researching the next subject that captures my curiosity.</p>
+<section class="here"><div class="wrap">
+  <div class="tx"><p class="label">Where I am now</p><h2 class="rise">Online, <span class="swoosh">worldwide.</span></h2><p>Certified coach and founder of coach kris. I do life, longevity and business coaching online with people around the world. Certified, accredited, and deeply suspicious of anything that smells like a wellness cliché. Years of circling my own loops taught me how loops work. Now I coach people out of theirs.</p><p>When I'm not coaching, I'm usually hiking, kitesurfing or researching the next subject that captures my curiosity.</p>
   <div class="tags"><span>Certified Life and Longevity Coach</span><span>Living with ADHD</span><span>LGBTQ+ friendly</span><span>No judgment, no performance</span></div></div>
-</div></div></section>
+  <div class="pics"><figure class="snap s1"><img src="/kristian-sokol-skiing.jpg" alt="Kris with his skis at the top of a slope in the snow" width="640" height="800" loading="lazy"><i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i></figure><figure class="snap s2"><img src="/kristian-sokol-life-coach-sunset.jpg" alt="Kris outdoors at sunset" width="558" height="600" loading="lazy"><i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i></figure></div>
+</div></section>
 
 <section class="last"><div class="wrap"><h2 class="rise">Bring the one thing you <span>keep circling.</span></h2><p>We'll start there.</p></div></section>
 </main>
@@ -1033,19 +1054,13 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
   </div>
 </section>
 
-<section class="pad" style="padding-bottom: 56px">
-  <div style="background: #141414; color: #fff; border-radius: 28px; padding: 24px; position: relative; overflow: hidden">
-        <p class="label" style="color: #FF6B00; margin-top: 0">Where I am now</p>
-    <h2 style="font-size: 32px">Online, worldwide.</h2>
-    <p style="margin-top: 12px; font-size: 16px; color: rgba(255,255,255,.8)">Certified coach and founder of coach kris. I do life, longevity and business coaching online with people around the world. Certified, accredited, and deeply suspicious of anything that smells like a wellness cliché. Years of circling my own loops taught me how loops work. Now I coach people out of theirs.</p>
-    <p style="margin-top: 12px; font-size: 16px; color: rgba(255,255,255,.8)">When I'm not coaching, I'm usually hiking, kitesurfing or researching the next subject that captures my curiosity.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px">
-      <span style="padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font: 600 13px/1 var(--body)">Certified Life and Longevity Coach</span>
-      <span style="padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font: 600 13px/1 var(--body)">Living with ADHD</span>
-      <span style="padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font: 600 13px/1 var(--body)">LGBTQ+ friendly</span>
-      <span style="padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font: 600 13px/1 var(--body)">No judgment, no performance</span>
-    </div>
-  </div>
+<section class="here pad">
+  <div class="tx"><p class="label">Where I am now</p>
+    <h2>Online, <span class="swoosh">worldwide.</span></h2>
+    <p>Certified coach and founder of coach kris. I do life, longevity and business coaching online with people around the world. Certified, accredited, and deeply suspicious of anything that smells like a wellness cliché. Years of circling my own loops taught me how loops work. Now I coach people out of theirs.</p>
+    <p>When I'm not coaching, I'm usually hiking, kitesurfing or researching the next subject that captures my curiosity.</p>
+    <div class="tags"><span>Certified Life and Longevity Coach</span><span>Living with ADHD</span><span>LGBTQ+ friendly</span><span>No judgment, no performance</span></div></div>
+  <div class="pics"><figure class="snap s1"><img src="/kristian-sokol-skiing.jpg" alt="Kris with his skis at the top of a slope in the snow" width="640" height="800" loading="lazy"><i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i></figure><figure class="snap s2"><img src="/kristian-sokol-life-coach-sunset.jpg" alt="Kris outdoors at sunset" width="558" height="600" loading="lazy"><i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i></figure></div>
 </section>
 
 <section style="padding: 64px 20px 72px; background: #FFEBD6; text-align: center">
