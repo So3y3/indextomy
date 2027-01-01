@@ -343,6 +343,38 @@ body{ background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -
 .form-err{color:#B42318;font-size:14px;font-weight:600;margin-top:8px}
 .vyf .form-ok, .unlock .form-ok{background:rgba(255,255,255,.08);color:#fff}
 .form-ok .btn{margin-top:14px}
+/* booking in two calm steps: first the time, then their details */
+.form.fx .fs{display:flex;flex-direction:column;flex:1;min-width:0}
+.form.fx .fs[hidden]{display:none}
+.form.fx .lab{font-weight:600;font-size:14px;margin:0 0 10px}.form.fx .lab span{color:#6E6A63;font-weight:500}
+.form.fx .wait{color:#6E6A63;min-height:220px}
+.form.fx button.pk{font:inherit;color:#141414;cursor:pointer;border:0;transition:background-color .18s,box-shadow .18s,color .18s}
+.form.fx button.pk:focus-visible,.form.fx .chg:focus-visible{outline:3px solid #0038FF;outline-offset:3px}
+.form.fx .btn:disabled{background:#E9E6DF;color:#77726A;box-shadow:none;cursor:default;transform:none}
+.form.fx .sum{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;background:#FFEBD6;border-radius:22px;padding:18px 20px;margin:0 0 20px}
+.form.fx .sum b{display:block;font:800 52px/.95 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.05em;color:#FF6B00}
+.form.fx .sum span{display:block;font-weight:600;font-size:15px;margin-top:8px}
+.form.fx .chg{font:inherit;font-weight:600;font-size:15px;background:none;border:0;padding:10px 0;color:#141414;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.form.fx .form-err{margin:0 0 14px}
+/* lots of times: pick the day, then the time */
+.fx .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.fx .days .pk{background:#F7F6F2;border-radius:20px;padding:14px 4px 15px;text-align:center;line-height:1.25;font-size:14px}
+.fx .days .pk b{display:block;font:800 28px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.04em}
+.fx .days .pk:hover{background:#FFEBD6}.fx .days .pk[aria-pressed=true]{background:#141414;color:#fff}
+.fx .tms{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;margin-bottom:20px}
+.fx .tms .pk{background:#FFEBD6;border-radius:26px;min-height:132px;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;font-size:15px}
+.fx .tms .pk b{font:800 clamp(50px,5.2vw,78px)/.9 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.06em}
+.fx .tms .pk:hover{background:#FFDDB8}.fx .tms .pk[aria-pressed=true]{background:#FF6B00}
+.fx .tms.many{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;flex:none}.fx .tms.many .pk{min-height:46px;padding:0;border-radius:99px;align-items:center;justify-content:center}.fx .tms.many .pk b{font:700 15px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}.fx .tms.many .pk i{display:none}
+.fx .tms .pk i{font-style:normal}
+/* a few times: one line per day (the usual look, Kris's pick) */
+.fx .rows{flex:1;display:flex;flex-direction:column;border-top:1px solid #EAE7E0;margin-bottom:20px}
+.fx .rows .rw{flex:1;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #EAE7E0;padding:12px 0}
+.fx .rows .rw>div:first-child b{display:block;font:800 21px/1.15 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em}.fx .rows .rw small{margin:2px 0 0;text-align:left;font-size:14px}
+.fx .rows .ts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fx .rows .pk{height:48px;min-width:78px;padding:0 16px;border-radius:99px;background:#FFEBD6;font-weight:700;font-size:16px}.fx .rows .pk:hover{background:#FFDDB8}.fx .rows .pk[aria-pressed=true]{background:#FF6B00}
+@media(max-width:420px){.fx .rows .pk{min-width:66px;padding:0 12px}.fx .rows .rw>div:first-child b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.form.fx button.pk{transition:none}}
 /* the thank you after booking: the time they picked, set big like the price, in the middle of the card */
 .form.sent{justify-content:center;align-items:center;text-align:center;min-height:min(520px,80vh)}
 .form .booked{width:100%;max-width:400px;padding:24px 0}
@@ -1205,7 +1237,7 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
 </script><script>
 (function(){
   /* real dates from Kris's calendar; what they pick waits in his hub until he confirms it (his free hours in the hub, UK time). If they can't load, the form stays a message to Kris. */
-  var HUB = 'https://hub.weesites.co.uk', live = false, booked = null;
+  var HUB = 'https://hub.weesites.co.uk', live = false, booked = null, forms = [];
   var uk = function(at, o){ o.timeZone = 'Europe/London'; return new Intl.DateTimeFormat('en-GB', o).format(new Date(at * 1000)); };
   var hour = function(at){ var h = +uk(at, { hour: '2-digit', hourCycle: 'h23' }); return (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); };
   var spoken = function(at){ return uk(at, { weekday: 'long' }) + ' ' + uk(at, { day: 'numeric', month: 'long' }) + ', ' + hour(at); };
@@ -1213,22 +1245,11 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
     return fetch(HUB + '/api/discovery/times').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
       live = d.days.length > 0;
       if(!live) return;
-      document.querySelectorAll('.book form.form').forEach(function(form){
-        var box = form.querySelector('.slots'); if(!box) return;
-        box.querySelectorAll('.day').forEach(function(x){ x.remove(); });
-        d.days.forEach(function(day){
-          var c = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small');
-          c.className = 'day'; b.textContent = uk(day.times[0], { weekday: 'long' }); sm.className = 'date'; sm.textContent = uk(day.times[0], { day: 'numeric', month: 'long' }); c.append(b, sm);
-          day.times.forEach(function(at){
-            var l = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span');
-            l.className = 'slot'; i.type = 'radio'; i.name = 'slot'; i.value = at; i.setAttribute('aria-label', spoken(at)); t.textContent = hour(at); l.append(i, t); c.appendChild(l);
-          });
-          box.appendChild(c);
-        });
-      });
+      forms.forEach(function(f){ f.draw(d.days.map(function(day){ var at = day.times[0];
+        return { day: uk(at, { weekday: 'long' }), n: uk(at, { day: 'numeric' }), month: uk(at, { month: 'long' }), times: day.times.map(function(t){ return { v: t, t: hour(t), say: spoken(t), part: +uk(t, { hour: '2-digit', hourCycle: 'h23' }) < 12 ? 'Morning' : +uk(t, { hour: '2-digit', hourCycle: 'h23' }) < 17 ? 'Afternoon' : 'Evening' }; }) };
+      })); });
     });
   }
-  loadTimes().catch(function(){ live = false; });
   function book(at, n, m, t){
     return function(started){
       var wait = Math.max(0, 6200 - (Date.now() - started)); // the hub ignores forms sent within 6 seconds, so a quick typer waits a moment
@@ -1236,22 +1257,58 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
         return fetch(HUB + '/api/discovery', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ name: n, email: m, note: t, start: at, openedAt: started }) });
       }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
         if(r.ok && d.ok){ booked = spoken(at); return; }
-        if(d.gone) loadTimes().catch(function(){});
+        if(d.gone) loadTimes().catch(function(){}).then(function(){ forms.forEach(function(f){ f.back(d.error || 'Sorry, that time has just gone. Pick another one.'); }); });
         throw { say: d.error };
       }); });
     };
   }
+  // first the time, then their details, in the same card
+  function twoSteps(form){
+    var mk = function(tag, cls, text){ var x = document.createElement(tag); if(cls) x.className = cls; if(text != null) x.textContent = text; return x; };
+    var old = form.querySelector('.slots'), small = form.querySelector('small:not(.date)'), one = mk('div', 'fs'), two = mk('div', 'fs'), lab = mk('p', 'lab', 'Pick a time '), pick = mk('div'), note = mk('p', 'form-err'), go = mk('button', 'btn', 'Continue'), sum = mk('div', 'sum'), big = mk('b'), on = mk('span'), left = mk('div'), chg = mk('button', 'chg', 'Change');
+    var days = [], open = 0, slot = null, look = 'b';
+    var usual = [].map.call(old.querySelectorAll('.day'), function(d){ return { day: d.querySelector('b').textContent, n: '', month: '', times: [].map.call(d.querySelectorAll('input'), function(i){ var t = i.nextElementSibling.textContent; return { v: i.value, t: t, say: i.getAttribute('aria-label'), part: /am$/.test(t) ? 'Morning' : 'Evening' }; }) }; });
+    form.classList.add('fx'); go.type = chg.type = 'button'; go.disabled = true; note.hidden = true; note.setAttribute('role', 'alert'); two.hidden = true;
+    lab.append(mk('span', '', '(UK time)')); pick.append(mk('p', 'wait', 'Loading times...'));
+    pick.className = 'fs'; one.append(lab, note, pick, go, small);
+    left.append(big, on); sum.append(left, chg); two.append(sum);
+    old.replaceWith(one); one.after(two);
+    while(two.nextSibling) two.append(two.nextSibling);
+    var btn = function(t){ var b = mk('button', 'pk'); b.type = 'button'; b.setAttribute('aria-label', t.say); b.setAttribute('aria-pressed', String(!!slot && slot.v === t.v)); b.addEventListener('click', function(){ slot = t; go.disabled = false; note.hidden = true; form.querySelectorAll('.tms .pk,.ts .pk').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); }); return b; };
+    function show(){
+      var box = mk('div', look === 'a' ? 'tms' : 'rows');
+      if(look === 'a'){
+        var row = mk('div', 'days');
+        days.forEach(function(d, i){ var b = mk('button', 'pk'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === open)); b.setAttribute('aria-label', (d.day + ' ' + d.n + ' ' + d.month).trim()); b.append(mk('span', '', d.day.slice(0, 3))); if(d.n) b.append(mk('b', '', d.n), mk('span', '', d.month.slice(0, 3))); b.addEventListener('click', function(){ if(open === i) return; open = i; slot = null; go.disabled = true; show(); pick.querySelectorAll('.days .pk')[i].focus(); }); row.append(b); });
+        if(days[open].times.length > 3) box.classList.add('many');
+        days[open].times.forEach(function(t){ var b = btn(t); b.append(mk('i', '', t.part), mk('b', '', t.t)); box.append(b); });
+        pick.replaceChildren(row, box);
+      } else {
+        days.forEach(function(d){ var r = mk('div', 'rw'), a = mk('div'), ts = mk('div', 'ts'); a.append(mk('b', '', d.day)); if(d.n) a.append(mk('small', '', d.n + ' ' + d.month)); d.times.forEach(function(t){ var b = btn(t); b.textContent = t.t; ts.append(b); }); r.append(a, ts); box.append(r); });
+        pick.replaceChildren(box);
+      }
+    }
+    var step = function(n){ one.hidden = n === 2; two.hidden = n === 1; if(form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' }); };
+    go.addEventListener('click', function(){ big.textContent = slot.t; on.textContent = slot.say.split(',')[0].replace(/ \d+[ap]m$/, '') + ', UK\u00a0time'; step(2); form.querySelector('input[name="name"]').focus({ preventScroll: true }); });
+    chg.addEventListener('click', function(){ step(1); });
+    return { usual: usual, slot: function(){ return slot; },
+      draw: function(list){ days = list; look = list.some(function(d){ return d.times.length > 3; }) ? 'a' : 'b'; // one line per day; with lots of times, a day at a time
+        open = 0; slot = null; go.disabled = true; show(); },
+      back: function(msg){ if(!form.isConnected || form.classList.contains('sent') || two.hidden) return; step(1); note.textContent = msg; note.hidden = false; } };
+  }
   document.querySelectorAll('.book form.form').forEach(function(form){
     var name = form.querySelector('input[autocomplete="name"]'), email = form.querySelector('input[type="email"]'), msg = form.querySelector('textarea');
     name.name = 'name'; name.required = true; email.name = 'email'; email.required = true; msg.name = 'message';
+    var steps = twoSteps(form);
+    forms.push(steps);
     ckForm(form, {
       collect: function(){
-        var slot = form.querySelector('input[name="slot"]:checked');
+        var slot = steps.slot();
         var n = name.value.trim(), m = email.value.trim(), t = msg.value.trim();
         if(!n || !ckEmailOk(m)) return { error: 'Pop in your name and a real email address, then try again.' };
         if(live && !slot) return { error: 'Pick a time first. If none of them suit you, email hello@coachkris.co.uk' };
-        if(live) return { book: book(+slot.value, n, m, t) };
-        var when = slot ? slot.getAttribute('aria-label') : 'No slot picked';
+        if(live) return { book: book(+slot.v, n, m, t) };
+        var when = slot ? slot.say : 'No slot picked';
         return { fields: { name: n, email: m, replyto: m, slot: when, message: 'Preferred time: ' + when + '\n\n' + (t || '(no message)'), subject: 'New discovery chat request: ' + n + ' (' + when + ')' } };
       },
       done: function(f, isBooked){
@@ -1264,6 +1321,9 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
       }
     });
   });
+  // without the hub: the usual week, as a message to Kris
+  function usual(){ if(!live) forms.forEach(function(f){ f.draw(f.usual); }); }
+  loadTimes().then(function(){ usual(); }, function(){ live = false; usual(); });
   var KEY = 'ck_vyf_ok';
   function unlock(form){
     form.outerHTML = '<div class="form-ok" role="status"><b>It\'s yours.</b>Grab the workbook below.<br><a class="btn" href="/vyf/downloads/VYF-Workbook.pdf" download="The-Voice-You-Feed-Workbook.pdf">Download the workbook (PDF)</a></div>';
