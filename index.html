@@ -1268,7 +1268,7 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
   function twoSteps(form){
     var mk = function(tag, cls, text){ var x = document.createElement(tag); if(cls) x.className = cls; if(text != null) x.textContent = text; return x; };
     var old = form.querySelector('.slots'), small = form.querySelector('small:not(.date)'), one = mk('div', 'fs'), two = mk('div', 'fs'), lab = mk('p', 'lab', 'Pick a time '), pick = mk('div'), note = mk('p', 'form-err'), go = mk('button', 'btn', 'Continue'), sum = mk('div', 'sum'), big = mk('b'), on = mk('span'), left = mk('div'), chg = mk('button', 'chg', 'Change');
-    var days = [], open = 0, slot = null, look = 'b';
+    var days = [], open = 0, slot = null, soon = 0, look = 'b';
     var usual = [].map.call(old.querySelectorAll('.day'), function(d){ return { day: d.querySelector('b').textContent, n: '', month: '', times: [].map.call(d.querySelectorAll('input'), function(i){ var t = i.nextElementSibling.textContent; return { v: i.value, t: t, say: i.getAttribute('aria-label'), part: /am$/.test(t) ? 'Morning' : 'Evening' }; }) }; });
     form.classList.add('fx'); go.type = chg.type = 'button'; go.disabled = true; note.hidden = true; note.setAttribute('role', 'alert'); two.hidden = true;
     lab.append(mk('span', '', '(UK time)')); pick.append(mk('p', 'wait', 'Loading times...'));
@@ -1276,7 +1276,7 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
     left.append(big, on); sum.append(left, chg); two.append(sum);
     old.replaceWith(one); one.after(two);
     while(two.nextSibling) two.append(two.nextSibling);
-    var btn = function(t){ var b = mk('button', 'pk'); b.type = 'button'; b.setAttribute('aria-label', t.say); b.setAttribute('aria-pressed', String(!!slot && slot.v === t.v)); b.addEventListener('click', function(){ slot = t; go.disabled = false; note.hidden = true; form.querySelectorAll('.tms .pk,.ts .pk').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); }); return b; };
+    var btn = function(t){ var b = mk('button', 'pk'); b.type = 'button'; b.setAttribute('aria-label', t.say); b.setAttribute('aria-pressed', String(!!slot && slot.v === t.v)); b.addEventListener('click', function(){ slot = t; go.disabled = false; note.hidden = true; form.querySelectorAll('.tms .pk,.ts .pk').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); clearTimeout(soon); soon = setTimeout(next, 280); }); return b; }; // a beat to see it turn orange, then on by itself
     function show(){
       var box = mk('div', look === 'a' ? 'tms' : 'rows');
       if(look === 'a'){
@@ -1291,7 +1291,8 @@ window.ckEmailOk = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); 
       }
     }
     var step = function(n){ one.hidden = n === 2; two.hidden = n === 1; if(form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' }); };
-    go.addEventListener('click', function(){ big.textContent = slot.t; on.textContent = slot.say.split(',')[0].replace(/ \d+[ap]m$/, '') + ', UK\u00a0time'; step(2); form.querySelector('input[name="name"]').focus({ preventScroll: true }); });
+    function next(){ clearTimeout(soon); if(!slot || !two.hidden) return; big.textContent = slot.t; on.textContent = slot.say.split(',')[0].replace(/ \d+[ap]m$/, '') + ', UK\u00a0time'; step(2); form.querySelector('input[name="name"]').focus({ preventScroll: true }); }
+    go.addEventListener('click', next);
     chg.addEventListener('click', function(){ step(1); });
     return { usual: usual, slot: function(){ return slot; },
       draw: function(list){ days = list; look = list.some(function(d){ return d.times.length > 3; }) ? 'a' : 'b'; // one line per day; with lots of times, a day at a time
