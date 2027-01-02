@@ -1,6 +1,31 @@
 {
   "redirects": [
     {
+      "source": "/thevoiceyoufeed_v3.html",
+      "destination": "/vyf.html",
+      "permanent": true
+    },
+    {
+      "source": "/thevoiceyoufeed_v31.html",
+      "destination": "/vyf.html",
+      "permanent": true
+    },
+    {
+      "source": "/toolkit.html",
+      "destination": "/coaches.html",
+      "permanent": true
+    },
+    {
+      "source": "/toolkit",
+      "destination": "/coaches.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/thevoiceyoufeed.html",
       "destination": "/vyf.html",
       "permanent": true
