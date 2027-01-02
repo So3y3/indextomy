@@ -650,6 +650,31 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
 .vp .phero h1{ text-align: center; text-wrap: balance; }
 .vp .phero .lede{ text-align: center; margin-inline: auto; text-wrap: balance; }
 .vp .phero .filters{ justify-content: center; }
+/* phone: the three lanes as a fan of cards. Tap a side card to bring it to the front, tap the front card to open it */
+@media (max-width: 880px){
+.vp .phero{ overflow-x: clip; }
+.vp .lanes.fan{ display: block; position: relative; height: 344px; margin-top: 30px; touch-action: pan-y; }
+.vp .fan .lane, .vp .fan .lane:nth-child(n){ position: absolute; top: 8px; left: 50%; width: 61vw; max-width: 250px; height: 312px; translate: -50% 0; padding: 24px 22px; gap: 16px; border-radius: 28px; box-shadow: 0 18px 40px rgba(20,20,20,.16); transform-origin: 50% 110%; transition: transform .5s cubic-bezier(.3,.9,.3,1), background-color .3s ease, border-color .3s ease; -webkit-tap-highlight-color: transparent; }
+.vp .fan .lane > div{ transition: opacity .25s ease; }
+.vp .fan .lane h2{ font-size: 40px; }
+.vp .fan .lane .sub{ margin-top: 10px; }
+.vp .fan .lane .tags span{ height: 28px; padding: 0 9px; font-size: 12.5px; }
+.vp .fan .lane .mark{ width: 92px; height: 92px; }
+.vp .fan .lane .mark svg{ width: 30px; height: 30px; }
+.vp .fan .lane::after{ content: attr(data-name); position: absolute; top: 24px; font: 800 22px/1 var(--display); letter-spacing: -.02em; color: #fff; writing-mode: vertical-rl; opacity: 0; transition: opacity .25s ease; }
+.vp .fan .lane:hover, .vp .fan .lane:focus-visible, .vp .fan .lane:active{ translate: -50% 0; }
+.vp .fan .at-c{ z-index: 3; transform: none; }
+.vp .fan .at-l{ z-index: 1; transform: translateX(-6.5vw) rotate(-6deg); }
+.vp .fan .at-r{ z-index: 2; transform: translateX(6.5vw) rotate(6deg); }
+.vp .fan .at-l, .vp .fan .at-r{ background: var(--c); border-color: var(--c); }
+.vp .fan .at-l > div, .vp .fan .at-r > div{ opacity: 0; }
+.vp .fan .at-l::after, .vp .fan .at-r::after{ opacity: 1; }
+.vp .fan .at-l::after{ left: 14px; rotate: 180deg; }
+.vp .fan .at-r::after{ right: 14px; }
+.vp .fan.closed .lane{ transform: none; }
+.vp .fan .lane:focus-visible{ outline: 3px solid var(--blue); outline-offset: 3px; }
+}
+@media (max-width: 380px){ .vp .fan .lane .mark{ width: 76px; height: 76px; } .vp .fan .lane .mark svg{ width: 24px; height: 24px; } }
 </style>
 </head>
 <body>
@@ -797,5 +822,23 @@ footer.pf .pf-social a:hover{ color: var(--orange); text-decoration-color: var(-
 })();
 </script>
 
+<script>
+/* phone: fan of the three lanes */
+(function(){
+  var fan=document.querySelector('.vp .lanes'); if(!fan) return;
+  var cards=[].slice.call(fan.querySelectorAll('.lane')), now=0, x0=null, swiped=false, phone=matchMedia('(max-width: 880px)');
+  cards.forEach(function(c){ c.setAttribute('data-name', c.querySelector('h2').textContent); });
+  function show(n){ now=(n+3)%3; cards.forEach(function(c,i){ var d=(i-now+3)%3;
+    c.classList.toggle('at-c',d===0); c.classList.toggle('at-r',d===1); c.classList.toggle('at-l',d===2); }); }
+  fan.classList.add('fan','closed'); show(0);
+  setTimeout(function(){ fan.classList.remove('closed'); },350);
+  cards.forEach(function(c,i){ c.addEventListener('click',function(e){
+    if(!phone.matches) return;
+    if(swiped||i!==now){ e.preventDefault(); e.stopImmediatePropagation(); if(!swiped) show(i); swiped=false; } },true); });
+  fan.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; swiped=false; },{passive:true});
+  fan.addEventListener('touchend',function(e){ if(x0===null) return; var d=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(d)>40){ show(now+(d<0?1:-1)); swiped=true; setTimeout(function(){ swiped=false; },400); } },{passive:true});
+})();
+</script>
 </body>
 </html>
